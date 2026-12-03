@@ -268,7 +268,7 @@ function ResultsScreen({ score, total, subject, difficulty, onRetry }) {
           The full VedicMindAI platform has <strong style={{ color: 'white' }}>3,500+ questions</strong> across 50 Vedic Maths lessons, Reasoning, Aptitude, and Vedic Science — with an AI tutor that explains every answer.
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {['🧮 40 Vedic Maths Lessons', '🧠 Reasoning Track', '📊 Aptitude Track', '🔬 Vedic Science', '⚡ Daily Quiz', '🤖 AI Tutor'].map(f => (
+          {['🧮 50 Vedic Maths Lessons', '🧠 Reasoning Track', '📊 Aptitude Track', '🔬 Vedic Science', '⚡ Daily Quiz', '🤖 AI Tutor'].map(f => (
             <span key={f} style={{ fontSize: 11, background: 'rgba(255,255,255,0.12)', borderRadius: 100, padding: '3px 10px', color: 'rgba(255,255,255,0.85)' }}>{f}</span>
           ))}
         </div>
