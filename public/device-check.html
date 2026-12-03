@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Screen check</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #0A1628; color: #fff; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 16px; }
+  .row b { color: #93C5FD; text-align: right; word-break: break-word; }
+  .verdict { margin-top: 18px; padding: 14px; border-radius: 12px; font-size: 16px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<h1>VedicMind screen check</h1>
+<div id="rows"></div>
+<div id="verdict" class="verdict"></div>
+<p style="font-size:13px;color:#9CA3AF;margin-top:16px">Take a screenshot of this page and send it.</p>
+<script>
+  var ua = navigator.userAgent;
+  var width = window.innerWidth;
+  var data = [
+    ['Page width (CSS px)', width],
+    ['Screen width (CSS px)', screen.width],
+    ['Pixel ratio', window.devicePixelRatio],
+    ['Page zoom', Math.round((window.visualViewport ? window.visualViewport.scale : 1) * 100) + '%'],
+    ['Looks like desktop browser', /Android|iPhone|iPad|Mobile/i.test(ua) ? 'No' : 'Yes'],
+    ['Browser', ua.replace(/^Mozilla\/5.0 /, '').slice(0, 90)]
+  ];
+  document.getElementById('rows').innerHTML = data.map(function (r) {
+    return '<div class="row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+  }).join('');
+  var v = document.getElementById('verdict');
+  var desktopUA = !/Android|iPhone|iPad|Mobile/i.test(ua);
+  if (desktopUA) {
+    v.style.background = '#7F1D1D';
+    v.textContent = 'The browser is asking for the desktop version of sites. Turn off "Desktop site" in the browser menu.';
+  } else if (width > 500) {
+    v.style.background = '#78350F';
+    v.textContent = 'The page is ' + width + ' px wide, which is wider than a normal phone (about 360 to 430). Check the phone Display size and Font size settings and the browser zoom.';
+  } else {
+    v.style.background = '#14532D';
+    v.textContent = 'The phone is reporting a normal phone width. The app should use its phone layout.';
+  }
+</script>
+</body>
+</html>

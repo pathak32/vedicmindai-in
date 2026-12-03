@@ -276,7 +276,7 @@ export function L4_08_CONTENT({ onSwitchTab }) {
           👑 Master Assessment
         </h2>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'rgba(255,255,255,0.85)', marginBottom: 20 }}>
-          The ultimate test of Vedic Mathematics mastery — all 40 lessons
+          The ultimate test of Vedic Mathematics mastery — all 50 lessons
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginBottom: 20 }}>

@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/lib/LanguageContext';
 
 const PLAN_FEATURES = {
-  basic: ['All 40 lessons', 'Daily Quiz', 'AI Tutor'],
-  basic_annual: ['All 40 lessons', 'Daily Quiz', 'AI Tutor'],
+  basic: ['All 50 lessons', 'Daily Quiz', 'AI Tutor'],
+  basic_annual: ['All 50 lessons', 'Daily Quiz', 'AI Tutor'],
   pro: ['Everything in Basic', 'Aptitude Module', 'All Leaderboards'],
   pro_annual: ['Everything in Basic', 'Aptitude Module', 'All Leaderboards'],
   family: ['Pro for 3 members', 'Parent Dashboard', 'Individual Progress Tracking'],

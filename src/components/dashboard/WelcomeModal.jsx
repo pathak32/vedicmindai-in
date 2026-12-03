@@ -32,7 +32,7 @@ const STEPS_FREE = [
 const STEPS_PAID = [
   {
     emoji: '📖',
-    title: 'All 40 Lessons Unlocked',
+    title: 'All 50 Lessons Unlocked',
     desc: 'Go at your own pace. Start from Lesson 1 or jump to any sutra. Each lesson has concept + practice.',
     action: 'Start Learning',
     path: '/learn',

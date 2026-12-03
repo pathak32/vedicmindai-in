@@ -804,7 +804,7 @@ function MasterCelebration({ totalXP, badgeCount, xpEarned, correct, total, shar
           You are a VedicMind Master!
         </h1>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'rgba(255,255,255,0.85)', marginBottom: 24 }}>
-          You have completed all 40 lessons of Ancient Vedic Mathematics 🎉
+          You have completed all 50 lessons of Ancient Vedic Mathematics 🎉
         </p>
 
         {/* Score */}

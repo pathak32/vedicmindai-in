@@ -88,9 +88,13 @@
 html {
   touch-action: manipulation;
   overscroll-behavior: none;
+  /* Content wider than the screen (for example floating hero chips) must not make a phone
+     browser zoom the whole page out. clip, unlike hidden, keeps position: sticky working. */
+  overflow-x: clip;
 }
 body {
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 * {
   -webkit-tap-highlight-color: transparent;

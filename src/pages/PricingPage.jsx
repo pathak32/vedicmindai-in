@@ -46,7 +46,7 @@ const PLANS = [
       { text: 'View-only Leaderboard', included: true },
       { text: 'Aptitude: 5 questions/month', included: true },
       { text: 'AI Tutor: 1 question/day', included: true },
-      { text: 'All 40 lessons', included: false },
+      { text: 'All 50 lessons', included: false },
       { text: 'Weekly Exam', included: false },
       { text: 'Battle Mode participation', included: false },
     ],
@@ -74,7 +74,7 @@ const PLANS = [
     btnBg: '#0A1628',
     subtext: null,
     features: [
-      { text: 'All 40 lessons', included: true },
+      { text: 'All 50 lessons', included: true },
       { text: 'Daily Quiz every day', included: true },
       { text: 'AI Tutor — 5× more than Free', included: true },
       { text: 'Aptitude: 30 questions/month', included: true },

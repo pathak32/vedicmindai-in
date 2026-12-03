@@ -10,7 +10,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 //   3. Latest blog posts: 3 most recent, tap to open in browser
 
 export default function VedicMindToday() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
   const [announcements, setAnnouncements] = useState([]);
@@ -37,7 +37,7 @@ export default function VedicMindToday() {
       ] = await Promise.all([
         sb.from('site_visits')
           .select('*', { count: 'exact', head: true })
-          .gte('visited_at', weekAgo.toISOString()),
+          .gte('last_seen_at', weekAgo.toISOString()),
         sb.from('daily_quiz_results')
           .select('*', { count: 'exact', head: true })
           .gte('created_at', weekAgo.toISOString()),
@@ -105,9 +105,9 @@ export default function VedicMindToday() {
       {stats && (
         <div style={{ display: 'flex', gap: 10, marginBottom: 14, flexWrap: 'wrap' }}>
           {[
-            { icon: '👥', value: stats.activeToday, label: 'Active this week' },
-            { icon: '⚡', value: stats.quizzesToday, label: 'Quizzes this week' },
-            { icon: '📝', value: stats.blogsThisWeek, label: 'New blogs this week' },
+            { icon: '👥', value: stats.activeToday, label: language === 'hi' ? 'इस हफ़्ते सक्रिय' : 'Active this week' },
+            { icon: '⚡', value: stats.quizzesToday, label: language === 'hi' ? 'इस हफ़्ते के क्विज़' : 'Quizzes this week' },
+            { icon: '📝', value: stats.blogsThisWeek, label: language === 'hi' ? 'इस हफ़्ते के नए ब्लॉग' : 'New blogs this week' },
           ].map(({ icon, value, label }) => (
             <div key={label} style={{
               flex: 1, minWidth: 90,
@@ -178,7 +178,7 @@ export default function VedicMindToday() {
       {blogs.length > 0 && (
         <div>
           <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 }}>
-            Latest from the Blog
+            {language === 'hi' ? 'ब्लॉग से ताज़ा' : 'Latest from the Blog'}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {blogs.map(b => (
@@ -222,7 +222,7 @@ export default function VedicMindToday() {
               padding: '6px 0',
             }}
           >
-            See all articles →
+            {language === 'hi' ? 'सभी लेख देखें →' : 'See all articles →'}
           </div>
         </div>
       )}
