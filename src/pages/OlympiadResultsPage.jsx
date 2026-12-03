@@ -65,6 +65,25 @@ export default function OlympiadResultsPage() {
 
   const displayScore = useCountUp(score);
 
+  // Nothing to show until an Olympiad has been taken: no score, medal or certificate.
+  if (!result) {
+    return (
+      <div style={{ background: '#0A1628', minHeight: '100vh', padding: '48px 16px', display: 'flex', justifyContent: 'center' }}>
+        <div style={{ maxWidth: 420, width: '100%', textAlign: 'center', color: 'white' }}>
+          <div style={{ fontSize: 56, marginBottom: 12 }}>🏅</div>
+          <h2 className="font-heading" style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>No Olympiad result yet</h2>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'rgba(255,255,255,0.7)', marginBottom: 24 }}>
+            Your score and certificate will appear here after you take an Olympiad.
+          </p>
+          <button
+            onClick={() => navigate('/olympiad')}
+            style={{ minHeight: 48, padding: '0 28px', background: '#3B82F6', color: 'white', border: 'none', borderRadius: 12, fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}
+          >Go to Olympiad</button>
+        </div>
+      </div>
+    );
+  }
+
   const formatTime = (s) => {
     const m = Math.floor(s / 60);
     const sec = s % 60;

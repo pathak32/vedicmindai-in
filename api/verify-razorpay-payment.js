@@ -45,7 +45,6 @@ export default async function handler(req, res) {
     const basePlan = plan.replace('_annual', '').replace('_lifetime', '').replace('_founding', '');
     const isAnnual = plan.includes('_annual');
     const isLifetime = plan.includes('_lifetime');
-    const isLifetime = plan.includes('_annual');
     const periodMs = isAnnual ? 365 * 86400000 : 30 * 86400000;
     const expiresAt = isLifetime
       ? new Date('2099-12-31T23:59:59.000Z').toISOString()
