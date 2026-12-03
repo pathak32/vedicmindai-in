@@ -18,7 +18,7 @@ export default function AboutPage() {
     { icon: '🏛️', label: 'MSME Registered',    sub: 'Govt. of India' },
     { icon: '™️',  label: 'Trademark Filed',     sub: 'VedicMindAI™' },
     { icon: '📱', label: 'Play Store Live',      sub: 'Android App' },
-    { icon: '📚', label: '1,400+ Questions',     sub: 'Verified Content' },
+    { icon: '📚', label: '3,500+ Questions',     sub: 'Verified Content' },
     { icon: '📝', label: '200+ Blog Articles',   sub: 'Vedic Maths & Aptitude' },
     { icon: '🧠', label: 'AI-Powered Learning',  sub: 'Adaptive Practice' },
   ];

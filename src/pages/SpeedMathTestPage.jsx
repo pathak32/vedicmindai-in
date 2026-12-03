@@ -30,7 +30,7 @@ export default function SpeedMathTestPage() {
         <div style={{ maxWidth:600, margin:'0 auto', background:'white', borderRadius:16, padding:'24px', border:'1px solid #E5E7EB' }}>
           <h2 style={{ fontSize:16, fontWeight:700, color:DARK, marginBottom:8 }}>Want to improve your speed?</h2>
           <p style={{ fontSize:13, color:'#6B7280', marginBottom:16, lineHeight:1.6 }}>
-            VedicMindAI has 1,400+ practice questions across Vedic Maths, Reasoning and Aptitude — with AI that adapts to your level. Free to start.
+            VedicMindAI has 3,500+ practice questions across Vedic Maths, Reasoning and Aptitude — with AI that adapts to your level. Free to start.
           </p>
           <div style={{ display:'flex', gap:10, justifyContent:'center', flexWrap:'wrap' }}>
             <Link to="/demo" style={{ background:SAFFRON, color:DARK, padding:'10px 24px', borderRadius:10, fontWeight:700, fontSize:14, textDecoration:'none' }}>Try Full Demo</Link>

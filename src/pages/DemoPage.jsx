@@ -44,7 +44,7 @@ function SetupScreen({ onStart }) {
           No sign-up needed. Pick your challenge and test yourself.
         </p>
         <div style={{ marginTop: 8, padding: '6px 14px', background: '#EEF2FF', borderRadius: 100, display: 'inline-block', fontSize: 13, color: '#4338CA', fontWeight: 600 }}>
-          1,400+ questions in the full platform
+          3,500+ questions in the full platform
         </div>
       </div>
 
@@ -265,7 +265,7 @@ function ResultsScreen({ score, total, subject, difficulty, onRetry }) {
       <div style={{ background: 'linear-gradient(135deg, #0A1628, #1E3A8A)', borderRadius: 16, padding: '20px', marginBottom: 20, color: 'white', textAlign: 'left' }}>
         <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 8 }}>🚀 This was just a glimpse</div>
         <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, marginBottom: 12 }}>
-          The full VedicMindAI platform has <strong style={{ color: 'white' }}>1,400+ questions</strong> across 40 Vedic Maths lessons, Reasoning, Aptitude, and Vedic Science — with an AI tutor that explains every answer.
+          The full VedicMindAI platform has <strong style={{ color: 'white' }}>3,500+ questions</strong> across 50 Vedic Maths lessons, Reasoning, Aptitude, and Vedic Science — with an AI tutor that explains every answer.
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {['🧮 40 Vedic Maths Lessons', '🧠 Reasoning Track', '📊 Aptitude Track', '🔬 Vedic Science', '⚡ Daily Quiz', '🤖 AI Tutor'].map(f => (
@@ -295,7 +295,7 @@ function ResultsScreen({ score, total, subject, difficulty, onRetry }) {
       </div>
 
       <p style={{ fontSize: 12, color: '#9CA3AF', marginTop: 16 }}>
-        Free plan available · No credit card needed · 1,400+ questions waiting
+        Free plan available · No credit card needed · 3,500+ questions waiting
       </p>
     </div>
   );
