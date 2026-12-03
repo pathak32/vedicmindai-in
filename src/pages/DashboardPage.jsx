@@ -17,8 +17,8 @@ import { getDailyQuizStatus, getTodayString } from '@/lib/dailyQuizEngine';
 import { generateLeaderboard, getUserEntry, getTopN, getUserPercentile } from '@/lib/leaderboardEngine';
 import { useLanguage, translations } from '@/lib/LanguageContext';
 import { recalculateMonthlyStatus, pointsToNextTier } from '@/lib/knowledgePoints';
-import { TOTAL_VEDIC_LESSONS } from '@/components/learn/curriculumData';
-import { isLevelUnlocked } from '@/lib/levelUnlock';
+import { TOTAL_VEDIC_LESSONS, CURRICULUM } from '@/components/learn/curriculumData';
+import { getLevelUnlockProgress } from '@/lib/levelUnlock';
 // ─── helpers ────────────────────────────────────────────────────────────────
 
 function greeting(auth, profile, t) {
@@ -30,11 +30,13 @@ function greeting(auth, profile, t) {
   return `${todWord}, ${firstName}! 👋`;
 }
 
+// Lesson counts come from the curriculum, so new lessons show up here without another edit.
+const lessonCount = (level) => CURRICULUM.find((l) => l.level === level)?.lessons.length ?? 0;
 const LEVELS = (t) => [
-  { id: 1, name: t('levelBeginner'),     icon: '🌱', count: 10, prefix: 'l1_', lockKey: null },
-  { id: 2, name: t('levelIntermediate'), icon: '📈', count: 12, prefix: 'l2_', lockKey: 'l1_10' },
-  { id: 3, name: t('levelAdvanced'),     icon: '⚡', count: 10, prefix: 'l3_', lockKey: 'l2_12' },
-  { id: 4, name: t('levelMaster'),       icon: '👑', count: 8,  prefix: 'l4_', lockKey: 'l3_10' },
+  { id: 1, name: t('levelBeginner'),     icon: '🌱', count: lessonCount(1), prefix: 'l1_' },
+  { id: 2, name: t('levelIntermediate'), icon: '📈', count: lessonCount(2), prefix: 'l2_' },
+  { id: 3, name: t('levelAdvanced'),     icon: '⚡', count: lessonCount(3), prefix: 'l3_' },
+  { id: 4, name: t('levelMaster'),       icon: '👑', count: lessonCount(4), prefix: 'l4_' },
 ];
 
 const BADGES_DEF = (t) => [
@@ -865,7 +867,8 @@ function DashboardPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
             {LEVELS(t).map(lv => {
               const lvCompleted = completed.filter(id => id.startsWith(lv.prefix.slice(0, 2))).length;
-              const isLocked = !isLevelUnlocked(lv.id, completed, scores);
+              const unlock = getLevelUnlockProgress(lv.id, completed, scores);
+              const isLocked = !progress.isReviewer && !unlock.unlocked;
               const isDone = lvCompleted >= lv.count;
               return (
                 <div key={lv.id} style={{
@@ -899,7 +902,7 @@ function DashboardPage() {
                   </div>
                   {isLocked ? (
                     <div style={{ fontSize: 11, color: '#4B5563', fontFamily: 'var(--font-body)', textAlign: 'center', padding: '8px 0' }}>
-                      {t('dbUnlocksAfter')} {lv.id - 1} {t('dbAssessmentSuffix')}
+                      {t('dbUnlockRule').replace('{lvl}', unlock.previousLevel).replace('{n}', unlock.lessonsTotal).replace('{done}', unlock.lessonsDone)}
                     </div>
                   ) : (
                     <Link to="/learn">
