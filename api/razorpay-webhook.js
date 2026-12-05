@@ -172,6 +172,20 @@ export default async function handler(req, res) {
 
       console.log(`razorpay-webhook: plan '${plan}' activated for user ${userId}`);
 
+      // Payment history for the admin Subscribers tab. Never blocks activation.
+      try {
+        await sb.from('payments').upsert({
+          user_id: userId,
+          razorpay_payment_id: paymentId,
+          razorpay_order_id: orderId,
+          plan,
+          amount_paise: payment?.amount ?? null,
+          paid_at: new Date().toISOString(),
+          expires_at: expiresAt,
+          source: 'webhook',
+        }, { onConflict: 'razorpay_payment_id' });
+      } catch (_) { /* table may not exist yet */ }
+
       // ── Referral crediting ─────────────────────────────────────────────
       // If this user signed up via a referral link, credit the referrer.
       // Check the user's profile for a referral_code field set at signup.

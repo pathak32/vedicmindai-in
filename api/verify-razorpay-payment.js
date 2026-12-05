@@ -70,6 +70,27 @@ export default async function handler(req, res) {
       });
     }
 
+    // ── Payment history (admin Subscribers tab). Never blocks activation. ──
+    try {
+      let amountPaise = null;
+      try {
+        const keyId = process.env.VITE_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID;
+        const auth = Buffer.from(`${keyId}:${process.env.RAZORPAY_KEY_SECRET}`).toString('base64');
+        const r = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, { headers: { Authorization: `Basic ${auth}` } });
+        if (r.ok) amountPaise = (await r.json()).amount ?? null;
+      } catch (_) { /* amount stays null */ }
+      await supabase.from('payments').upsert({
+        user_id: userId,
+        razorpay_payment_id,
+        razorpay_order_id,
+        plan,
+        amount_paise: amountPaise,
+        paid_at: new Date().toISOString(),
+        expires_at: expiresAt,
+        source: 'verify',
+      }, { onConflict: 'razorpay_payment_id' });
+    } catch (_) { /* table may not exist yet */ }
+
     // ── Referral crediting (same logic as webhook) ─────────────────────
     try {
       const { data: profile } = await supabase.from('profiles').select('referral_code').eq('id', userId).maybeSingle();

@@ -21,6 +21,7 @@ import AdminSchoolAnalytics from '@/components/admin/AdminSchoolAnalytics';
 import AdminAnnouncements from '@/components/admin/AdminAnnouncements';
 import AdminReferrals from '@/components/admin/AdminReferrals';
 import AdminPdfRequests from '@/components/admin/AdminPdfRequests';
+import AdminSubscribers from '@/components/admin/AdminSubscribers';
 
 const TABS = [
   { id: 'live',      label: '🟢 Live Today' },
@@ -43,6 +44,7 @@ const TABS = [
   { id: 'announcements', label: '📣 Announcements' },
   { id: 'referrals', label: '🎁 Referrals' },
   { id: 'pdfrequests', label: '📄 PDF Requests' },
+  { id: 'subscribers', label: '💳 Subscribers' },
 ];
 
 // ─── Admin Dashboard ─────────────────────────────────────────────────────────
@@ -101,6 +103,7 @@ function AdminDashboard() {
           {activeTab === 'announcements' && <AdminAnnouncements />}
           {activeTab === 'referrals' && <AdminReferrals />}
           {activeTab === 'pdfrequests' && <AdminPdfRequests />}
+          {activeTab === 'subscribers' && <AdminSubscribers />}
           </motion.div>
         </AnimatePresence>
       </main>
