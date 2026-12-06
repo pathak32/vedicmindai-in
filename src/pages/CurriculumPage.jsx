@@ -6,6 +6,7 @@ import LandingNavbar from '@/components/landing/LandingNavbar';
 import { CURRICULUM } from '@/components/learn/curriculumData';
 import { RA_LEVEL1_CHAPTERS } from '@/data/reasoningAptitudeLevel1Content';
 import { RA_LEVEL2_CHAPTERS } from '@/data/reasoningAptitudeLevel2Content';
+import { RA_LEVEL3_CHAPTERS } from '@/data/reasoningAptitudeLevel3Content';
 import { useLanguage } from '@/lib/LanguageContext';
 
 const LEVEL_BG = {
@@ -15,22 +16,9 @@ const LEVEL_BG = {
   4: 'linear-gradient(135deg, #0A1628, #1E40AF)',
 };
 
-// Levels 3 and 4 are fully designed (docs/reasoning-aptitude-curriculum.md)
-// but question content isn't built yet — shown here as real planned
-// chapters, locked, with no Preview and no question count (since there's
-// no real content to preview or count).
-const RA_LEVEL3_TITLES = [
-  { en: 'Time, Speed & Distance', hi: 'समय, गति और दूरी' },
-  { en: 'Time & Work', hi: 'समय और कार्य' },
-  { en: 'Compound Interest', hi: 'चक्रवृद्धि ब्याज' },
-  { en: 'Mixture & Alligation', hi: 'मिश्रण और एलिगेशन' },
-  { en: 'HCF & LCM Applications', hi: 'HCF और LCM के अनुप्रयोग' },
-  { en: 'Syllogisms (Basic)', hi: 'न्यायवाक्य (मूल)' },
-  { en: 'Seating Arrangement (Linear)', hi: 'बैठक व्यवस्था (रैखिक)' },
-  { en: 'Data Interpretation (Bar/Pie Basics)', hi: 'डेटा व्याख्या (बार/पाई मूल)' },
-  { en: 'Number System (Divisibility, Remainders)', hi: 'संख्या पद्धति (विभाज्यता, शेषफल)' },
-  { en: 'Statement & Conclusion', hi: 'कथन और निष्कर्ष' },
-];
+// Level 3 is built (reasoningAptitudeLevel3Content.js). Level 4 is designed
+// (docs/reasoning-aptitude-curriculum.md) but its content isn't built yet — shown
+// as real planned chapters, locked, with no Preview and no question count.
 const RA_LEVEL4_TITLES = [
   { en: 'Seating Arrangement (Circular & Complex)', hi: 'बैठक व्यवस्था (वृत्ताकार और जटिल)' },
   { en: 'Puzzles (Multi-Variable)', hi: 'पहेलियां (बहु-चर)' },
@@ -257,7 +245,7 @@ export default function CurriculumPage() {
           {[
             { level: 1, name: language === 'hi' ? 'फाउंडेशन' : 'Foundation', icon: '🌱', chapters: RA_LEVEL1_CHAPTERS, locked: false, hasContent: true },
             { level: 2, name: language === 'hi' ? 'इंटरमीडिएट' : 'Intermediate', icon: '📈', chapters: RA_LEVEL2_CHAPTERS, locked: true, hasContent: true },
-            { level: 3, name: language === 'hi' ? 'गहन अभ्यास' : 'Real Depth', icon: '⚡', chapters: toChapterShape(RA_LEVEL3_TITLES, 'l3'), locked: true, hasContent: false },
+            { level: 3, name: language === 'hi' ? 'गहन अभ्यास' : 'Real Depth', icon: '⚡', chapters: RA_LEVEL3_CHAPTERS, locked: true, hasContent: true },
             { level: 4, name: language === 'hi' ? 'प्रतियोगी महारत' : 'Competitive Mastery', icon: '👑', chapters: toChapterShape(RA_LEVEL4_TITLES, 'l4'), locked: true, hasContent: false },
           ].map((lvl, li) => (
             <motion.div key={lvl.level} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: li * 0.08 }}>
