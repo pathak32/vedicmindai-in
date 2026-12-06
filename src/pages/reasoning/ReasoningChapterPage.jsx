@@ -13,10 +13,12 @@ import { getLevel2QuestionsByChapter, RA_LEVEL2_QUESTIONS } from '@/data/reasoni
 import { RA_LEVEL2_CHAPTERS, getLevel2ChapterContent } from '@/data/reasoningAptitudeLevel2Content';
 import { getLevel3QuestionsByChapter, RA_LEVEL3_QUESTIONS } from '@/data/reasoningAptitudeLevel3';
 import { RA_LEVEL3_CHAPTERS, getLevel3ChapterContent } from '@/data/reasoningAptitudeLevel3Content';
+import { getLevel4QuestionsByChapter, RA_LEVEL4_QUESTIONS } from '@/data/reasoningAptitudeLevel4';
+import { RA_LEVEL4_CHAPTERS, getLevel4ChapterContent } from '@/data/reasoningAptitudeLevel4Content';
 import {
   StepBox, ExampleCard, SectionTitle, OriginBox, WhyItWorksBox, CommonMistakeBox, RealWorldBox,
 } from '@/components/learn/ConceptTab';
-import { saveReasoningChapterResult, isReasoningChapterUnlocked, isLevel2ChapterUnlocked, isLevel3ChapterUnlocked, getReasoningScores, REASONING_PASS_THRESHOLD, reconcileReasoningFromServer } from '@/lib/reasoningProgress';
+import { saveReasoningChapterResult, isReasoningChapterUnlocked, isLevel2ChapterUnlocked, isLevel3ChapterUnlocked, isLevel4ChapterUnlocked, getReasoningScores, REASONING_PASS_THRESHOLD, reconcileReasoningFromServer } from '@/lib/reasoningProgress';
 import { awardPoints, recalculateMonthlyStatus, POINTS } from '@/lib/knowledgePoints';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { pickQuizQuestions } from '@/lib/quizQuestionPicker';
@@ -52,19 +54,23 @@ export default function ReasoningChapterPage() {
   const l2Ids = sortedL2.map((c) => c.id);
   const sortedL3 = [...RA_LEVEL3_CHAPTERS].sort((a, b) => a.order - b.order);
   const l3Ids = sortedL3.map((c) => c.id);
-  const allChapters = [...sortedL1, ...sortedL2, ...sortedL3];
+  const sortedL4 = [...RA_LEVEL4_CHAPTERS].sort((a, b) => a.order - b.order);
+  const l4Ids = sortedL4.map((c) => c.id);
+  const allChapters = [...sortedL1, ...sortedL2, ...sortedL3, ...sortedL4];
   const sortedChapters = allChapters; // for backward compat
   const sortedChapterIds = allChapters.map((c) => c.id);
 
+  const isL4Chapter = paramChapterId ? l4Ids.includes(paramChapterId) : false;
   const isL3Chapter = paramChapterId ? l3Ids.includes(paramChapterId) : false;
   const isL2Chapter = paramChapterId ? l2Ids.includes(paramChapterId) : false;
-  const level = isL3Chapter ? 3 : isL2Chapter ? 2 : 1;
+  const level = isL4Chapter ? 4 : isL3Chapter ? 3 : isL2Chapter ? 2 : 1;
   const chapterId = paramChapterId || sortedL1[0].id;
-  const chapter = isL3Chapter ? getLevel3ChapterContent(chapterId)
+  const chapter = isL4Chapter ? getLevel4ChapterContent(chapterId)
+    : isL3Chapter ? getLevel3ChapterContent(chapterId)
     : isL2Chapter ? getLevel2ChapterContent(chapterId) : getChapterContent(chapterId);
   // Fallback pool when a chapter has too few questions to run as lessons.
   const randomPool = (id, lvl) => pickQuizQuestions(
-    lvl === 3 ? getLevel3QuestionsByChapter(id) : lvl === 2 ? getLevel2QuestionsByChapter(id) : getQuestionsByChapter(id)
+    lvl === 4 ? getLevel4QuestionsByChapter(id) : lvl === 3 ? getLevel3QuestionsByChapter(id) : lvl === 2 ? getLevel2QuestionsByChapter(id) : getQuestionsByChapter(id)
   ).questions;
 
   // Shuffled ONCE per chapter load, not on every render. The previous
@@ -77,7 +83,7 @@ export default function ReasoningChapterPage() {
   // were seeing as repeats/skips mid-quiz.
   // Chapters run as lessons of 10, easiest first. The pool is read in file order (not the
   // shuffled getters) so each lesson holds the same questions on every visit.
-  const lessonsFor = (id, lvl) => buildAptitudeLessons((lvl === 3 ? RA_LEVEL3_QUESTIONS : lvl === 2 ? RA_LEVEL2_QUESTIONS : RA_LEVEL1_QUESTIONS).filter((x) => x.chapter === id)).lessons;
+  const lessonsFor = (id, lvl) => buildAptitudeLessons((lvl === 4 ? RA_LEVEL4_QUESTIONS : lvl === 3 ? RA_LEVEL3_QUESTIONS : lvl === 2 ? RA_LEVEL2_QUESTIONS : RA_LEVEL1_QUESTIONS).filter((x) => x.chapter === id)).lessons;
   const initialLessons = lessonsFor(chapterId, level);
   const [lessons, setLessons] = useState(initialLessons);
   const [lessonIndex, setLessonIndex] = useState(0);
@@ -107,7 +113,9 @@ export default function ReasoningChapterPage() {
   const nextChapter = allChapters[chapterIndex + 1];
   const scores = getReasoningScores();
   const nextChapterUnlocked = nextChapter
-    ? (l3Ids.includes(nextChapter.id)
+    ? (l4Ids.includes(nextChapter.id)
+      ? isLevel4ChapterUnlocked(nextChapter.id, l4Ids, l3Ids)
+      : l3Ids.includes(nextChapter.id)
         ? isLevel3ChapterUnlocked(nextChapter.id, l3Ids, l2Ids)
         : l2Ids.includes(nextChapter.id)
           ? isLevel2ChapterUnlocked(nextChapter.id, l2Ids, l1Ids)
@@ -121,7 +129,9 @@ export default function ReasoningChapterPage() {
   // chapter they've actually earned — mirrors how Sutra lessons enforce
   // this, which Reasoning never did until now.
   useEffect(() => {
-    const isUnlocked = isL3Chapter
+    const isUnlocked = isL4Chapter
+      ? isLevel4ChapterUnlocked(chapterId, l4Ids, l3Ids)
+      : isL3Chapter
       ? isLevel3ChapterUnlocked(chapterId, l3Ids, l2Ids)
       : isL2Chapter
         ? isLevel2ChapterUnlocked(chapterId, l2Ids, l1Ids)
@@ -245,8 +255,8 @@ export default function ReasoningChapterPage() {
 
             <div style={{ display: 'inline-block', background: 'rgba(167,139,250,0.12)', border: '1px solid rgba(167,139,250,0.35)', color: '#C4B5FD', fontSize: 12, fontWeight: 700, padding: '4px 12px', borderRadius: 99, margin: '4px 0 16px', fontFamily: 'var(--font-body)' }}>
               {language === 'hi'
-                ? `${['शुरुआती', 'मध्यम', 'उन्नत'][level - 1]} · अध्याय ${chapter.order}`
-                : `${['BEGINNER', 'INTERMEDIATE', 'ADVANCED'][level - 1]} · CHAPTER ${chapter.order}`}
+                ? `${['शुरुआती', 'मध्यम', 'उन्नत', 'विशेषज्ञ'][level - 1]} · अध्याय ${chapter.order}`
+                : `${['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'][level - 1]} · CHAPTER ${chapter.order}`}
             </div>
 
             <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 34, fontWeight: 700, color: '#F5F3FF', marginBottom: 6 }}>

@@ -7,6 +7,7 @@ import { CURRICULUM } from '@/components/learn/curriculumData';
 import { RA_LEVEL1_CHAPTERS } from '@/data/reasoningAptitudeLevel1Content';
 import { RA_LEVEL2_CHAPTERS } from '@/data/reasoningAptitudeLevel2Content';
 import { RA_LEVEL3_CHAPTERS } from '@/data/reasoningAptitudeLevel3Content';
+import { RA_LEVEL4_CHAPTERS } from '@/data/reasoningAptitudeLevel4Content';
 import { useLanguage } from '@/lib/LanguageContext';
 
 const LEVEL_BG = {
@@ -16,22 +17,7 @@ const LEVEL_BG = {
   4: 'linear-gradient(135deg, #0A1628, #1E40AF)',
 };
 
-// Level 3 is built (reasoningAptitudeLevel3Content.js). Level 4 is designed
-// (docs/reasoning-aptitude-curriculum.md) but its content isn't built yet — shown
-// as real planned chapters, locked, with no Preview and no question count.
-const RA_LEVEL4_TITLES = [
-  { en: 'Seating Arrangement (Circular & Complex)', hi: 'बैठक व्यवस्था (वृत्ताकार और जटिल)' },
-  { en: 'Puzzles (Multi-Variable)', hi: 'पहेलियां (बहु-चर)' },
-  { en: 'Permutation & Combination (Basics)', hi: 'क्रमचय और संचय (मूल)' },
-  { en: 'Probability (Basics)', hi: 'प्रायिकता (मूल)' },
-  { en: 'Advanced Data Interpretation', hi: 'उन्नत डेटा व्याख्या' },
-  { en: 'Syllogisms (Advanced)', hi: 'न्यायवाक्य (उन्नत)' },
-  { en: 'Cause & Effect / Critical Reasoning', hi: 'कारण और प्रभाव / क्रिटिकल रीजनिंग' },
-  { en: 'Mensuration (Applied)', hi: 'क्षेत्रमिति (अनुप्रयुक्त)' },
-  { en: 'Algebra-Based Reasoning', hi: 'बीजगणित-आधारित तर्क' },
-  { en: 'Mixed Competitive Aptitude (Capstone)', hi: 'मिश्रित प्रतियोगी एप्टीट्यूड (कैप्स्टोन)' },
-];
-const toChapterShape = (titles, prefix) => titles.map((title, i) => ({ id: `${prefix}-${i}`, title }));
+// Levels 1 to 4 are all built (reasoningAptitudeLevel{1..4}Content.js).
 
 // Real questions for the inline chapter/lesson preview (Item: "solve it in
 // 3 seconds" for Vedic Maths, no answer shown; worked example with answer
@@ -246,7 +232,7 @@ export default function CurriculumPage() {
             { level: 1, name: language === 'hi' ? 'फाउंडेशन' : 'Foundation', icon: '🌱', chapters: RA_LEVEL1_CHAPTERS, locked: false, hasContent: true },
             { level: 2, name: language === 'hi' ? 'इंटरमीडिएट' : 'Intermediate', icon: '📈', chapters: RA_LEVEL2_CHAPTERS, locked: true, hasContent: true },
             { level: 3, name: language === 'hi' ? 'गहन अभ्यास' : 'Real Depth', icon: '⚡', chapters: RA_LEVEL3_CHAPTERS, locked: true, hasContent: true },
-            { level: 4, name: language === 'hi' ? 'प्रतियोगी महारत' : 'Competitive Mastery', icon: '👑', chapters: toChapterShape(RA_LEVEL4_TITLES, 'l4'), locked: true, hasContent: false },
+            { level: 4, name: language === 'hi' ? 'प्रतियोगी महारत' : 'Competitive Mastery', icon: '👑', chapters: RA_LEVEL4_CHAPTERS, locked: true, hasContent: true },
           ].map((lvl, li) => (
             <motion.div key={lvl.level} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: li * 0.08 }}>
               <div style={{

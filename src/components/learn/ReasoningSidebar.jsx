@@ -5,30 +5,11 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { RA_LEVEL1_CHAPTERS } from '@/data/reasoningAptitudeLevel1Content';
 import { RA_LEVEL2_CHAPTERS } from '@/data/reasoningAptitudeLevel2Content';
 import { RA_LEVEL3_CHAPTERS } from '@/data/reasoningAptitudeLevel3Content';
-import { getReasoningScores, isReasoningChapterUnlocked, isLevel2Unlocked, isLevel2ChapterUnlocked, isLevel3Unlocked, isLevel3ChapterUnlocked, REASONING_PASS_THRESHOLD } from '@/lib/reasoningProgress';
+import { RA_LEVEL4_CHAPTERS } from '@/data/reasoningAptitudeLevel4Content';
+import { getReasoningScores, isReasoningChapterUnlocked, isLevel2Unlocked, isLevel2ChapterUnlocked, isLevel3Unlocked, isLevel3ChapterUnlocked, isLevel4Unlocked, isLevel4ChapterUnlocked, REASONING_PASS_THRESHOLD } from '@/lib/reasoningProgress';
 import { isReasoningChapterFreeAccess, getUserPlan } from '@/lib/planEngine';
 
 const tr = (field, language) => field?.[language] ?? field?.en ?? '';
-
-const LOCKED_LEVELS = [
-  {
-    id: 'master', icon: Crown, label: { en: 'Master', hi: 'मास्टर' },
-    topics: [
-      { en: 'Seating Arrangement (Circular & Complex)', hi: 'बैठक व्यवस्था (वृत्ताकार व जटिल)' },
-      { en: 'Puzzles (Multi-Variable)', hi: 'पहेलियाँ (बहु-चर)' },
-      { en: 'Permutation & Combination (Basics)', hi: 'क्रमचय व संचय (मूल)' },
-      { en: 'Probability (Basics)', hi: 'प्रायिकता (मूल)' },
-      { en: 'Advanced Data Interpretation', hi: 'उन्नत डेटा विश्लेषण' },
-      { en: 'Syllogisms (Advanced)', hi: 'न्याय-वाक्य (उन्नत)' },
-      { en: 'Cause & Effect / Critical Reasoning', hi: 'कारण-प्रभाव / आलोचनात्मक तर्क' },
-      { en: 'Mensuration (Applied)', hi: 'क्षेत्रमिति (व्यावहारिक)' },
-      { en: 'Algebra-Based Reasoning', hi: 'बीजगणित-आधारित तर्क' },
-      { en: 'Mixed Competitive Aptitude (Capstone)', hi: 'मिश्रित प्रतियोगी योग्यता (समापन)' },
-    ],
-  },
-];
-
-export { LOCKED_LEVELS };
 
 export default function ReasoningSidebar({ activeChapterId, onClose, showClose }) {
   const { language } = useLanguage();
@@ -41,17 +22,22 @@ export default function ReasoningSidebar({ activeChapterId, onClose, showClose }
   const l2Ids = l2Chapters.map((c) => c.id);
   const l3Chapters = [...RA_LEVEL3_CHAPTERS].sort((a, b) => a.order - b.order);
   const l3Ids = l3Chapters.map((c) => c.id);
+  const l4Chapters = [...RA_LEVEL4_CHAPTERS].sort((a, b) => a.order - b.order);
+  const l4Ids = l4Chapters.map((c) => c.id);
 
   const scores = getReasoningScores();
   const l2Unlocked = isLevel2Unlocked(l1Ids);
   const l3Unlocked = isLevel3Unlocked(l2Ids);
+  const l4Unlocked = isLevel4Unlocked(l3Ids);
   const plan = getUserPlan();
 
   function renderChapterList(chapters, ids, level = 1) {
     return chapters.map((c) => {
       const isActive = activeChapterId === c.id;
       const isDone = (scores[c.id] ?? 0) >= REASONING_PASS_THRESHOLD;
-      const progressionUnlocked = level === 3
+      const progressionUnlocked = level === 4
+        ? isLevel4ChapterUnlocked(c.id, ids, l3Ids)
+        : level === 3
         ? isLevel3ChapterUnlocked(c.id, ids, l2Ids)
         : level === 2
           ? isLevel2ChapterUnlocked(c.id, ids, l1Ids)
@@ -214,32 +200,45 @@ export default function ReasoningSidebar({ activeChapterId, onClose, showClose }
           )}
         </div>
 
-        {/* ── Locked future levels ── */}
-        {LOCKED_LEVELS.map((lvl) => {
-          const Icon = lvl.icon;
-          const isOpen = !collapsed[lvl.id];
-          return (
-            <div key={lvl.id} style={{ marginBottom: 8 }}>
-              <button onClick={() => toggle(lvl.id)} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '10px 8px', borderRadius: 10, border: 'none', cursor: 'pointer', background: 'transparent', textAlign: 'left' }}>
-                <Icon size={16} color="#6B6590" />
-                <span style={{ flex: 1, fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14, color: '#8B85AD' }}>
-                  {tr(lvl.label, language)}
-                </span>
-                <Lock size={11} color="#6B6590" />
-                {isOpen ? <ChevronDown size={14} color="#6B6590" /> : <ChevronRight size={14} color="#6B6590" />}
-              </button>
-              {isOpen && (
-                <div style={{ padding: '4px 12px 8px' }}>
-                  {lvl.topics.map((t, i) => (
-                    <div key={i} style={{ fontSize: 12.5, color: '#6B6590', fontFamily: 'var(--font-body)', padding: '4px 0' }}>
-                      {tr(t, language)}
-                    </div>
-                  ))}
+        {/* ── Level 4: Competitive Mastery ── */}
+        <div style={{ marginBottom: 8 }}>
+          <button onClick={() => toggle('master')} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '10px 8px', borderRadius: 10, border: 'none', cursor: 'pointer', background: 'transparent', textAlign: 'left' }}>
+            <Crown size={16} color={l4Unlocked ? '#A78BFA' : '#6B6590'} />
+            <span style={{ flex: 1, fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14, color: l4Unlocked ? '#F5F3FF' : '#8B85AD' }}>
+              {language === 'hi' ? 'मास्टर (स्तर 4)' : 'Master (Level 4)'}
+            </span>
+            {!l4Unlocked && <Lock size={11} color="#6B6590" />}
+            {l4Unlocked && (
+              <span style={{ fontSize: 11, color: '#8B85AD', fontFamily: 'var(--font-body)', marginRight: 4 }}>
+                {l4Chapters.filter((c) => (scores[c.id] ?? 0) >= REASONING_PASS_THRESHOLD).length}/{l4Chapters.length}
+              </span>
+            )}
+            {collapsed.master ? <ChevronRight size={14} color="#8B85AD" /> : <ChevronDown size={14} color="#8B85AD" />}
+          </button>
+          {!collapsed.master && (
+            <div style={{ paddingLeft: 4 }}>
+              {l4Unlocked ? (
+                renderChapterList(l4Chapters, l4Ids, 4)
+              ) : (
+                <div style={{ padding: '8px 12px' }}>
+                  <p style={{ fontSize: 12, color: '#6B6590', fontFamily: 'var(--font-body)', margin: 0 }}>
+                    {language === 'hi'
+                      ? '🔒 सभी स्तर 3 अध्याय पूरे करने पर अनलॉक होगा'
+                      : '🔒 Complete all Level 3 chapters to unlock'}
+                  </p>
+                  <div style={{ marginTop: 8 }}>
+                    {l4Chapters.map((c) => (
+                      <div key={c.id} style={{ fontSize: 12, color: '#6B6590', fontFamily: 'var(--font-body)', padding: '3px 0', display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <Lock size={10} color="#6B6590" />
+                        {tr(c.title, language)}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
-          );
-        })}
+          )}
+        </div>
 
       </div>
     </div>

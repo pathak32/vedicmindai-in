@@ -118,6 +118,23 @@ export function isLevel3ChapterUnlocked(chapterId, sortedLevel3Ids, level2Chapte
   return (scores[sortedLevel3Ids[idx - 1]] ?? 0) >= REASONING_PASS_THRESHOLD;
 }
 
+// ── Level 4 unlock ──────────────────────────────────────────────────────────
+// Level 4 opens once the user has passed EVERY Level 3 chapter at >= the pass
+// threshold. Inside Level 4 each chapter needs the previous one passed.
+
+export function isLevel4Unlocked(level3ChapterIds) {
+  const scores = getReasoningScores();
+  return level3ChapterIds.every((id) => (scores[id] ?? 0) >= REASONING_PASS_THRESHOLD);
+}
+
+export function isLevel4ChapterUnlocked(chapterId, sortedLevel4Ids, level3ChapterIds) {
+  if (!isLevel4Unlocked(level3ChapterIds)) return false;
+  const idx = sortedLevel4Ids.indexOf(chapterId);
+  if (idx <= 0) return true;
+  const scores = getReasoningScores();
+  return (scores[sortedLevel4Ids[idx - 1]] ?? 0) >= REASONING_PASS_THRESHOLD;
+}
+
 // The gap that caused Hitesh's bug: every read above only ever looked at
 // localStorage. If someone logs in on a new device/browser, or clears
 // storage, the app has no way to know the server already has their real
