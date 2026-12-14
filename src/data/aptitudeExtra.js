@@ -23,6 +23,7 @@ const VEG = [['Carrot', '🥕'], ['Potato', '🥔'], ['Tomato', '🍅'], ['Corn'
 const ANIMAL = [['Dog', '🐶'], ['Cat', '🐱'], ['Rabbit', '🐰'], ['Elephant', '🐘'], ['Cow', '🐄'], ['Fish', '🐟']];
 const VEHICLE = [['Car', '🚗'], ['Bus', '🚌'], ['Bicycle', '🚲'], ['Train', '🚂']];
 const GROUPS = [FRUIT, VEG, ANIMAL, VEHICLE];
+const GROUP_NAME = [['fruits', 'a fruit'], ['vegetables', 'a vegetable'], ['animals', 'an animal'], ['vehicles', 'a vehicle']];
 const dnbCands = [];
 for (let a = 0; a < GROUPS.length; a++) {
   for (let b = 0; b < GROUPS.length; b++) {
@@ -36,7 +37,7 @@ for (let a = 0; a < GROUPS.length; a++) {
         prompt: 'Which one does not belong?',
         options: opts,
         answer: `${odd[1]} ${odd[0]}`,
-        exp: `${three.map(([n]) => n).join(', ')} are not in the same group as ${odd[0]}.`,
+        exp: `${three[0][0]}, ${three[1][0]} and ${three[2][0]} are ${GROUP_NAME[a][0]}. ${odd[0]} ${odd[0] === 'Grapes' ? 'are' : 'is'} not ${GROUP_NAME[a][1]}.`,
       });
     }
   }
@@ -61,9 +62,12 @@ out.push(...pickTwenty('count-the-objects', countCands, rng));
 
 const SIZE = [['Ant', '🐜', 1], ['Ladybird', '🐞', 2], ['Mouse', '🐭', 3], ['Cat', '🐱', 4], ['Dog', '🐶', 5], ['Cow', '🐄', 6], ['Horse', '🐴', 7], ['Elephant', '🐘', 8], ['Whale', '🐋', 9]];
 const bigCands = [];
+// These pairs are already asked elsewhere (core bank or the Pre-K emoji set), so skip them here.
+const SIZE_TAKEN = new Set(['Ant|Elephant', 'Ant|Dog', 'Mouse|Cow']);
 for (const [n1, e1, r1] of SIZE) {
   for (const [n2, e2, r2] of SIZE) {
     if (r1 >= r2) continue;
+    if (SIZE_TAKEN.has(`${n1}|${n2}`)) continue;
     const small = `${e1} ${n1}`;
     const big = `${e2} ${n2}`;
     bigCands.push({
@@ -166,10 +170,16 @@ out.push(...pickTwenty('number-puzzles', numPuzzleCands, rng));
 
 const speedCands = [];
 for (let n = 12; n <= 49; n++) {
-  speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${n} × 11 quickly. (Hint: split the digits and add the middle.)`, n * 11, numWrong(n * 11), `${n} × 11 = ${n * 11}.`));
+  const t = Math.floor(n / 10);
+  const u = n % 10;
+  const s = t + u;
+  const how = s < 10
+    ? `Write ${t}, then ${t} + ${u} = ${s} in the middle, then ${u}: ${n} × 11 = ${n * 11}.`
+    : `Write ${t}, then ${t} + ${u} = ${s} in the middle, then ${u}. Carry the 1 from ${s} to the ${t}: ${n} × 11 = ${n * 11}.`;
+  speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${n} × 11 quickly. (Hint: split the digits and add the middle.)`, n * 11, numWrong(n * 11), how));
 }
 for (let n = 15; n <= 95; n += 10) {
-  speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${n}² quickly. (Hint: for numbers ending in 5, multiply the tens digit by the next number, then add 25.)`, n * n, numWrong(n * n), `${n}² = ${n * n}.`));
+  speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${n}² quickly. (Hint: for numbers ending in 5, multiply the tens digit by the next number, then add 25.)`, n * n, numWrong(n * n), `Ekadhikena Purvena: ${Math.floor(n / 10)} × ${Math.floor(n / 10) + 1} = ${Math.floor(n / 10) * (Math.floor(n / 10) + 1)}, append 25 → ${n * n}.`));
 }
 for (let n = 11; n <= 49; n++) {
   speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${n} × 99 quickly. (Hint: multiply by 100, then subtract the number.)`, n * 99, numWrong(n * 99), `${n} × 100 − ${n} = ${n * 99}.`));
@@ -178,7 +188,7 @@ for (let a = 1; a <= 9; a++) {
   for (let b = 1; b <= 3; b++) {
     const x = 100 - a;
     const y = 100 + b;
-    speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${x} × ${y} using the base 100 method.`, x * y, numWrong(x * y), `Both numbers are near 100. The answer is ${x * y}.`));
+    speedCands.push(mkQ(rng, 'speed-maths-connect', `Find ${x} × ${y} using the base 100 method.`, x * y, numWrong(x * y), `Nikhilam base 100: deviations -${a} and +${b}. Cross: ${x}+${b}=${x + b}. Product of deviations: -${a}×${b}=-${a * b}. Combine: ${x + b}00 − ${a * b} = ${x * y}.`));
   }
 }
 out.push(...pickTwenty('speed-maths-connect', speedCands, rng));
@@ -190,9 +200,11 @@ const VCATS = {
   vegetables: ['Carrot', 'Potato', 'Onion', 'Brinjal', 'Spinach', 'Peas'],
   animals: ['Dog', 'Cat', 'Cow', 'Lion', 'Tiger', 'Horse'],
   vehicles: ['Car', 'Bus', 'Bicycle', 'Train', 'Truck', 'Scooter'],
-  colours: ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange'],
+  // Orange is left out of colours because it is also a fruit.
+  colours: ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Pink'],
   instruments: ['Guitar', 'Violin', 'Flute', 'Piano', 'Drum', 'Sitar'],
 };
+const VONE = { fruits: 'a fruit', vegetables: 'a vegetable', animals: 'an animal', vehicles: 'a vehicle', colours: 'a colour', instruments: 'a musical instrument' };
 const vnames = Object.keys(VCATS);
 const vclsCands = [];
 for (let i = 0; i < 300; i++) {
@@ -206,7 +218,7 @@ for (let i = 0; i < 300; i++) {
     prompt: 'Which word does NOT belong in this group?',
     options: shuffle(rng, [...three, odd]),
     answer: odd,
-    exp: `${three.join(', ')} are all ${a}. ${odd} is ${b}.`,
+    exp: `${three[0]}, ${three[1]} and ${three[2]} are all ${a}. ${odd} ${odd === 'Grapes' || odd === 'Peas' ? 'are' : 'is'} ${VONE[b]}.`,
   });
 }
 out.push(...pickTwenty('verbal-classification', vclsCands, rng));
@@ -241,12 +253,13 @@ for (const [a, b, c] of SYLLOGISM) {
     prompt: `All ${a} are ${b}. All ${b} are ${c}. Which conclusion must be true?`,
     options: shuffle(rng, [`All ${a} are ${c}`, `All ${c} are ${a}`, `No ${a} are ${c}`, `All ${b} are ${a}`]),
     answer: `All ${a} are ${c}`,
-    exp: `Every ${a} is a ${b}, and every ${b} is a ${c}, so every ${a} is a ${c}.`,
+    exp: `All ${a} are ${b}, and all ${b} are ${c}, so all ${a} are ${c}.`,
   });
   rcCands.push({
     chapter: 'reasoning-connect',
     prompt: `Some ${a} are ${b}. All ${b} are ${c}. Which conclusion must be true?`,
-    options: shuffle(rng, [`Some ${a} are ${c}`, `All ${c} are ${b}`, `No ${a} are ${c}`, `All ${a} are ${c}`]),
+    // No option may be true in real life (e.g. "All Cats are Animals"), or it reads as a second right answer.
+    options: shuffle(rng, [`Some ${a} are ${c}`, `All ${c} are ${b}`, `No ${a} are ${c}`, `All ${c} are ${a}`]),
     answer: `Some ${a} are ${c}`,
     exp: `Some ${a} are ${b}, and all ${b} are ${c}, so those same ${a} are also ${c}.`,
   });

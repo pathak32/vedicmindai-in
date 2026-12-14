@@ -38,7 +38,7 @@ const bi = (q, hi, exp) => ({
 });
 
 const CAT = { fruits: 'फल', vegetables: 'सब्ज़ियाँ', animals: 'जानवर', vehicles: 'वाहन', colours: 'रंग', toys: 'खिलौने', insects: 'कीड़े', clothes: 'कपड़े', buildings: 'इमारतें' };
-const ONE = { fruit: 'फल', vegetable: 'सब्ज़ी', animal: 'जानवर', flower: 'फूल' };
+const ONE = { fruit: 'फल', vegetable: 'सब्ज़ी', animal: 'जानवर', vehicle: 'वाहन', flower: 'फूल' };
 const WDB_MANUAL = {
   'Tree, Flower and Plant grow in the ground. The car does not.': 'पेड़, फूल और पौधा ज़मीन में उगते हैं। कार नहीं उगती।',
   'Sun, Moon and Star are in the sky. The banana is a fruit.': 'सूरज, चाँद और तारा आसमान में होते हैं। केला एक फल है।',
@@ -55,7 +55,7 @@ function expDoesNotBelong(e) {
   if (WDB_MANUAL[e]) return WDB_MANUAL[e];
   let m;
   if ((m = e.match(/^(.+) are not in the same group as (.+)\.$/))) return `${list(m[1])} का समूह ${list(m[2])} से अलग है।`;
-  if ((m = e.match(/^(.+?) are (fruits|vegetables|animals|vehicles|colours|toys|insects|clothes|buildings)\. (?:The )?(.+?) is (not )?(?:a |an )?(fruit|vegetable|animal|flower)\.$/))) {
+  if ((m = e.match(/^(.+?) are (fruits|vegetables|animals|vehicles|colours|toys|insects|clothes|buildings)\. (?:The )?(.+?) (?:is|are) (not )?(?:a |an )?(fruit|vegetable|animal|vehicle|flower)\.$/))) {
     return `${list(m[1])} ${CAT[m[2]]} हैं। ${wh(m[3])} ${ONE[m[5]]} ${m[4] ? 'नहीं ' : ''}है।`;
   }
   if ((m = e.match(/^(.+?) are (fruits|vegetables|animals|vehicles|colours|toys|insects|clothes|buildings)\. (?:The )?(.+?) is not a fruit\.$/))) return `${list(m[1])} ${CAT[m[2]]} हैं। ${wh(m[3])} फल नहीं है।`;

@@ -210,13 +210,17 @@ export function checkConclusion(stmts, concl) {
   return { follows: false, regions, vars };
 }
 
+// Describes one region of the diagram in words, e.g. "something that is A and B but not C".
+const joinWith = (xs, w) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${w} ${xs[xs.length - 1]}`);
 const regEn = (r, vars) => {
-  const names = vars.filter((_, i) => (r >> i) & 1);
-  return names.length === 1 ? `only ${names[0]}` : names.join(' & ');
+  const inn = vars.filter((_, i) => (r >> i) & 1);
+  const out = vars.filter((_, i) => !((r >> i) & 1));
+  return `something that is ${joinWith(inn, 'and')}${out.length ? ` but not ${joinWith(out, 'or')}` : ''}`;
 };
 const regHi = (r, vars) => {
-  const names = vars.filter((_, i) => (r >> i) & 1);
-  return names.length === 1 ? `केवल ${names[0]}` : names.join(' और ');
+  const inn = vars.filter((_, i) => (r >> i) & 1);
+  const out = vars.filter((_, i) => !((r >> i) & 1));
+  return `कोई चीज़ जो ${joinWith(inn, 'और')} है${out.length ? ` पर ${joinWith(out, 'या')} नहीं` : ''}`;
 };
 
 const SET = {
@@ -233,10 +237,10 @@ export function syl(d, stmts, c1, c2, ch = SY) {
   const line = (label, r, c) => ({
     en: r.follows
       ? `${label} follows: it is true in every possible diagram.`
-      : `${label} does not follow: in a possible diagram where ${r.regions.map((x) => regEn(x, r.vars)).join('; ')} are filled, "${en(c)}" is false.`,
+      : `${label} does not follow: picture a case where the only kinds of things are these: ${r.regions.map((x) => regEn(x, r.vars)).join('; ')}. Every statement is true there, but "${en(c)}" is false.`,
     hi: r.follows
       ? `${label} सही है: यह हर संभव आरेख में सत्य है।`
-      : `${label} सही नहीं है: एक संभव आरेख में, जहाँ ${r.regions.map((x) => regHi(x, r.vars)).join('; ')} भरे हों, "${hi(c)}" असत्य है।`,
+      : `${label} सही नहीं है: मान लीजिए केवल इस तरह की चीज़ें हैं: ${r.regions.map((x) => regHi(x, r.vars)).join('; ')}। वहाँ हर कथन सत्य है, पर "${hi(c)}" असत्य है।`,
   });
   const l1 = line('I', r1, c1);
   const l2 = line('II', r2, c2);
@@ -316,8 +320,8 @@ export const RA4_CR = [
     [['Taxis are always cheaper', 'टैक्सी हमेशा सस्ती होती है'], ['The train will be cancelled', 'रेलगाड़ी रद्द हो जाएगी'], ['Everyone dislikes trains', 'सबको रेलगाड़ी नापसंद है']],
     'Choosing the taxi because the train is late only makes sense if the taxi is quicker.', 'रेलगाड़ी की देरी के कारण टैक्सी चुनना तभी ठीक है जब टैक्सी जल्दी पहुँचे।'),
   Q(CR, 'medium', 'Argument: "Every time Sunita wears her lucky shirt, her team wins. So the shirt makes the team win."\nWhat is the flaw?', 'तर्क: "जब भी सुनीता अपनी लकी शर्ट पहनती है, उसकी टीम जीतती है। इसलिए शर्ट टीम को जिताती है।"\nइसमें क्या दोष है?', ['It treats a coincidence as a cause', 'यह संयोग को कारण मान लेता है'],
-    [['It uses too many numbers', 'इसमें बहुत अधिक संख्याएँ हैं'], ['It ignores that Sunita is a woman', 'यह इस बात को नज़रअंदाज़ करता है कि सुनीता महिला है'], ['It proves the team is weak', 'यह सिद्ध करता है कि टीम कमज़ोर है']],
-    'Two things happening together does not mean one causes the other. The team wins for other reasons.', 'दो बातों का साथ होना यह नहीं दिखाता कि एक दूसरी का कारण है। टीम अन्य कारणों से जीतती है।'),
+    [['It uses too many numbers', 'इसमें बहुत अधिक संख्याएँ हैं'], ['It does not say which sport the team plays', 'यह नहीं बताता कि टीम कौन-सा खेल खेलती है'], ['It proves the team is weak', 'यह सिद्ध करता है कि टीम कमज़ोर है']],
+    'Two things happening together does not mean one causes the other. The team may be winning for other reasons, such as practice.', 'दो बातों का साथ होना यह नहीं दिखाता कि एक दूसरी का कारण है। टीम अन्य कारणों से, जैसे अभ्यास से, जीत रही हो सकती है।'),
   Q(CR, 'medium', 'A town\'s crime rate fell after new street lights were installed. Which fact best supports the idea that the lights caused the fall?', 'नई स्ट्रीट लाइटें लगने के बाद एक कस्बे में अपराध घट गया। कौन सा तथ्य इस विचार का सबसे अच्छा समर्थन करता है कि लाइटों के कारण अपराध घटा?', ['Crime fell only in areas with new lights, not in areas without', 'अपराध केवल नई लाइट वाले इलाकों में घटा, बिना लाइट वाले इलाकों में नहीं'],
     [['The lights are very bright', 'लाइटें बहुत तेज़ हैं'], ['The town is quite old', 'कस्बा काफ़ी पुराना है'], ['Crime also fell in a nearby town', 'पास के कस्बे में भी अपराध घटा']],
     'A fall only where lights were added, and none elsewhere, points to the lights as the cause.', 'गिरावट केवल वहीं जहाँ लाइटें लगीं, और अन्यत्र नहीं, तो लाइटें ही कारण लगती हैं।'),

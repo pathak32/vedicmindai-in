@@ -98,7 +98,7 @@ export const RA3_LOGIC = [
     ['A is first, E last and C third. B is left of C, so B is second and D is fourth. D is next to E.', 'A पहला, E आखिरी और C तीसरा है। B, C के बाएँ है, इसलिए B दूसरा और D चौथा है। E के बगल में D है।']),
   mkQ(SE, 'easy', ['Five people A, B, C, D and E sit in a row in this order from left to right. How many people sit between A and E?', 'पाँच व्यक्ति A, B, C, D और E बाएँ से दाएँ इसी क्रम में एक पंक्ति में बैठे हैं। A और E के बीच कितने व्यक्ति हैं?'], '3', ['2', '4', '5'],
     ['Between A and E sit B, C and D: three people.', 'A और E के बीच B, C और D बैठे हैं: तीन व्यक्ति।']),
-  mkQ(SE, 'easy', ['In a row of four, M is second from the left, N is at the right end and O sits to the left of M. Who sits between M and N?', 'चार की पंक्ति में M बाएँ से दूसरा है, N दाएँ छोर पर है और O, M के बाएँ बैठा है। M और N के बीच कौन है?'], 'P', ['O', 'Nobody', 'Cannot be said'],
+  mkQ(SE, 'easy', ['Four people M, N, O and P sit in a row. M is second from the left, N is at the right end and O sits to the left of M. Who sits between M and N?', 'चार लोग M, N, O और P एक पंक्ति में बैठे हैं। M बाएँ से दूसरा है, N दाएँ छोर पर है और O, M के बाएँ बैठा है। M और N के बीच कौन है?'], 'P', ['O', 'Nobody', 'Cannot be said'],
     ['O is first, M second, N fourth, so P is third. P sits between M and N.', 'O पहला, M दूसरा, N चौथा है, इसलिए P तीसरा है। M और N के बीच P है।']),
 
   mkQ(SE, 'medium', ['A, B, C, D and E sit in a row facing north. B is at the right end. A is immediately left of B. C sits in the middle. E is not at the left end. Who is at the left end?', 'A, B, C, D और E उत्तर की ओर मुख करके एक पंक्ति में बैठे हैं। B दाएँ छोर पर है। A, B के ठीक बाएँ है। C बीच में है। E बाएँ छोर पर नहीं है। बाएँ छोर पर कौन है?'], 'D', ['A', 'C', 'E'],

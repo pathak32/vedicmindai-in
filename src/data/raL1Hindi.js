@@ -54,6 +54,9 @@ const W = {
   Wheat: ['गेहूँ', 'grain'], Rice: ['चावल', 'grain'], Corn: ['मक्का', 'grain'],
   Doctor: ['डॉक्टर', 'profession'], Teacher: ['शिक्षक', 'profession'], Engineer: ['इंजीनियर', 'profession'],
   Tree: ['पेड़', 'plant'],
+  Grapes: ['अंगूर', 'fruit'], Guava: ['अमरूद', 'fruit'], Pear: ['नाशपाती', 'fruit'], Goat: ['बकरी', 'animal'],
+  Train: ['रेलगाड़ी', 'vehicle'], Truck: ['ट्रक', 'vehicle'], Scooter: ['स्कूटर', 'vehicle'], Tractor: ['ट्रैक्टर', 'vehicle'], Ship: ['जहाज़', 'vehicle'],
+  Cupboard: ['अलमारी', 'furniture'], Sitar: ['सितार', 'instrument'],
   // Words with no group of their own, used only as the odd one out.
   India: ['भारत', null], School: ['स्कूल', null], Bread: ['ब्रेड', null], Cotton: ['कपास', null],
   Painting: ['चित्रकारी', null], Cloud: ['बादल', null], Happy: ['ख़ुश', null], Sphere: ['गोला', null],
@@ -68,12 +71,12 @@ const CUSTOM = {
   'Which one does not belong: Milk, Curd, Cheese, Bread?': { exp: ['दूध, दही और पनीर डेयरी उत्पाद हैं। ब्रेड गेहूँ के आटे से बनती है, दूध से नहीं।', 'Milk and Cheese are dairy products. Bread is made from wheat flour, not milk.'] },
   'Which one does not belong: Doctor, Teacher, Engineer, School?': { exp: ['डॉक्टर और इंजीनियर पेशे हैं। स्कूल एक जगह है, पेशा नहीं।', 'Doctor and Engineer are professions (people). School is a place, not a profession.'] },
   'Which one does not belong: Triangle, Rectangle, Square, Sphere?': { exp: ['त्रिभुज और वर्ग समतल, 2D आकृतियाँ हैं। गोला ठोस, 3D आकार है।', 'Triangle and Square are flat, 2D shapes. Sphere is a solid, 3D shape.'] },
-  'Which one does not belong: Sun, Moon, Star, River?': { exp: ['सूरज और तारा आकाश में दिखने वाली वस्तुएँ हैं। नदी पृथ्वी की सतह का भू-आकार है।', 'Sun and Star are objects seen in the sky. River is a landform on Earth\'s surface.'] },
+  'Which one does not belong: Sun, Moon, Star, River?': { exp: ['सूरज, चाँद और तारा आकाश में दिखने वाली वस्तुएँ हैं। नदी पृथ्वी की सतह पर बहने वाला पानी है।', 'Sun, Moon and Star are objects seen in the sky. River is a body of water on Earth\'s surface.'] },
   'Which one does not belong: Wheat, Rice, Corn, Cotton?': { exp: ['गेहूँ और मक्का खाए जाने वाले अनाज हैं। कपास एक रेशेदार फसल है, जिसे खाया नहीं जाता।', 'Wheat and Corn are food grains people eat. Cotton is a fibre crop, not eaten as food.'] },
   'Which one does not belong: Piano, Painting?': null,
   'Which one does not belong: Piano, Guitar, Drum, Painting?': { exp: ['पियानो और ढोल वाद्य यंत्र हैं। चित्रकारी एक दृश्य कला है, वाद्य यंत्र नहीं।', 'Piano and Drum are musical instruments. Painting is a visual art form, not an instrument.'] },
   'Which one does not belong: 2, 4, 7, 8?': { exp: ['2, 4 और 8 सम संख्याएँ हैं। 7 एक विषम संख्या है, इसलिए यह नहीं जुड़ता।', '2, 4, and 8 are all even numbers. 7 is an odd number — it doesn\'t belong.'] },
-  'Which one does not belong: Ant, Bee, Spider, Elephant?': { exp: ['चींटी और मधुमक्खी कीड़े हैं। हाथी स्तनधारी है, बहुत बड़ा और संरचना में अलग।', 'Ant and Bee are insects. Elephant is a mammal, much larger and structurally different.'] },
+  'Which one does not belong: Ant, Bee, Butterfly, Elephant?': { exp: ['चींटी, मधुमक्खी और तितली कीड़े हैं। हाथी स्तनधारी है, बहुत बड़ा और संरचना में अलग।', 'Ant, Bee and Butterfly are insects. Elephant is a mammal, much larger and structurally different.'] },
 };
 
 const EN_EXP_SEP = /, | and /;
@@ -158,7 +161,7 @@ export function localizeNumberSeries(q) {
 // Analogies: every word in the chapter, translated. The Hindi uses the A : B :: C : ? form,
 // and the explanation states the same relation in words.
 const AN = {
-  Hand: 'हाथ', Glove: 'दस्ताना', Foot: 'पैर', Shoe: 'जूता', Sock: 'मोजा', Leg: 'टाँग',
+  Hand: 'हाथ', Knee: 'घुटना', Glove: 'दस्ताना', Foot: 'पैर', Shoe: 'जूता', Sock: 'मोजा', Leg: 'टाँग',
   Bird: 'पक्षी', Nest: 'घोंसला', Bee: 'मधुमक्खी', Hive: 'छत्ता', Flower: 'फूल', Sky: 'आकाश',
   Sun: 'सूरज', Day: 'दिन', Moon: 'चाँद', Night: 'रात', Star: 'तारा',
   Doctor: 'डॉक्टर', Hospital: 'अस्पताल', Teacher: 'शिक्षक', School: 'स्कूल', Book: 'किताब', Student: 'छात्र',
@@ -181,7 +184,8 @@ const AN = {
   Cold: 'ठंडा', Up: 'ऊपर', Down: 'नीचे', Silkworm: 'रेशम का कीड़ा', Silk: 'रेशम', Airport: 'हवाई अड्डा',
   Cockpit: 'कॉकपिट', Plane: 'विमान', Harbour: 'बंदरगाह', Forest: 'जंगल', Galaxy: 'आकाशगंगा',
   Pride: 'झुंड', Flock: 'झुंड', Crow: 'कौआ', Kennel: 'कुत्ते का घर', Air: 'हवा', Ship: 'जहाज़',
-  Pilot: 'पायलट',
+  Pilot: 'पायलट', Finger: 'उँगली', Toe: 'पैर की उँगली', Fly: 'उड़ना', Swim: 'तैरना', Ink: 'स्याही',
+  Paint: 'पेंट', Page: 'पन्ना', Brick: 'ईंट', Wall: 'दीवार', Hungry: 'भूखा', Thirsty: 'प्यासा',
   Lion: 'शेर',
 };
 
@@ -264,9 +268,12 @@ export function localizeRanking(q) {
   const ansHi = rkName(q.answer);
   const chain = q.exp.match(/Chain: ([^.]+)\./);
   let expHi;
+  let chain2;
   if (chain) {
     const names = chain[1].split(' > ').map((n) => rkName(n.trim()));
     expHi = `क्रम: ${names.join(' > ')}। ${ansHi} ${q.exp.includes('top') ? 'सबसे ऊपर' : q.exp.includes('bottom') ? 'सबसे नीचे' : 'बीच में'} है।`;
+  } else if ((chain2 = q.exp.match(/^The chain of heights goes ([^,]+), so (\w+) is the shortest\.$/))) {
+    expHi = `लंबाई का क्रम ${chain2[1].split(' > ').map((n) => rkName(n.trim())).join(' > ')} है, इसलिए सबसे कम लंबाई ${rkName(chain2[2])} की है।`;
   } else {
     return { ...q, prompt: { en: q.prompt, hi: promptHi }, options: optionsHi, exp: { en: q.exp, hi: q.exp } };
   }
@@ -294,8 +301,8 @@ const RK_MANUAL = {
     hi: 'एक दौड़ में, रानी सैम से पहले खत्म हुई, और सैम टीना से पहले खत्म हुआ। पहले कौन आया?',
     exp: 'क्रम: रानी > सैम > टीना। रानी सबसे ऊपर है — वह पहले आई।',
   },
-  'Of 5 friends, Raj is 2nd tallest. Who is taller than Raj?': {
-    hi: '5 मित्रों में, राज दूसरा सबसे लंबा है। राज से कौन लंबा है?',
+  'Of 5 friends, Raj is 2nd tallest. How many friends are taller than Raj?': {
+    hi: '5 मित्रों में, राज दूसरा सबसे लंबा है। राज से कितने मित्र लंबे हैं?',
     exp: 'दूसरा सबसे लंबा होने का मतलब है कि राज से ठीक एक व्यक्ति लंबा है — सिर्फ़ 1 व्यक्ति।',
   },
   'Sita ranks 5th from the top in a class of 20. What is her rank from the bottom?': {
@@ -536,7 +543,7 @@ const brOf = (b) => (BR_REL[b][1] === 'f' ? 'की' : 'का');
 
 const BR_MANUAL = {
   '"This is my father\'s son, but not me." Who is it?': ['"यह मेरे पिता का बेटा है, पर मैं नहीं।" यह कौन है?', 'आपके पिता का बेटा या तो आप हैं या आपका भाई। चूँकि वह आप नहीं हैं, इसलिए वह आपका भाई है।'],
-  'A boy says: "She is the daughter of the only son of my grandfather." Who is she to the boy?': ['एक लड़का कहता है: "वह मेरे दादा के इकलौते बेटे की बेटी है।" वह लड़के की कौन है?', 'लड़के के दादा का इकलौता बेटा लड़के के अपने पिता हैं। लड़की उन्हीं की बेटी है — इसलिए वह लड़के की बहन है।'],
+  'A boy says: "She is the daughter of the only son of my father\'s father." Who is she to the boy?': ['एक लड़का कहता है: "वह मेरे दादा के इकलौते बेटे की बेटी है।" वह लड़के की कौन है?', 'लड़के के दादा का इकलौता बेटा लड़के के अपने पिता हैं। लड़की उन्हीं की बेटी है — इसलिए वह लड़के की बहन है।'],
   'A man points to a woman and says, "She is my mother\'s mother." Who is she to him?': ['एक आदमी एक महिला की ओर इशारा करके कहता है, "वह मेरी माँ की माँ है।" वह उसकी कौन है?', 'आदमी की माँ की माँ उसकी नानी होती है।'],
   'A woman points to a man and says, "He is my father\'s father." Who is he to her?': ['एक महिला एक पुरुष की ओर इशारा करके कहती है, "वह मेरे पिता के पिता हैं।" वह उसके कौन हैं?', 'महिला के पिता के पिता उसके दादा होते हैं।'],
   'A man says, "This is my son\'s daughter." Who is she to the man?': ['एक आदमी कहता है, "यह मेरे बेटे की बेटी है।" वह आदमी की कौन है?', 'आदमी के बेटे की बेटी उसकी पोती होती है।'],
@@ -614,8 +621,8 @@ const CL_MANUAL = {
 
 function clPrompt(p) {
   let m;
-  if ((m = p.match(/^If today is (\w+), what day will it be after (\d+) days\?$/))) return `यदि आज ${CL_DAY[m[1]]} है, तो ${m[2]} दिन बाद कौन-सा दिन होगा?`;
-  if ((m = p.match(/^If today is (\w+), what day was it (\d+) days ago\?$/))) return `यदि आज ${CL_DAY[m[1]]} है, तो ${m[2]} दिन पहले कौन-सा दिन था?`;
+  if ((m = p.match(/^If today is (\w+), what day will it be after (\d+) days?\?$/))) return `यदि आज ${CL_DAY[m[1]]} है, तो ${m[2]} दिन बाद कौन-सा दिन होगा?`;
+  if ((m = p.match(/^If today is (\w+), what day was it (\d+) days? ago\?$/))) return `यदि आज ${CL_DAY[m[1]]} है, तो ${m[2]} दिन पहले कौन-सा दिन था?`;
   if ((m = p.match(/^Which day comes (\d+) days (after|before) (\w+)\?$/))) return `${CL_DAY[m[3]]} से ${m[1]} दिन ${m[2] === 'after' ? 'बाद' : 'पहले'} कौन-सा दिन आता है?`;
   if ((m = p.match(/^If (\w+) 1st is a (\w+), what day is \1 (\d+)(?:st|nd|rd|th)\?$/))) return `यदि 1 ${CL_MON[m[1]]} ${CL_DAY[m[2]]} है, तो ${m[3]} ${CL_MON[m[1]]} को कौन-सा दिन होगा?`;
   return null;
@@ -624,8 +631,8 @@ function clPrompt(p) {
 function clExp(e, ans) {
   let m;
   if (/^Counting the days forward\/backward/.test(e)) return `सप्ताह के 7-दिन के चक्र में दिनों को आगे/पीछे गिनने पर ${CL_DAY[ans]} मिलता है।`;
-  if ((m = e.match(/^(\d+) days after (\w+) is (\w+), since each week has 7 days\.$/))) return `${CL_DAY[m[2]]} के ${m[1]} दिन बाद ${CL_DAY[m[3]]} आता है, क्योंकि हर सप्ताह में 7 दिन होते हैं।`;
-  if ((m = e.match(/^(\d+) days before (\w+) is (\w+)\.$/))) return `${CL_DAY[m[2]]} से ${m[1]} दिन पहले ${CL_DAY[m[3]]} था।`;
+  if ((m = e.match(/^(\d+) days? after (\w+) is (\w+), since each week has 7 days\.$/))) return `${CL_DAY[m[2]]} के ${m[1]} दिन बाद ${CL_DAY[m[3]]} आता है, क्योंकि हर सप्ताह में 7 दिन होते हैं।`;
+  if ((m = e.match(/^(\d+) days? before (\w+) is (\w+)\.$/))) return `${CL_DAY[m[2]]} से ${m[1]} दिन पहले ${CL_DAY[m[3]]} था।`;
   if ((m = e.match(/^(\d+) days after (\w+) is (\w+)\.$/))) return `${CL_DAY[m[2]]} के ${m[1]} दिन बाद ${CL_DAY[m[3]]} आता है।`;
   return null;
 }
@@ -655,7 +662,7 @@ const MR_SIDE = { left: 'बायीं', right: 'दायीं' };
 const MR_PART = { hand: 'हाथ', foot: 'पैर' };
 
 const MR_MANUAL = {
-  'In a mirror, does "3:00" on a clock face appear reversed as which time position?': ['दर्पण में घड़ी के चेहरे पर "3:00" उलटकर किस समय की स्थिति पर दिखाई देता है?', 'घड़ी का चेहरा बाएँ से दाएँ उलट जाता है। 3:00 की स्थिति (दायीं ओर) बायीं ओर चली जाती है, जो 9:00 की स्थिति है।'],
+  'In a mirror, the 3:00 position on a clock face appears as which position?': ['दर्पण में घड़ी के चेहरे की 3:00 की स्थिति किस स्थिति के रूप में दिखाई देती है?', 'घड़ी का चेहरा बाएँ से दाएँ उलट जाता है। 3:00 की स्थिति (दायीं ओर) बायीं ओर चली जाती है, जो 9:00 की स्थिति है।'],
   'In a mirror, which clock position does 6:00 appear as?': ['दर्पण में 6:00 की स्थिति किस स्थिति के रूप में दिखाई देती है?', '6:00 की स्थिति ऊर्ध्वाधर दर्पण-अक्ष पर (ठीक नीचे) होती है, इसलिए बाएँ-दाएँ उलटने से वह प्रभावित नहीं होती — वह 6:00 पर ही रहती है।'],
   'In a mirror, the 9:00 position on a clock face appears as which position?': ['दर्पण में घड़ी के चेहरे की 9:00 की स्थिति किस स्थिति के रूप में दिखाई देती है?', 'घड़ी का चेहरा बाएँ से दाएँ उलट जाता है। 9:00 की स्थिति (बायीं ओर) दायीं ओर चली जाती है, जो 3:00 की स्थिति है।'],
   'In a mirror, the 12:00 position on a clock face appears as which position?': ['दर्पण में घड़ी के चेहरे की 12:00 की स्थिति किस स्थिति के रूप में दिखाई देती है?', '12:00 की स्थिति ऊर्ध्वाधर दर्पण-अक्ष पर (ठीक ऊपर) होती है, इसलिए बाएँ-दाएँ उलटने से वह प्रभावित नहीं होती — वह 12:00 पर ही रहती है।'],
@@ -725,8 +732,8 @@ const PT_MANUAL = {
   'A line pattern: 1 line, 2 lines, 3 lines. How many lines in the 5th figure?': ['रेखाओं का पैटर्न: 1 रेखा, 2 रेखाएँ, 3 रेखाएँ। 5वीं आकृति में कितनी रेखाएँ होंगी?', 'हर आकृति में एक रेखा जुड़ती है। 5वीं आकृति में 5 रेखाएँ होंगी।'],
   'A shape shrinks: 5 dots, 4 dots, 3 dots, 2 dots. How many dots come next?': ['एक आकृति घटती है: 5 बिंदु, 4 बिंदु, 3 बिंदु, 2 बिंदु। अगली आकृति में कितने बिंदु होंगे?', 'हर चरण में एक बिंदु घटता है। अगली आकृति में 1 बिंदु होगा।'],
   'A dot pattern: 2 dots, 4 dots, 6 dots. How many dots in the 5th figure?': ['बिंदुओं का पैटर्न: 2 बिंदु, 4 बिंदु, 6 बिंदु। 5वीं आकृति में कितने बिंदु होंगे?', 'हर आकृति में 2 बिंदु जुड़ते हैं (सम संख्याएँ)। 5वीं आकृति में 10 बिंदु होंगे।'],
-  'A figure has 1 side, then 2 sides, then 3 sides. How many sides does the 6th figure have?': ['एक आकृति में पहले 1 भुजा, फिर 2 भुजाएँ, फिर 3 भुजाएँ हैं। 6वीं आकृति में कितनी भुजाएँ होंगी?', 'हर आकृति में एक भुजा जुड़ती है। 6वीं आकृति में 6 भुजाएँ होंगी।'],
-  'A shape doubles in size each step: small, medium, large, ? -- what comes next?': ['एक आकृति हर चरण में आकार में दोगुनी होती है: छोटा, मध्यम, बड़ा, ? — आगे क्या आएगा?', 'हर चरण में आकार दोगुना होता है। अगला आकार बहुत बड़ा होगा।'],
+  'A pattern has 1 stick, then 2 sticks, then 3 sticks. How many sticks does the 6th figure have?': ['एक पैटर्न में पहले 1 तीली, फिर 2 तीलियाँ, फिर 3 तीलियाँ हैं। 6वीं आकृति में कितनी तीलियाँ होंगी?', 'हर आकृति में एक तीली जुड़ती है। 6वीं आकृति में 6 तीलियाँ होंगी।'],
+  'A shape gets one size bigger each step: small, medium, large, ? -- what comes next?': ['एक आकृति हर चरण में एक साइज़ बड़ी होती जाती है: छोटा, मध्यम, बड़ा, ? — आगे क्या आएगा?', 'हर चरण में आकृति एक साइज़ बड़ी होती है: छोटा, मध्यम, बड़ा, फिर बहुत बड़ा।'],
   'A pattern grows by 3 each time: 3, 6, 9, 12. What comes next in the sequence of shapes?': ['एक पैटर्न हर बार 3 से बढ़ता है: 3, 6, 9, 12। आकृतियों के क्रम में आगे क्या आएगा?', 'हर चरण में 3 जुड़ता है। अगला है 12 + 3 = 15।'],
   'A line grows: 2 lines, 4 lines, 6 lines, 8 lines. How many lines in the next figure?': ['एक रेखा-पैटर्न बढ़ता है: 2 रेखाएँ, 4 रेखाएँ, 6 रेखाएँ, 8 रेखाएँ। अगली आकृति में कितनी रेखाएँ होंगी?', 'हर आकृति में 2 रेखाएँ जुड़ती हैं। अगली आकृति में 10 रेखाएँ होंगी।'],
   'A shape shrinks by half each step: large, medium, small, ? -- what comes next?': ['एक आकृति हर चरण में आधी होती जाती है: बड़ा, मध्यम, छोटा, ? — आगे क्या आएगा?', 'हर चरण में आकार आधा हो जाता है। अगला आकार बहुत छोटा होगा।'],
@@ -755,7 +762,7 @@ function ptExp(e) {
   if ((m = e.match(/^(\d+) x (\d+) = 360 degrees, a complete full rotation -- the shape is back exactly where it started\.$/))) return `${m[1]} × ${m[2]} = 360°, यानी पूरा एक चक्कर — आकृति ठीक उसी स्थिति में वापस आ जाती है जहाँ से शुरू हुई थी।`;
   if ((m = e.match(/^Each number goes up by (\d+)\.$/))) return `हर संख्या ${m[1]} से बढ़ती है।`;
   if ((m = e.match(/^Each number is the sum of the two numbers before it\. Next: (\d+)\.$/))) return `हर संख्या अपने पिछली दो संख्याओं का योग है। अगली संख्या: ${m[1]}।`;
-  if (e === 'Each number is multiplied by 2.') return 'हर संख्या को 2 से गुणा किया जाता है।';
+  if ((m = e.match(/^Each number is multiplied by (\d+)\.$/))) return `हर संख्या को ${m[1]} से गुणा किया जाता है।`;
   return null;
 }
 

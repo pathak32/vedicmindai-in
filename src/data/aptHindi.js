@@ -25,7 +25,7 @@ const GL = {
   Shiny: 'चमकदार', Short: 'छोटा', Shout: 'चिल्लाना', Sick: 'बीमार', Simple: 'सरल', Sleepy: 'नींद में', Slow: 'धीमा', Small: 'छोटा',
   Smart: 'चतुर', Speedy: 'तेज़ रफ़्तार', Start: 'शुरू करना', Stop: 'रुकना', Strong: 'मज़बूत', Sunny: 'धूप वाला', Tall: 'लंबा',
   Timid: 'डरपोक', Tiny: 'नन्हा', Trip: 'सफ़र', Ugly: 'बदसूरत', Unhappy: 'अप्रसन्न', Up: 'ऊपर', Warm: 'गुनगुना', Weak: 'कमज़ोर',
-  Wealthy: 'धनवान', Wet: 'गीला', Whole: 'पूरा', Wide: 'चौड़ा', Win: 'जीतना', Wrong: 'गलत', Yell: 'चीखना', Young: 'जवान',
+  Wealthy: 'धनवान', Chilly: 'सर्द', Wet: 'गीला', Whole: 'पूरा', Wide: 'चौड़ा', Win: 'जीतना', Wrong: 'गलत', Yell: 'चीखना', Young: 'जवान',
 };
 const wg = (s) => (GL[s] ? `${s} (${GL[s]})` : s);
 const WM_MANUAL = {
@@ -222,12 +222,15 @@ export function localizeSpeedMaths(q) {
   } else if ((m = q.prompt.match(/^Find (\d+) × 11 quickly\. \(Hint: split the digits and add the middle\.\)$/))) {
     hi = `${m[1]} × 11 जल्दी से निकालिए। (संकेत: अंकों को अलग करके बीच में उनका योग रखें।)`;
     if ((e = q.exp.match(/^(\d+) × 11 = (\d+)\.$/))) exp = `${e[1]} × 11 = ${e[2]}।`;
+    else if ((e = q.exp.match(/^Write (\d), then (\d) \+ (\d) = (\d+) in the middle, then (\d): (\d+) × 11 = (\d+)\.$/))) exp = `पहले ${e[1]} लिखें, फिर बीच में ${e[2]} + ${e[3]} = ${e[4]}, फिर ${e[5]}: ${e[6]} × 11 = ${e[7]}।`;
+    else if ((e = q.exp.match(/^Write (\d), then (\d) \+ (\d) = (\d+) in the middle, then (\d)\. Carry the 1 from (\d+) to the (\d): (\d+) × 11 = (\d+)\.$/))) exp = `पहले ${e[1]} लिखें, फिर बीच में ${e[2]} + ${e[3]} = ${e[4]}, फिर ${e[5]}। ${e[6]} का 1 हासिल ${e[7]} में जोड़ें: ${e[8]} × 11 = ${e[9]}।`;
   } else if ((m = q.prompt.match(/^Find (\d+) × 99 quickly\. \(Hint: multiply by 100, then subtract the number\.\)$/))) {
     hi = `${m[1]} × 99 जल्दी से निकालिए। (संकेत: 100 से गुणा करें, फिर संख्या घटाएँ।)`;
     if ((e = q.exp.match(/^(\d+) × 100 − (\d+) = (\d+)\.$/))) exp = `${e[1]} × 100 − ${e[2]} = ${e[3]}।`;
   } else if ((m = q.prompt.match(/^Find (\d+) × (\d+) using the base 100 method\.$/))) {
     hi = `आधार 100 विधि से ${m[1]} × ${m[2]} निकालिए।`;
     if ((e = q.exp.match(/^Both numbers are near 100\. The answer is (\d+)\.$/))) exp = `दोनों संख्याएँ 100 के पास हैं। उत्तर ${e[1]} है।`;
+    else if ((e = q.exp.match(/^Nikhilam base 100: deviations (\S+) and (\S+)\. Cross: (\S+)\. Product of deviations: (\S+)\. Combine: (.+)\.$/))) exp = `निखिलम आधार 100: विचलन ${e[1]} और ${e[2]}। तिर्यक: ${e[3]}। विचलनों का गुणनफल: ${e[4]}। जोड़ने पर: ${e[5]}।`;
   }
   if (!hi || !exp) return q;
   return bi(q, hi, exp, id);
@@ -249,7 +252,7 @@ const VC = {
   Dolphin: 'डॉल्फ़िन', Shark: 'शार्क', Eagle: 'चील', Sculpture: 'मूर्तिकला', Painting: 'चित्रकला', Drawing: 'रेखाचित्र', Artwork: 'कलाकृति',
   Number: 'संख्या', Weather: 'मौसम', Murmur: 'बुदबुदाना', Orange: 'संतरा/नारंगी', Banana: 'केला', Mango: 'आम', Grapes: 'अंगूर',
   Papaya: 'पपीता', Potato: 'आलू', Sitar: 'सितार', Peas: 'मटर', Brinjal: 'बैंगन', Spinach: 'पालक', Onion: 'प्याज़', Carrot: 'गाजर',
-  Apple: 'सेब', Cat: 'बिल्ली', Dog: 'कुत्ता', Horse: 'घोड़ा', Cow: 'गाय', Flute: 'बाँसुरी', Car: 'कार', Truck: 'ट्रक', Purple: 'बैंगनी',
+  Apple: 'सेब', Cat: 'बिल्ली', Dog: 'कुत्ता', Horse: 'घोड़ा', Cow: 'गाय', Flute: 'बाँसुरी', Car: 'कार', Truck: 'ट्रक', Purple: 'बैंगनी', Pink: 'गुलाबी', Bus: 'बस', Train: 'रेलगाड़ी', Yellow: 'पीला',
 };
 const vg = (s) => (VC[s] ? `${s} (${VC[s]})` : s);
 const VC_CAT = { fruits: 'फल', vehicles: 'वाहन', instruments: 'वाद्य-यंत्र', animals: 'जानवर', vegetables: 'सब्ज़ियाँ', colours: 'रंग' };
@@ -285,6 +288,9 @@ export function localizeVerbalClassification(q) {
   exp = VC_MANUAL[q.exp];
   if (!exp && (e = q.exp.match(/^([\w, ]+) are all (\w+)\. (\w+) is (\w+)\.$/)) && VC_CAT[e[2]] && VC_CAT[e[4]]) {
     exp = `${e[1].split(', ').map(vg).join(', ')} — सभी ${VC_CAT[e[2]]} हैं। ${vg(e[3])} ${VC_CAT[e[4]]} में आता है।`;
+  }
+  if (!exp && (e = q.exp.match(/^(\w+), (\w+) and (\w+) are all (\w+)\. (\w+) (?:is|are) an? (?:musical )?(\w+)\.$/)) && VC_CAT[e[4]] && VC_CAT[`${e[6]}s`]) {
+    exp = `${vg(e[1])}, ${vg(e[2])} और ${vg(e[3])} — सभी ${VC_CAT[e[4]]} हैं। ${vg(e[5])} ${VC_CAT[`${e[6]}s`]} में आता है।`;
   }
   if (!exp) return q;
   return bi(q, hi, exp, vg);
@@ -330,6 +336,7 @@ const CN_OPT = {
   Circle: 'वृत्त', Square: 'वर्ग', Triangle: 'त्रिभुज', 'Adjacent squares': 'आसन्न (सटे हुए) वर्ग', 'Cannot be determined': 'निर्धारित नहीं किया जा सकता',
   'Two squares away in the same row': 'एक ही पंक्ति में दो वर्ग दूर', 'Straight line of 6': '6 वर्गों की सीधी रेखा', 'Cross shape': 'क्रॉस आकार',
   'Row of 4 with one above the first and one below the last': '4 की पंक्ति, पहले के ऊपर एक और आख़िरी के नीचे एक',
+  'Next to each other': 'एक-दूसरे के बगल में', 'They overlap': 'वे एक-दूसरे पर चढ़ जाते हैं', 'Opposite each other': 'एक-दूसरे के विपरीत',
   Yes: 'हाँ', No: 'नहीं', 'Only sometimes': 'केवल कभी-कभी', 'One of the 4 middle squares': 'बीच के 4 वर्गों में से कोई एक', 'None of them': 'इनमें से कोई नहीं',
   'The one at the end of the arm': 'भुजा के सिरे वाला वर्ग', 'Depends on which squares are removed': 'इस पर निर्भर करता है कि कौन-से वर्ग हटाए गए',
 };
@@ -337,24 +344,24 @@ const cnOpt = (o) => CN_OPT[o] || o;
 const CN_MANUAL = {
   'A cube net (unfolded cube) has how many squares?': ['घन का जाल (खुला हुआ घन) कितने वर्गों से बना होता है?', 'घन के 6 फलक होते हैं, इसलिए उसके खुले जाल में हमेशा ठीक 6 वर्ग होते हैं।'],
   'A cross-shaped cube net has a row of four squares with one square above the row and one square below it. How many squares does it have in total?': ['क्रॉस आकार के घन-जाल में चार वर्गों की एक पंक्ति है, जिसके ऊपर एक वर्ग और नीचे एक वर्ग है। उसमें कुल कितने वर्ग हैं?', 'क्रॉस आकार के घन-जाल को मोड़कर पूरा घन बनाने के लिए कुल ठीक 6 वर्ग चाहिए।'],
-  'When a cube net folds up, which two faces end up OPPOSITE each other: the top face of the net, or a face two squares away in the same row?': ['जब घन का जाल मुड़ता है, तो कौन-से दो फलक एक-दूसरे के सामने (विपरीत) आ जाते हैं: जाल का ऊपरी फलक, या एक ही पंक्ति में दो वर्ग दूर वाला फलक?', 'मानक क्रॉस आकार के जाल में, एक ही पंक्ति/स्तंभ में ठीक एक वर्ग के अंतर पर स्थित फलक मोड़ने पर एक-दूसरे के विपरीत आ जाते हैं।'],
+  'A cube net has a straight row of 4 squares. Two squares in that row have exactly one square between them. Once the net is folded, where are those two faces?': ['एक घन-जाल में 4 वर्गों की एक सीधी पंक्ति है। उस पंक्ति के दो वर्गों के बीच ठीक एक वर्ग है। जाल मोड़ने के बाद वे दोनों फलक कहाँ होंगे?', '4 वर्गों की पंक्ति घन के चारों ओर पट्टी की तरह लिपट जाती है। जिन फलकों के बीच एक वर्ग होता है, वे घन की आमने-सामने (विपरीत) भुजाओं पर आते हैं।'],
   'How many edges meet at each corner of a cube?': ['घन के हर कोने पर कितने किनारे मिलते हैं?', 'घन के हर कोने पर ठीक 3 किनारे मिलते हैं।'],
   'If you cut a cube exactly in half through its center (parallel to one face), what shape is the cross-section?': ['यदि आप घन को उसके केंद्र से ठीक आधा काटें (एक फलक के समानांतर), तो अनुप्रस्थ काट की आकृति क्या होगी?', 'घन को उसके किसी फलक के समानांतर काटने पर हमेशा वर्गाकार अनुप्रस्थ काट बनती है।'],
   'A cube has 6 faces. If one face is red, how many faces are NOT red?': ['घन के 6 फलक होते हैं। यदि एक फलक लाल है, तो कितने फलक लाल नहीं हैं?', 'कुल 6 फलक में से 1 लाल फलक घटाने पर 5 फलक बचते हैं जो लाल नहीं हैं।'],
   'Which of these is NOT a valid cube net: a cross shape (a row of 4 with one square above and one below), a straight line of 6 squares, or a row of 4 squares with one square above the first and one below the last?': ['इनमें से कौन-सा मान्य घन-जाल नहीं है: क्रॉस आकार (4 की पंक्ति जिसके ऊपर एक और नीचे एक वर्ग), 6 वर्गों की सीधी रेखा, या 4 वर्गों की पंक्ति जिसके पहले वर्ग के ऊपर एक और आख़िरी के नीचे एक वर्ग हो?', '6 वर्गों की सीधी रेखा मोड़कर घन नहीं बनाया जा सकता — वर्ग एक-दूसरे पर चढ़ जाएँगे। क्रॉस आकार (4 की पंक्ति, ऊपर एक और नीचे एक वर्ग) सही मुड़कर घन बनाता है, और 4 की पंक्ति जिसके पहले के ऊपर एक और आख़िरी के नीचे एक वर्ग हो वह भी (11 मान्य जालों में से एक) घन बनाता है।'],
   'If a cube is labeled 1-6 on its faces like a die, and 1 is opposite 6, 2 is opposite 5, what must 3 be opposite to?': ['यदि घन के फलकों पर पासे की तरह 1-6 लिखा है, और 1 सामने 6 के है, 2 सामने 5 के है, तो 3 किसके सामने होना चाहिए?', 'मानक पासे में विपरीत फलकों का योग हमेशा 7 होता है। चूँकि 1-6 और 2-5 की जोड़ियाँ (दोनों का योग 7) हैं, इसलिए 3 की जोड़ी 4 के साथ बनेगी (3+4=7)।'],
-  'A cube net is unfolded flat. How many squares in the net touch (are adjacent to) the square that will become the TOP face?': ['घन का जाल सपाट खुला है। जाल के कितने वर्ग उस वर्ग को छूते (उससे सटे) हैं जो ऊपरी फलक बनेगा?', 'घन में ऊपरी फलक ठीक 4 अन्य फलकों से सटा होता है (नीचे वाले को छोड़कर, जो उसके विपरीत है)।'],
+  'A cube net is folded into a cube. How many faces of the cube touch the TOP face?': ['एक घन-जाल को मोड़कर घन बनाया गया। घन के कितने फलक ऊपरी फलक को छूते हैं?', 'घन में ऊपरी फलक ठीक 4 अन्य फलकों से सटा होता है (नीचे वाले को छोड़कर, जो उसके विपरीत है)।'],
   'If you fold a cross-shaped net into a cube, how many squares fold upward to become the sides?': ['यदि आप क्रॉस आकार के जाल को मोड़कर घन बनाएँ, तो कितने वर्ग ऊपर की ओर मुड़कर बगल के फलक बनते हैं?', 'एक केंद्रीय वर्ग वाले मानक क्रॉस आकार के जाल में, उससे सीधे जुड़े 4 वर्ग ऊपर मुड़कर 4 बगल के फलक बनते हैं।'],
   'How many edges connect the top face to the bottom face of a cube (out of 12 total edges)?': ['घन के कुल 12 किनारों में से कितने किनारे ऊपरी फलक को निचले फलक से जोड़ते हैं?', '12 कुल किनारे − 4 (ऊपर) − 4 (नीचे) = 4 ऊर्ध्वाधर किनारे जो ऊपर को नीचे से जोड़ते हैं।'],
   'If a die shows 4 on top, which number is on the bottom (opposite the top)?': ['यदि पासे के ऊपर 4 दिख रहा है, तो नीचे (ऊपर के विपरीत) कौन-सी संख्या है?', 'मानक पासे में विपरीत फलकों का योग 7 होता है। यदि ऊपर 4 है, तो नीचे (विपरीत) 7−4=3 होगा।'],
-  'A cube net has 6 squares arranged in an L-shape. Can this fold into a valid cube?': ['एक घन-जाल में 6 वर्ग L-आकार में सजे हैं। क्या यह मुड़कर मान्य घन बन सकता है?', 'घन के 11 अलग-अलग मान्य जाल होते हैं, और 6 वर्गों की कई L-आकार की व्यवस्थाएँ सही मुड़कर घन बनाती हैं।'],
+  'A net is a straight row of 5 squares with one more square attached to the side of the end square (an L shape). Can this fold into a cube?': ['एक जाल में 5 वर्गों की सीधी पंक्ति है और आख़िरी वर्ग के बगल में एक और वर्ग जुड़ा है (L आकार)। क्या यह मुड़कर घन बन सकता है?', '5 वर्गों की पंक्ति मुड़कर घन नहीं बन सकती: पहला और पाँचवाँ वर्ग एक ही फलक पर आ जाएँगे। घन के जाल में कभी भी एक सीधी पंक्ति में 4 से ज़्यादा वर्ग नहीं होते।'],
   'How many faces of a cube can you see at once when looking at one corner?': ['किसी एक कोने की ओर देखने पर घन के एक साथ कितने फलक दिखाई देते हैं?', 'घन के किसी कोने को सीधे देखने पर आप उसके 6 फलकों में से ठीक 3 एक साथ देख सकते हैं।'],
   'In a cross-shaped cube net with a center square and 4 squares around it plus 1 more attached at the end of one arm, which square becomes opposite the center square when folded?': ['केंद्रीय वर्ग और उसके चारों ओर 4 वर्गों वाले, तथा एक भुजा के सिरे पर 1 और वर्ग जुड़े क्रॉस आकार के घन-जाल में, मोड़ने पर कौन-सा वर्ग केंद्रीय वर्ग के विपरीत आता है?', 'किसी एक भुजा के सिरे पर जुड़ा वर्ग मुड़कर घूम जाता है और केंद्रीय वर्ग के ठीक विपरीत फलक बनता है।'],
   'A cube is painted on all 6 faces, then cut into 8 equal smaller cubes (2×2×2). How many small cubes have paint on exactly 3 faces?': ['एक घन के सभी 6 फलकों पर रंग किया गया, फिर उसे 8 बराबर छोटे घनों (2×2×2) में काटा गया। कितने छोटे घनों के ठीक 3 फलकों पर रंग है?', '2×2×2 कटाई में हर एक छोटा घन कोने वाला घन होता है, इसलिए सभी 8 के ठीक 3 फलकों पर रंग होता है।'],
   'How many faces of a cube touch (are adjacent to) the bottom face?': ['घन के कितने फलक निचले फलक को छूते (उससे सटे) हैं?', 'ऊपरी फलक की तरह, घन का निचला फलक भी ठीक 4 अन्य फलकों से सटा होता है (ऊपरी फलक को छोड़कर, जो उसके विपरीत है)।'],
   'Does a full 3×2 rectangular grid of 6 squares fold into a valid cube?': ['क्या 6 वर्गों का पूरा 3×2 आयताकार ग्रिड मुड़कर मान्य घन बनाता है?', '6 वर्गों का पूरा 3×2 आयत मुड़कर घन नहीं बन सकता — वर्ग एक-दूसरे पर चढ़ जाएँगे, इसलिए वह घन के 11 मान्य जालों में से नहीं है।'],
   'A cube has how many pairs of opposite (parallel) faces?': ['घन में विपरीत (समांतर) फलकों की कितनी जोड़ियाँ होती हैं?', 'घन के 6 फलक ठीक 3 विपरीत जोड़ियाँ बनाते हैं (ऊपर-नीचे, बायाँ-दायाँ, आगे-पीछे)।'],
-  "In a cube's net, how many faces are NOT adjacent to the Top face (only the opposite Bottom face)?": ['घन के जाल में, कितने फलक ऊपरी फलक से सटे नहीं हैं (केवल विपरीत निचला फलक)?', 'केवल निचला फलक (ठीक ऊपरी के विपरीत) ऊपरी से सटा नहीं है — बाकी सभी 4 फलक उससे सटे हैं।'],
+  'In a cube, how many faces do NOT touch the Top face?': ['एक घन में कितने फलक ऊपरी फलक को नहीं छूते?', 'केवल निचला फलक (ठीक ऊपरी के विपरीत) ऊपरी से सटा नहीं है — बाकी सभी 4 फलक उससे सटे हैं।'],
 };
 export function localizeCubeNets(q) {
   if (q.chapter !== 'cube-nets-folding' || typeof q.prompt !== 'string') return q;
@@ -544,9 +551,9 @@ const RS2_MANUAL = {
   "A table shows 3 warehouses' stock: WH1 500, WH2 750, WH3 620. If a reorder is triggered when stock falls below 600, which warehouse(s) need reordering?": ['एक तालिका 3 गोदामों का स्टॉक दिखाती है: WH1 500, WH2 750, WH3 620। यदि स्टॉक 600 से नीचे गिरने पर दोबारा ऑर्डर किया जाता है, तो किन गोदामों को दोबारा ऑर्डर की ज़रूरत है?', '600 से नीचे: WH1 (500)। WH2 (750) और WH3 (620) दोनों 600 से ऊपर हैं।'],
   'Anil scored higher than Bimal. Bimal scored higher than Charu. A table shows their attendance %: Anil 90%, Bimal 95%, Charu 85%. Does the student with the highest score also have the highest attendance?': ['अनिल के अंक बिमल से अधिक हैं। बिमल के अंक चारु से अधिक हैं। एक तालिका उनकी उपस्थिति % दिखाती है: अनिल 90%, बिमल 95%, चारु 85%। क्या सबसे अधिक अंक वाले छात्र की उपस्थिति भी सबसे अधिक है?', 'अंकों का क्रम: अनिल > बिमल > चारु। उपस्थिति: बिमल (95%) > अनिल (90%) > चारु (85%)। सबसे अधिक अंक वाला (अनिल) सबसे अधिक उपस्थिति वाला (बिमल) नहीं है।'],
   "A table shows 5 products' monthly returns: A 12, B 8, C 15, D 5, E 10. If a product with more than 10 returns is flagged for quality review, how many products are flagged?": ['एक तालिका 5 उत्पादों की मासिक वापसी दिखाती है: A 12, B 8, C 15, D 5, E 10। यदि 10 से अधिक वापसी वाले उत्पाद को गुणवत्ता समीक्षा के लिए चिह्नित किया जाता है, तो कितने उत्पाद चिह्नित होंगे?', '10 से अधिक: A (12) और C (15) = 2 उत्पाद। B (8), D (5), E (10) नहीं हैं (E=10, 10 से अधिक नहीं है)।'],
-  "No mammal lays eggs, with one known exception: the platypus. A table lists 'Animal: Platypus, Lays eggs: Yes, Class: Mammal'. Is this entry consistent with general mammal biology?": ['कोई भी स्तनधारी अंडे नहीं देता, सिवाय एक ज्ञात अपवाद के: प्लैटिपस। एक तालिका में दर्ज है \'जानवर: प्लैटिपस, अंडे देता है: हाँ, वर्ग: स्तनधारी\'। क्या यह प्रविष्टि स्तनधारियों के सामान्य जीव-विज्ञान से संगत है?', 'पूर्वधारणा स्पष्ट रूप से कहती है कि प्लैटिपस एक अपवाद है, इसलिए प्लैटिपस के लिए अंडे देने वाले स्तनधारी की प्रविष्टि संगत है, विरोधाभासी नहीं।'],
+  "Almost no mammals lay eggs, and the platypus is a well-known exception. A table lists 'Animal: Platypus, Lays eggs: Yes, Class: Mammal'. Is this entry consistent with general mammal biology?": ['लगभग कोई भी स्तनधारी अंडे नहीं देता, और प्लैटिपस इसका एक जाना-माना अपवाद है। एक तालिका में दर्ज है \'जानवर: प्लैटिपस, अंडे देता है: हाँ, वर्ग: स्तनधारी\'। क्या यह प्रविष्टि स्तनधारियों के सामान्य जीव-विज्ञान से संगत है?', 'पूर्वधारणा स्पष्ट रूप से कहती है कि प्लैटिपस एक अपवाद है, इसलिए प्लैटिपस के लिए अंडे देने वाले स्तनधारी की प्रविष्टि संगत है, विरोधाभासी नहीं।'],
   "A table shows 4 runners' race times (seconds): R1 45, R2 42, R3 48, R4 42. Who has the FASTEST time, and is there a tie?": ['एक तालिका 4 धावकों के दौड़ के समय (सेकंड) दिखाती है: R1 45, R2 42, R3 48, R4 42। सबसे तेज़ समय किसका है, और क्या कोई बराबरी है?', 'सबसे कम समय = सबसे तेज़। R2=42 और R4=42 दोनों सबसे कम हैं, बराबर।'],
-  "All approved vendors have a rating above 4.0. A table shows Vendor X with rating 4.2 but status 'Not Approved'. Is this consistent?": ['सभी स्वीकृत विक्रेताओं की रेटिंग 4.0 से ऊपर है। एक तालिका में विक्रेता X की रेटिंग 4.2 है पर स्थिति \'अस्वीकृत\' है। क्या यह संगत है?', 'नियम कहता है कि स्वीकृत विक्रेताओं की रेटिंग > 4.0 होती है; ऊँची रेटिंग वाली \'अस्वीकृत\' प्रविष्टि एक चिह्नित असंगति है जिसकी जाँच होनी चाहिए।'],
+  "All approved vendors have a rating above 4.0. A table shows Vendor X with rating 4.2 but status 'Not Approved'. Is this consistent?": ['सभी स्वीकृत विक्रेताओं की रेटिंग 4.0 से ऊपर है। एक तालिका में विक्रेता X की रेटिंग 4.2 है पर स्थिति \'अस्वीकृत\' है। क्या यह संगत है?', 'नियम केवल इतना कहता है कि स्वीकृत विक्रेताओं की रेटिंग 4.0 से ऊपर होती है। यह नहीं कहता कि 4.0 से ऊपर वाला हर विक्रेता स्वीकृत है, इसलिए 4.2 रेटिंग वाला अस्वीकृत विक्रेता किसी नियम को नहीं तोड़ता।'],
   "A table shows 3 classes' average scores: Class A 72, Class B 68, Class C 75. If a class needs an average of 70+ to advance, how many classes advance?": ['एक तालिका 3 कक्षाओं के औसत अंक दिखाती है: कक्षा A 72, कक्षा B 68, कक्षा C 75। यदि आगे बढ़ने के लिए कक्षा का औसत 70+ चाहिए, तो कितनी कक्षाएँ आगे बढ़ेंगी?', 'औसत ≥ 70: कक्षा A (72) और कक्षा C (75) = 2 कक्षाएँ। कक्षा B (68) नहीं।'],
   'Deepa is older than Esha. Esha is older than Farah. A table shows their reading speeds (words/min): Deepa 200, Esha 220, Farah 210. Is age order the same as reading-speed order?': ['दीपा, एशा से बड़ी है। एशा, फ़राह से बड़ी है। एक तालिका उनकी पढ़ने की गति (शब्द/मिनट) दिखाती है: दीपा 200, एशा 220, फ़राह 210। क्या उम्र का क्रम पढ़ने की गति के क्रम जैसा ही है?', 'उम्र का क्रम: दीपा > एशा > फ़राह। गति का क्रम (सबसे तेज़ पहले): एशा > फ़राह > दीपा। ये अलग-अलग क्रम हैं।'],
   'A table shows 3 students\' marks: Aman 72, Bela unknown, Chetan 78. Chetan is the second-highest scorer. The topper must score at least 10 more than the second-highest. What is the minimum possible score for the topper (Bela)?': ['एक तालिका 3 छात्रों के अंक दिखाती है: अमन 72, बेला अज्ञात, चेतन 78। चेतन दूसरे सबसे अधिक अंक वाला है। टॉपर के अंक दूसरे सबसे अधिक से कम से कम 10 अधिक होने चाहिए। टॉपर (बेला) के लिए न्यूनतम संभव अंक क्या है?', 'दूसरा सबसे अधिक = चेतन (78)। टॉपर के कम से कम 78+10=88 अंक होने चाहिए, इसलिए बेला के लिए न्यूनतम संभव अंक 88 है।'],
@@ -574,7 +581,7 @@ export function localizeReasoningConnectSecondary(q) {
 // ── Verbal Reasoning ──
 const VR = {
   Pen: 'कलम', Write: 'लिखना', Knife: 'चाकू', Cut: 'काटना', Sharp: 'तेज़', Kitchen: 'रसोई', Doctor: 'डॉक्टर', Hospital: 'अस्पताल', Teacher: 'शिक्षक',
-  Student: 'छात्र', Book: 'किताब', School: 'विद्यालय', Fish: 'मछली', Water: 'पानी', Bird: 'पक्षी', Nest: 'घोंसला', Wing: 'पंख', Air: 'हवा',
+  Student: 'छात्र', Book: 'किताब', School: 'विद्यालय', Fish: 'मछली', Water: 'पानी', Bird: 'पक्षी', Nest: 'घोंसला', Feather: 'पर', Wing: 'पंख', Air: 'हवा',
   Hot: 'गर्म', Cold: 'ठंडा', Tall: 'लंबा', Short: 'छोटा', Big: 'बड़ा', High: 'ऊँचा', Puppy: 'पिल्ला', Dog: 'कुत्ता', Kitten: 'बिल्ली का बच्चा',
   Cub: 'शावक', Cat: 'बिल्ली', Foal: 'घोड़े का बच्चा', Author: 'लेखक', Sculptor: 'मूर्तिकार', Statue: 'मूर्ति', Chisel: 'छेनी', Museum: 'संग्रहालय',
   Thermometer: 'थर्मामीटर', Temperature: 'तापमान', Speedometer: 'स्पीडोमीटर', Speed: 'गति', Car: 'कार', Dashboard: 'डैशबोर्ड', Tailor: 'दर्ज़ी',
