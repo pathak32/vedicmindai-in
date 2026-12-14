@@ -49,8 +49,9 @@ const COUNT_EMOJI = [
 ];
 
 const BIG_SMALL = [
-  ['BIGGER', ['🐘 Elephant', '🐜 Ant'], '🐘 Elephant', 'An elephant is much bigger than an ant.'],
-  ['SMALLER', ['🐶 Dog', '🐜 Ant'], '🐜 Ant', 'An ant is much smaller than a dog.'],
+  // Elephant/Ant and Dog/Ant are already in the core bank, so these two pairs are new.
+  ['BIGGER', ['🐱 Cat', '🐯 Tiger'], '🐯 Tiger', 'A tiger is much bigger than a cat.'],
+  ['SMALLER', ['🦒 Giraffe', '🐭 Mouse'], '🐭 Mouse', 'A mouse is much smaller than a giraffe.'],
   ['BIGGER', ['🍓 Strawberry', '🍉 Watermelon'], '🍉 Watermelon', 'A watermelon is much bigger than a strawberry.'],
   ['SMALLER', ['🍍 Pineapple', '🍇 Grapes'], '🍇 Grapes', 'Grapes are much smaller than a pineapple.'],
   ['BIGGER', ['🚲 Bicycle', '🚌 Bus'], '🚌 Bus', 'A bus is much bigger than a bicycle.'],
