@@ -50,10 +50,10 @@ export default function HeroSection() {
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                to="/auth"
+                to="/auth?mode=signup"
                 className="inline-flex items-center gap-2 h-12 px-7 rounded-xl bg-[#3B82F6] text-white font-semibold hover:bg-[#2563EB] transition-colors"
               >
-                {t('startLearningFree')}
+                {t('startFreeOnWeb')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
