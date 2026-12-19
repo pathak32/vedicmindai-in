@@ -343,8 +343,9 @@ export default function DashboardNavbar() {
       }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 16px', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           {/* Logo */}
-          <Link to="/dashboard" style={{ textDecoration: 'none' }}>
-            <span className="font-heading" style={{ fontSize: 22, fontWeight: 700, color: '#0A1628' }}>🧮 VedicMindAI™</span>
+          <Link to="/dashboard" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            <img src="/icons/icon-64.png" alt="" width={30} height={30} style={{ borderRadius: 8, flexShrink: 0 }} />
+            <span className="font-heading" style={{ fontSize: 22, fontWeight: 700, color: '#0A1628', whiteSpace: 'nowrap' }}>VedicMindAI</span>
           </Link>
 
           {/* Desktop links */}

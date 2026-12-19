@@ -69,12 +69,12 @@ const STATIC_META = {
     description: 'VedicMindAI plans start at ₹499/month. Free tier available forever. Vedic Maths, Reasoning & Aptitude for Class 1–12 students and JEE/SSC/CAT aspirants.',
   },
   '/curriculum': {
-    title: 'Vedic Maths Curriculum — 40 Lessons for Class 1–12 & JEE/SSC | VedicMindAI',
-    description: '40 structured Vedic Maths lessons across 4 levels, plus Reasoning & Aptitude tracks. Mapped to Class 1–12 syllabus, JEE, SSC, CAT, and UPSC preparation.',
+    title: 'Vedic Maths Curriculum — 50 Lessons for Class 1–12 & JEE/SSC | VedicMindAI',
+    description: '50 structured Vedic Maths lessons across 4 levels, plus Reasoning & Aptitude tracks. Mapped to Class 1–12 syllabus, JEE, SSC, CAT, and UPSC preparation.',
   },
   '/reviews': {
-    title: 'Student Reviews — VedicMindAI | Real Results from Vedic Maths Learners',
-    description: 'See how students across India are calculating 10× faster with VedicMindAI. Real reviews from Class 6–12 students, parents, and competitive exam aspirants.',
+    title: 'Reviews — VedicMindAI | What Students and Parents Say',
+    description: 'Read reviews of VedicMindAI from students and parents, see the Google Play rating, or try the free Vedic Maths demo with no signup.',
   },
   '/collaborate': {
     title: 'School & Educator Partnerships — VedicMindAI | Vedic Maths for Schools',
@@ -85,16 +85,16 @@ const STATIC_META = {
     description: 'Printable Vedic Maths worksheets and offline practice bundles for students who need screen-free learning. Ideal for parents and teachers.',
   },
   '/terms': {
-    title: 'Terms & Conditions — VedicMindAI™',
+    title: 'Terms & Conditions — VedicMindAI',
     description: "VedicMindAI's terms and conditions of use.",
   },
   '/privacy': {
-    title: 'Privacy Policy — VedicMindAI™',
+    title: 'Privacy Policy — VedicMindAI',
     description: "VedicMindAI's privacy policy — how we collect, use, and protect your data.",
   },
   '/demo': {
-    title: 'Free Vedic Maths Demo — Try 32 Questions, No Signup | VedicMindAI',
-    description: 'Take VedicMindAI\'s free interactive demo — 32 questions across Vedic Maths, Reasoning and Aptitude. No signup needed. See how fast you can calculate.',
+    title: 'Free Vedic Maths Demo — No Signup | VedicMindAI',
+    description: 'Take VedicMindAI\'s free interactive demo. Pick 5, 10 or 15 questions across Vedic Maths, Reasoning and Aptitude. No signup needed. See how fast you can calculate.',
   },
   '/blog': {
     title: 'Vedic Maths Blog — Shortcuts, Tricks & Study Tips | VedicMindAI',
@@ -149,15 +149,11 @@ const STATIC_META = {
     description: 'Meet Hitesh Pathak, the telecom engineer who built VedicMindAI from scratch. Watch the founder video and learn why he created India\'s first AI-powered Vedic Mathematics platform.',
   },
   '/vedic-science': {
-    title: 'Vedic Science — Ancient Physics, Chemistry & Biology | VedicMindAI',
-    description: 'Explore how ancient Vedic knowledge maps to modern science. Vedic Physics, Vedic Chemistry, and Vedic Biology — explained through AI-powered lessons on VedicMindAI.',
-  },
-  '/vedic-science': {
     title: 'Vedic Science — Ancient Physics, Chemistry \u0026 Biology | VedicMindAI',
     description: 'Explore how ancient Vedic knowledge maps to modern science. Vedic Physics, Chemistry, and Biology explained through AI-powered lessons.',
   },
   '/life-skills': {
-    title: 'Life Skills — VedicMindAI™',
+    title: 'Life Skills — VedicMindAI',
     description: 'Practical life skills tracks from VedicMindAI, alongside Vedic Mathematics, Reasoning, and Aptitude.',
   },
 };
@@ -184,7 +180,7 @@ async function getBlogPostMeta(slug) {
     if (!rows || !rows[0]) return null;
     const row = rows[0];
     return {
-      title: `${row.title} — VedicMindAI™`,
+      title: `${row.title} — VedicMindAI`,
       description: row.content.replace(/\s+/g, ' ').trim().slice(0, 155),
       rawTitle: row.title,
       publishedAt: row.published_at || row.created_at,

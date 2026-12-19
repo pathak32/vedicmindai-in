@@ -21,7 +21,7 @@ export default function BlogListPage() {
   const [filter, setFilter] = useState('All');
 
   useEffect(() => {
-    document.title = 'Blog — VedicMindAI™';
+    document.title = 'Vedic Maths Blog — Shortcuts, Tricks & Study Tips | VedicMindAI';
 
     // Blog + BreadcrumbList structured data -- helps Google understand
     // this is a blog index page and can surface breadcrumbs in search

@@ -10,12 +10,11 @@ import VedicAITutorWidget from '@/components/landing/VedicAITutorWidget';
 
 // Below-the-fold sections — lazy loaded so the hero and first
 // sections render immediately without waiting for the full bundle
-const FamiliesReviewsSection  = lazy(() => import('@/components/landing/FamiliesReviewsSection'));
+const ProofSection            = lazy(() => import('@/components/landing/ProofSection'));
 const ComparisonSection       = lazy(() => import('@/components/landing/ComparisonSection'));
 const FeaturesShowcaseSection = lazy(() => import('@/components/landing/FeaturesShowcaseSection'));
 const VideoLibrarySection     = lazy(() => import('@/components/landing/VideoLibrarySection'));
 const HowItWorksSection       = lazy(() => import('@/components/landing/HowItWorksSection'));
-const TestimonialsSection     = lazy(() => import('@/components/landing/TestimonialsSection'));
 const CommunitySection        = lazy(() => import('@/components/landing/CommunitySection'));
 const BlogTeaserSection       = lazy(() => import('@/components/landing/BlogTeaserSection'));
 const FAQSection              = lazy(() => import('@/components/landing/FAQSection'));
@@ -71,12 +70,11 @@ export default function LandingPage() {
       <PurposeSection />
       <FeaturesSection />
       <Suspense fallback={null}>
-        <FamiliesReviewsSection />
+        <ProofSection />
         <ComparisonSection />
         <FeaturesShowcaseSection />
         <VideoLibrarySection />
         <HowItWorksSection />
-        <TestimonialsSection />
         <CommunitySection />
         <BlogTeaserSection />
         <FAQSection />

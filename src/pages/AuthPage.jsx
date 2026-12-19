@@ -492,6 +492,25 @@ export default function AuthPage() {
   const navigate = useNavigate();
   const redirectTo = searchParams.get('redirect');
 
+  // Keep the sign-in page out of Google's results. Google had indexed it,
+  // and a "Sign In" result tells a new searcher nothing about the product.
+  // (vercel.json also sends an X-Robots-Tag: noindex header for /auth.)
+  useEffect(() => {
+    let tag = document.querySelector('meta[name="robots"]');
+    const created = !tag;
+    if (!tag) {
+      tag = document.createElement('meta');
+      tag.setAttribute('name', 'robots');
+      document.head.appendChild(tag);
+    }
+    const previous = tag.getAttribute('content');
+    tag.setAttribute('content', 'noindex, follow');
+    return () => {
+      if (created) tag.remove();
+      else if (previous) tag.setAttribute('content', previous);
+    };
+  }, []);
+
   useEffect(() => {
     if (!loading && user && !pinSetupPending) navigate(redirectTo || '/dashboard', { replace: true });
   }, [user, loading, pinSetupPending]);
@@ -531,7 +550,7 @@ export default function AuthPage() {
           <span key={text} style={{ position:'absolute', fontFamily:'var(--font-mono)', fontSize:13, color:'rgba(255,255,255,0.07)', userSelect:'none', pointerEvents:'none', ...style }}>{text}</span>
         ))}
         <div style={{ position:'relative', zIndex:2, textAlign:'center', maxWidth:360 }}>
-          <span style={{ fontSize:64, display:'block', marginBottom:24 }}>🧮</span>
+          <img src="/icons/icon-192.png" alt="VedicMindAI" width={72} height={72} style={{ display:'block', margin:'0 auto 24px', borderRadius:18 }} />
           <h2 className="font-heading" style={{ fontSize:34, fontWeight:700, color:'white', lineHeight:1.2, marginBottom:24, whiteSpace:'pre-line' }}>
             {t('authHeroTagline')}
           </h2>

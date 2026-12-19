@@ -7,8 +7,9 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.vedicmi
 const STORAGE_KEY = 'vedicmind_site_popup_dismissed';
 const RATING_KEY  = 'vedicmind_site_rating_dismissed';
 const DELAY_MS    = 10000; // 10 seconds
+const SHOW_LOGGED_OUT_POPUP = false;
 
-// Website popup — shown to public visitors after 10 seconds.
+// Website popup — shown after 10 seconds (logged-in users only for now).
 // Two variants:
 //   - Logged-out visitor → "Start free on the web" (web signup, where paid plans work),
 //     with Google Play as a secondary link
@@ -42,7 +43,12 @@ export default function SitePopup() {
       if (localStorage.getItem(RATING_KEY)) return null;
       return 'rate';
     } else {
-      // Show download ask, but not again for 7 days after dismiss
+      // Logged-out visitors no longer get a popup. It covered the hero and
+      // the 5-second challenge (the most engaging part of the page) while
+      // repeating the "Start free" button that is already on screen.
+      // The 'download' variant below is kept in case it is wanted again,
+      // e.g. as an exit-intent prompt.
+      if (!SHOW_LOGGED_OUT_POPUP) return null;
       const dismissed = localStorage.getItem(STORAGE_KEY);
       if (dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 3600 * 1000) return null;
       return 'download';
@@ -119,7 +125,7 @@ export default function SitePopup() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 18 }}>
-                {['40 Vedic Maths lessons, 4 levels', 'Daily Quiz + Battle Mode', 'AI Personal Tutor'].map(f => (
+                {['50 Vedic Maths lessons, 4 levels', 'Daily Quiz + Battle Mode', 'AI Personal Tutor'].map(f => (
                   <div key={f} style={{ display: 'flex', gap: 8, fontSize: 13, color: '#374151' }}>
                     <span style={{ color: '#10B981', flexShrink: 0 }}>✓</span>{f}
                   </div>
