@@ -6,7 +6,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { isRunningInTWA } from '@/lib/isTWA';
 
-const ROOT_ROUTES = ['/', '/dashboard', '/learn', '/practice'];
+const ROOT_ROUTES = ['/', '/dashboard', '/learn', '/practice', '/games'];
 
 // Public pages that already have the website's own top bar (LandingNavbar).
 // On the website, the app-style "Back" bar sat on top of that bar and hid

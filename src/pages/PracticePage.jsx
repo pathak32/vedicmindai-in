@@ -38,6 +38,18 @@ export default function PracticePage() {
                 onTopicChange={setSelectedTopic}
                 onStart={(m) => setMode(m)}
               />
+              <button
+                type="button"
+                onClick={() => navigate('/games')}
+                style={{ marginTop: 20, width: '100%', display: 'flex', alignItems: 'center', gap: 14, textAlign: 'left', background: 'white', border: '1px solid #E5E7EB', borderRadius: 16, padding: 16, cursor: 'pointer', fontFamily: 'var(--font-body)' }}
+              >
+                <span style={{ fontSize: 32 }}>🎮</span>
+                <span style={{ flex: 1 }}>
+                  <span style={{ display: 'block', fontSize: 16, fontWeight: 700, color: '#0A1628' }}>Brain Games</span>
+                  <span style={{ display: 'block', fontSize: 13, color: '#4B5563', marginTop: 2 }}>Daily Vedic Puzzle, Speed Round, Sudoku, Memory Match and the Brain Skills Check</span>
+                </span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: '#3B82F6' }}>Play →</span>
+              </button>
             </>
           )}
           {mode === 'speed' && (

@@ -1,0 +1,38 @@
+name: Daily puzzle reminder
+
+# Sends one "today's puzzle is live" notification a day at 7:00 AM India time.
+# It does nothing on schedule until the repository variable DAILY_PUSH_ENABLED
+# is set to true. A manual run is a dry run unless "send" is ticked.
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+    inputs:
+      send:
+        description: 'Really send (leave unticked for a dry run)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    if: github.event_name == 'workflow_dispatch' || vars.DAILY_PUSH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-audit --no-fund web-push@3 @supabase/supabase-js@2
+      - run: node scripts/send-daily-puzzle-push.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          SEND: ${{ (github.event_name == 'schedule' || inputs.send) && 'yes' || 'no' }}
