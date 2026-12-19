@@ -70,6 +70,9 @@ export default function LandingNavbar() {
             <Link to="/blog" className="text-sm font-medium text-[#4B5563] hover:text-[#0A1628] transition-colors">
               {t('blogNavLabel')}
             </Link>
+            <Link to="/games" className="text-sm font-medium text-[#4B5563] hover:text-[#0A1628] transition-colors">
+              {t('gamesNavLabel')}
+            </Link>
             <Link to="/demo" className="text-sm font-medium text-[#0A1628] border border-[#0A1628] rounded-xl px-4 py-1.5 hover:bg-[#0A1628] hover:text-white transition-colors" style={{ borderWidth: '1.5px' }}>
               {t('tryFreeDemo')}
             </Link>
@@ -138,6 +141,7 @@ export default function LandingNavbar() {
               <Link to="/reviews" onClick={() => setMobileOpen(false)} className="text-left py-4 text-lg font-medium text-[#0A1628] border-b border-[#F0F4FF]" style={{ textDecoration: 'none' }}>{t('reviews')}</Link>
               <button onClick={() => scrollTo('faq')} className="text-left py-4 text-lg font-medium text-[#0A1628] border-b border-[#F0F4FF]">{t('faqSectionLabel')}</button>
               <Link to="/blog" onClick={() => setMobileOpen(false)} className="text-left py-4 text-lg font-medium text-[#0A1628] border-b border-[#F0F4FF]" style={{ textDecoration: 'none' }}>{t('blogNavLabel')}</Link>
+              <Link to="/games" onClick={() => setMobileOpen(false)} className="text-left py-4 text-lg font-medium text-[#0A1628] border-b border-[#F0F4FF]" style={{ textDecoration: 'none' }}>🎮 {t('gamesNavLabel')}</Link>
               <Link to="/about" onClick={() => setMobileOpen(false)} className="text-left py-4 text-lg font-medium text-[#0A1628] border-b border-[#F0F4FF]" style={{ textDecoration: 'none' }}>About</Link>
               <Link to="/demo" onClick={() => setMobileOpen(false)} className="text-left py-4 text-lg font-medium text-[#3B82F6] border-b border-[#F0F4FF]" style={{ textDecoration: 'none' }}>{t('tryFreeDemo')}</Link>
               <Link

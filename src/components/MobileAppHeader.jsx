@@ -4,7 +4,7 @@ import { ChevronLeft } from 'lucide-react';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { useLanguage } from '@/lib/LanguageContext';
 
-const ROOT_ROUTES = ['/', '/dashboard', '/learn', '/practice'];
+const ROOT_ROUTES = ['/', '/dashboard', '/learn', '/practice', '/games'];
 
 export default function MobileAppHeader() {
   const { t } = useLanguage();

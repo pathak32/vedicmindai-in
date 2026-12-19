@@ -49,6 +49,8 @@ export const config = {
     '/for-schools',
     '/tools/vedic-square-calculator',
     '/tools/speed-math-test',
+    '/games',
+    '/games/:game',
     '/sat-math-tricks',
     '/vedic-science',
     '/life-skills',
@@ -109,6 +111,34 @@ const STATIC_META = {
   '/tools/speed-math-test': {
     title: 'Free Online Speed Maths Test — Vedic Maths + Reasoning + Aptitude | VedicMindAI',
     description: 'Test your mental math speed free online. 3 questions, 5 seconds each. Vedic Maths, Reasoning & Aptitude. No signup required. Instant result.',
+  },
+  '/games': {
+    title: 'Free Brain Games: Vedic Maths Puzzles, Sudoku and More | VedicMindAI',
+    description: 'Play free brain games with no sign-up: the Daily Vedic Puzzle, a 60-second Speed Round, Make the Target, Sudoku, Memory Match and a Brain Skills Check.',
+  },
+  '/games/daily-puzzle': {
+    title: 'Daily Vedic Puzzle: a new maths puzzle every day | VedicMindAI',
+    description: 'Find the calculation behind the answer in 6 tries, with a Vedic sutra as your hint. A new puzzle every day, plus a Junior board for kids. Free, no sign-up.',
+  },
+  '/games/brain-skills-check': {
+    title: 'Free Brain Skills Check: get your Brain Skills Score | VedicMindAI',
+    description: '15 quick questions across 5 skills: calculation speed, number patterns, logic, memory and focus. See your top skill and the one to grow. Free, no sign-up.',
+  },
+  '/games/speed-round': {
+    title: '60-second Speed Maths Round with Vedic shortcuts | VedicMindAI',
+    description: 'How many mental maths questions can you answer in one minute? Free speed round with Vedic Maths shortcuts. No sign-up.',
+  },
+  '/games/make-the-target': {
+    title: 'Make the Target: a free number puzzle game | VedicMindAI',
+    description: 'Use four numbers and + − × ÷ to hit the target. A free maths puzzle for kids and adults, with three levels. No sign-up.',
+  },
+  '/games/sudoku': {
+    title: 'Free Sudoku online: 4×4, 6×6 and 9×9 | VedicMindAI',
+    description: 'Play free Sudoku in three sizes and three levels. Every puzzle has exactly one answer. Great for kids and adults. No sign-up.',
+  },
+  '/games/memory-match': {
+    title: 'Memory Match maths game for kids | VedicMindAI',
+    description: 'Flip the cards and match each sum to its answer. A free memory and maths game for young learners. No sign-up.',
   },
   '/for-schools': {
     title: 'VedicMindAI for Schools — Vedic Maths Lab for CBSE, ICSE & Olympiad',

@@ -12,6 +12,7 @@ import { LanguageProvider } from "@/lib/LanguageContext";
 import { Toaster } from "sonner";
 import ProfileCompletionGate from '@/components/ProfileCompletionGate';
 import MobileBottomNav from '@/components/MobileLayout';
+import GamesPopup from '@/components/GamesPopup';
 import MobileAppHeader from '@/components/MobileAppHeader';
 
 // ---------------------------------------------------------------------------
@@ -69,6 +70,13 @@ const VedicSquareCalculatorPage = lazy(() => import('@/pages/VedicSquareCalculat
 const SpeedMathTestPage        = lazy(() => import('@/pages/SpeedMathTestPage'));
 const SATMathTricksPage        = lazy(() => import('@/pages/SATMathTricksPage'));
 const ResetPasswordPage      = lazy(() => import('@/pages/ResetPasswordPage'));
+const GamesHubPage           = lazy(() => import('@/pages/games/GamesHubPage'));
+const DailyPuzzlePage        = lazy(() => import('@/pages/games/DailyPuzzlePage'));
+const SpeedRoundPage         = lazy(() => import('@/pages/games/SpeedRoundPage'));
+const MakeTargetPage         = lazy(() => import('@/pages/games/MakeTargetPage'));
+const SudokuPage             = lazy(() => import('@/pages/games/SudokuPage'));
+const MemoryMatchPage        = lazy(() => import('@/pages/games/MemoryMatchPage'));
+const BrainSkillsCheckPage   = lazy(() => import('@/pages/games/BrainSkillsCheckPage'));
 
 // ---------------------------------------------------------------------------
 // Minimal spinner shown while a lazy chunk is downloading (typically <300 ms
@@ -217,6 +225,13 @@ function RouteTransition() {
                 <Route path="/privacy-policy"      element={<PrivacyPolicy />} />
                 <Route path="/collaborate"         element={<CollaboratePage />} />
                 <Route path="/reset-password"      element={<ResetPasswordPage />} />
+                <Route path="/games"                    element={<GamesHubPage />} />
+                <Route path="/games/daily-puzzle"       element={<DailyPuzzlePage />} />
+                <Route path="/games/speed-round"        element={<SpeedRoundPage />} />
+                <Route path="/games/make-the-target"    element={<MakeTargetPage />} />
+                <Route path="/games/sudoku"             element={<SudokuPage />} />
+                <Route path="/games/memory-match"       element={<MemoryMatchPage />} />
+                <Route path="/games/brain-skills-check" element={<BrainSkillsCheckPage />} />
                 <Route path="*"                    element={<NotFoundPage />} />
               </Routes>
             </Suspense>
@@ -250,6 +265,7 @@ function App() {
                       <MobileAppHeader />
                       <MobileBottomNav />
                       <RouteTransition />
+                      <GamesPopup />
                     </>
                   } />
                 </Routes>

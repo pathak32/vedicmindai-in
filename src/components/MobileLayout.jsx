@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useVedicAuth } from '@/lib/VedicAuthContext';
 
 export default function MobileBottomNav() {
   const { t } = useLanguage();
@@ -8,13 +9,17 @@ export default function MobileBottomNav() {
     { path: '/dashboard',   label: t('home'),        icon: '🏠' },
     { path: '/learn',       label: t('learn'),       icon: '📖' },
     { path: '/practice',    label: t('practice'),    icon: '⚡' },
+    { path: '/games',       label: t('gamesNavLabel'), icon: '🎮' },
     { path: '/leaderboard', label: t('leaderboard'), icon: '🏆' },
   ];
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useVedicAuth() || {};
 
-  // Only show on tab pages
-  const showNav = TABS.some(t => location.pathname === t.path);
+  // Only show on tab pages. /games is public, so visitors who aren't signed
+  // in don't get the app's tab bar there (its other tabs need an account).
+  const showNav = TABS.some(t => location.pathname === t.path)
+    && !(location.pathname === '/games' && !user);
   if (!showNav) return null;
 
   return (
