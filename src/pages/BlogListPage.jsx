@@ -6,6 +6,11 @@ import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useCanonical } from '@/lib/useCanonical';
+import BlogCover from '@/components/blog/BlogCover';
+
+// Show the newest posts first and the rest on demand. The page used to put
+// every post (200+) on screen at once, which made it slow on phones.
+const PAGE_SIZE = 24;
 
 const CATEGORY_COLORS = {
   'Vedic Maths': { bg: '#DBEAFE', color: '#1E40AF' },
@@ -19,6 +24,7 @@ export default function BlogListPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('All');
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   useEffect(() => {
     document.title = 'Vedic Maths Blog — Shortcuts, Tricks & Study Tips | VedicMindAI';
@@ -88,7 +94,7 @@ export default function BlogListPage() {
           {categories.map(c => (
             <button
               key={c}
-              onClick={() => setFilter(c)}
+              onClick={() => { setFilter(c); setVisible(PAGE_SIZE); }}
               style={{
                 padding: '8px 18px', borderRadius: 100,
                 border: filter === c ? 'none' : '1.5px solid rgba(30,64,175,0.15)',
@@ -102,7 +108,20 @@ export default function BlogListPage() {
           ))}
         </div>
 
-        {loading && <p style={{ textAlign: 'center', color: '#6B7280' }}>{t('loadingText')}</p>}
+        {loading && (
+          <div aria-busy="true" aria-label={t('loadingText')} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+            {[0, 1, 2, 3, 4, 5].map(i => (
+              <div key={i} style={{ background: 'white', borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(30,64,175,0.08)' }}>
+                <div style={{ height: 110, background: '#E0E7FF' }} />
+                <div style={{ padding: 22 }}>
+                  <div style={{ height: 16, width: 120, background: '#EEF2FF', borderRadius: 100, marginBottom: 14 }} />
+                  <div style={{ height: 16, width: '90%', background: '#EEF2FF', borderRadius: 4, marginBottom: 8 }} />
+                  <div style={{ height: 16, width: '70%', background: '#EEF2FF', borderRadius: 4 }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
         {!loading && filtered.length === 0 && (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
@@ -112,17 +131,19 @@ export default function BlogListPage() {
         )}
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-          {filtered.map((post, i) => {
+          {filtered.slice(0, visible).map((post, i) => {
             const colors = CATEGORY_COLORS[post.category] || CATEGORY_COLORS['Vedic Maths'];
             const displayTitle = (language === 'hi' && post.title_hi) ? post.title_hi : post.title;
             const displayContent = (language === 'hi' && post.content_hi) ? post.content_hi : post.content;
             return (
-              <motion.div key={post.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+              <motion.div key={post.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i % PAGE_SIZE, 8) * 0.04 }}>
                 <Link to={`/blog/${post.slug}`} style={{ textDecoration: 'none' }}>
                   <div style={{
-                    background: 'white', borderRadius: 16, padding: 22, height: '100%',
+                    background: 'white', borderRadius: 16, height: '100%', overflow: 'hidden',
                     border: '1px solid rgba(30,64,175,0.1)', boxShadow: '0 4px 16px rgba(10,22,40,0.05)',
                   }}>
+                    <BlogCover post={post} height={110} iconSize={30} rounded={0} />
+                    <div style={{ padding: 22 }}>
                     <span style={{
                       display: 'inline-block', background: colors.bg, color: colors.color,
                       borderRadius: 100, padding: '3px 12px', fontSize: 11, fontWeight: 700,
@@ -136,12 +157,28 @@ export default function BlogListPage() {
                     <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#6B7280', lineHeight: 1.6, margin: 0 }}>
                       {displayContent.slice(0, 130)}…
                     </p>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             );
           })}
         </div>
+
+        {!loading && filtered.length > visible && (
+          <div style={{ textAlign: 'center', marginTop: 32 }}>
+            <button
+              type="button"
+              onClick={() => setVisible(v => v + PAGE_SIZE)}
+              style={{
+                padding: '12px 28px', borderRadius: 12, border: '1.5px solid rgba(30,64,175,0.2)', background: 'white',
+                color: '#0A1628', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14, cursor: 'pointer',
+              }}
+            >
+              {t('blogShowMore')} ({filtered.length - visible})
+            </button>
+          </div>
+        )}
       </main>
       <Footer />
     </div>

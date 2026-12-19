@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { School, Mail, Trophy, Brain, BarChart3 } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
 
 // Prominent B2B call-to-action section on the homepage.
@@ -34,7 +35,7 @@ export default function SchoolCTASection() {
               background: 'rgba(99,102,241,0.25)', borderRadius: 100,
               padding: '4px 14px', marginBottom: 14,
             }}>
-              <span style={{ fontSize: 14 }}>🏫</span>
+              <School size={14} color="#A5B4FC" aria-hidden="true" />
               <span style={{ fontSize: 12, fontWeight: 700, color: '#A5B4FC', letterSpacing: 0.5 }}>
                 FOR SCHOOLS & COACHING CENTERS
               </span>
@@ -79,7 +80,7 @@ export default function SchoolCTASection() {
                   fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 14,
                 }}
               >
-                🏫 Apply for Free Pilot →
+                <School size={16} aria-hidden="true" /> Apply for Free Pilot →
               </Link>
               <a
                 href="mailto:admin@vedicmindai.in"
@@ -92,7 +93,7 @@ export default function SchoolCTASection() {
                   fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14,
                 }}
               >
-                ✉️ Email Us
+                <Mail size={16} aria-hidden="true" /> Email Us
               </a>
             </div>
           </div>
@@ -103,10 +104,10 @@ export default function SchoolCTASection() {
             flexShrink: 0, position: 'relative',
           }}>
             {[
-              { icon: '🏆', value: '50', label: 'Vedic Maths Lessons' },
-              { icon: '🧠', value: 'AI', label: 'Personalised Tutor' },
-              { icon: '📊', label: 'Class Progress Dashboard', value: 'Live' },
-            ].map(({ icon, value, label }) => (
+              { Icon: Trophy, value: '50', label: 'Vedic Maths Lessons' },
+              { Icon: Brain, value: 'AI', label: 'Personalised Tutor' },
+              { Icon: BarChart3, label: 'Class Progress Dashboard', value: 'Live' },
+            ].map(({ Icon, value, label }) => (
               <div key={label} style={{
                 background: 'rgba(255,255,255,0.08)',
                 border: '1px solid rgba(255,255,255,0.12)',
@@ -114,7 +115,7 @@ export default function SchoolCTASection() {
                 display: 'flex', alignItems: 'center', gap: 12,
                 minWidth: 200,
               }}>
-                <span style={{ fontSize: 22 }}>{icon}</span>
+                <Icon size={22} color="#FBBF24" aria-hidden="true" />
                 <div>
                   <div style={{ fontSize: 18, fontWeight: 800, color: 'white', lineHeight: 1 }}>{value}</div>
                   <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 2 }}>{label}</div>

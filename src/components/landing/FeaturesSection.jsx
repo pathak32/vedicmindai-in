@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Brain, BookOpen, BarChart3 } from 'lucide-react';
+import { Brain, BookOpen, BarChart3, Swords } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
 
 export default function FeaturesSection() {
@@ -10,7 +10,7 @@ export default function FeaturesSection() {
     { icon: Brain, title: t('feature1Title'), desc: t('feature1Desc') },
     { icon: BookOpen, title: t('feature2Title'), desc: t('feature2Desc') },
     { icon: BarChart3, title: t('feature3Title'), desc: t('feature3Desc') },
-    { icon: null, emoji: '🥊', title: t('feature4Title'), desc: t('feature4Desc'), comingSoon: false, isLive: true },
+    { icon: Swords, title: t('feature4Title'), desc: t('feature4Desc'), comingSoon: false, isLive: true },
   ];
 
   return (
@@ -39,10 +39,7 @@ export default function FeaturesSection() {
               className="glass-card p-8 hover:shadow-lg transition-shadow"
             >
               <div className="w-14 h-14 rounded-2xl bg-[#F0F4FF] flex items-center justify-center mb-6">
-                {f.emoji
-                  ? <span style={{ fontSize: 28 }}>{f.emoji}</span>
-                  : <f.icon className="w-7 h-7 text-[#1E40AF]" />
-                }
+                <f.icon className="w-7 h-7 text-[#1E40AF]" aria-hidden="true" />
               </div>
               <h3 className="font-heading text-xl font-bold text-[#0A1628] mb-3">{f.title}</h3>
               <p className="text-[#4B5563] leading-relaxed">{f.desc}</p>
@@ -53,7 +50,7 @@ export default function FeaturesSection() {
                   borderRadius: 99, padding: '3px 12px',
                   fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
                 }}>
-                  ✅ {t('badgeLive')}
+                  {t('badgeLive')}
                 </span>
               )}
               {f.comingSoon && (
@@ -64,7 +61,7 @@ export default function FeaturesSection() {
                   borderRadius: 99, padding: '3px 12px',
                   fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
                 }}>
-                  ⚡ {t('badgeComingSoon')}
+                  {t('badgeComingSoon')}
                 </span>
               )}
             </motion.div>

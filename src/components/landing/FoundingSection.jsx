@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Flame, PartyPopper } from 'lucide-react';
 import { getSupabase } from '@/lib/supabaseClient';
 
 const SAFFRON = '#F59E0B';
@@ -52,7 +53,7 @@ export default function FoundingSection({ onJoin, currentUser }) {
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8,
           background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)',
           borderRadius: 30, padding: '5px 16px', marginBottom: 12 }}>
-          <span style={{ fontSize: 14 }}>🔥</span>
+          <Flame size={14} color={SAFFRON} aria-hidden="true" />
           <span style={{ fontSize: 12, fontWeight: 700, color: SAFFRON, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             Founding 500 — Early Bird
           </span>
@@ -95,7 +96,7 @@ export default function FoundingSection({ onJoin, currentUser }) {
       {isFounder ? (
         <div style={{ background: '#ECFDF5', border: '1px solid #6EE7B7', borderRadius: 14,
           padding: '16px 20px', textAlign: 'center' }}>
-          <span style={{ fontSize: 16 }}>🎉</span>
+          <PartyPopper size={16} color="#065F46" aria-hidden="true" style={{ verticalAlign: 'text-bottom' }} />
           <span style={{ fontWeight: 700, color: '#065F46', marginLeft: 8, fontSize: 14 }}>
             You are a Founding Member! (Month {founderMonth})
           </span>

@@ -5,6 +5,8 @@ import LandingNavbar from '@/components/landing/LandingNavbar';
 import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
+import BlogCover from '@/components/blog/BlogCover';
+import { BlogBlock, splitBlocks } from '@/components/blog/BlogContent';
 
 const CATEGORY_COLORS = {
   'Vedic Maths': { bg: '#DBEAFE', color: '#1E40AF' },
@@ -197,7 +199,7 @@ export default function BlogPostPage() {
   // is empty rather than showing a blank page.
   const displayTitle = (language === 'hi' && post.title_hi) ? post.title_hi : post.title;
   const displayContent = (language === 'hi' && post.content_hi) ? post.content_hi : post.content;
-  const paragraphs = displayContent.split(/\n\s*\n/).filter(p => p.trim());
+  const paragraphs = splitBlocks(displayContent);
   // One signup card part-way through the article, so a reader who is
   // convinced half-way down doesn't have to scroll to the very end.
   // Short posts (fewer than 6 paragraphs) only get the end-of-post card.
@@ -284,6 +286,10 @@ export default function BlogPostPage() {
             </span>
           </div>
 
+          <div style={{ margin: '4px 0 22px' }}>
+            <BlogCover post={post} height={150} iconSize={42} />
+          </div>
+
           <h1 className="font-heading" style={{ fontSize: 'clamp(26px,5vw,36px)', fontWeight: 700, color: '#0A1628', marginBottom: 12, lineHeight: 1.3 }}>
             {displayTitle}
           </h1>
@@ -297,7 +303,7 @@ export default function BlogPostPage() {
           <div style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: '#1F2937', lineHeight: 1.8 }}>
             {paragraphs.map((para, i) => (
               <React.Fragment key={i}>
-                <p style={{ marginBottom: 20 }}>{para.trim()}</p>
+                <BlogBlock block={para} />
                 {i === midCtaAfter - 1 && (
                   <aside style={{
                     margin: '8px 0 28px', padding: '20px 22px', borderRadius: 16,

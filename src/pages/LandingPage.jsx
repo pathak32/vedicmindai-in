@@ -2,6 +2,8 @@ import React, { useEffect, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import LandingNavbar from '@/components/landing/LandingNavbar';
 import HeroSection from '@/components/landing/HeroSection';
+import AudiencePaths from '@/components/landing/AudiencePaths';
+import { Zap } from 'lucide-react';
 import MindCheckSection from '@/components/landing/MindCheckSection';
 import SitePopup from '@/components/landing/SitePopup';
 import PurposeSection from '@/components/landing/PurposeSection';
@@ -46,11 +48,12 @@ export default function LandingPage() {
       <SitePopup />
       <LandingNavbar />
       <HeroSection />
+      <AudiencePaths />
       {/* ── Brain vs AI — two-column challenge ── */}
       <div style={{ background: '#0A1628' }}>
         <div style={{ textAlign: 'center', padding: '48px 20px 0', background: 'linear-gradient(to bottom, #0A1628, #0D1E3D)' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: 30, padding: '6px 16px', marginBottom: 14 }}>
-            <span style={{ fontSize: 14 }}>⚡</span>
+            <Zap size={14} color="#F59E0B" aria-hidden="true" />
             <span style={{ fontSize: 12, fontWeight: 700, color: '#F59E0B', letterSpacing: '0.5px', textTransform: 'uppercase' }}>The Challenge</span>
           </div>
           <h2 style={{ fontSize: 'clamp(22px,4vw,34px)', fontWeight: 800, color: 'white', margin: '0 0 10px' }}>
