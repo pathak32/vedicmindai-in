@@ -76,7 +76,7 @@ export default function SitePopup() {
   return (
     <>
       {/* Backdrop */}
-      <div
+      <div data-vm-popup="signup"
         onClick={dismiss}
         style={{
           position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)',

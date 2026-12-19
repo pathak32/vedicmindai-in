@@ -68,6 +68,11 @@ const AboutPage              = lazy(() => import('@/pages/AboutPage'));
 const ForSchoolsPage         = lazy(() => import('@/pages/ForSchoolsPage'));
 const VedicSquareCalculatorPage = lazy(() => import('@/pages/VedicSquareCalculatorPage'));
 const SpeedMathTestPage        = lazy(() => import('@/pages/SpeedMathTestPage'));
+const ToolsHubPage             = lazy(() => import('@/pages/tools/ToolsHubPage'));
+const SquareEndingIn5Page      = lazy(() => import('@/pages/tools/SquareEndingIn5Page'));
+const MultiplyBy11Page         = lazy(() => import('@/pages/tools/MultiplyBy11Page'));
+const NikhilamMultiplicationPage = lazy(() => import('@/pages/tools/NikhilamMultiplicationPage'));
+const DigitSumCheckerPage      = lazy(() => import('@/pages/tools/DigitSumCheckerPage'));
 const SATMathTricksPage        = lazy(() => import('@/pages/SATMathTricksPage'));
 const ResetPasswordPage      = lazy(() => import('@/pages/ResetPasswordPage'));
 
@@ -213,6 +218,11 @@ function RouteTransition() {
                 <Route path="/for-schools"          element={<ForSchoolsPage />} />
                 <Route path="/tools/vedic-square-calculator" element={<VedicSquareCalculatorPage />} />
                 <Route path="/tools/speed-math-test"         element={<SpeedMathTestPage />} />
+                <Route path="/tools"                         element={<ToolsHubPage />} />
+                <Route path="/tools/square-numbers-ending-in-5" element={<SquareEndingIn5Page />} />
+                <Route path="/tools/multiply-by-11"          element={<MultiplyBy11Page />} />
+                <Route path="/tools/nikhilam-multiplication" element={<NikhilamMultiplicationPage />} />
+                <Route path="/tools/digit-sum-checker"       element={<DigitSumCheckerPage />} />
                 <Route path="/sat-math-tricks"             element={<SATMathTricksPage />} />
                 <Route path="/privacy"             element={<PrivacyPolicy />} />
                 <Route path="/privacy-policy"      element={<PrivacyPolicy />} />
