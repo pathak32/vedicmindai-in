@@ -291,7 +291,7 @@ export default function ReviewsPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF' }}>
       <LandingNavbar />
-      <main style={{ maxWidth: 900, margin: '0 auto', padding: '32px 16px 80px' }}>
+      <main style={{ maxWidth: 900, margin: '0 auto', padding: '96px 16px 80px' }}>
 
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
