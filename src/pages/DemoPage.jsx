@@ -333,7 +333,7 @@ export default function DemoPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF' }}>
       <LandingNavbar />
-      <div style={{ paddingTop: 24, paddingBottom: 48 }}>
+      <div style={{ paddingTop: 88, paddingBottom: 48 }}>
         {phase === 'setup' && <SetupScreen onStart={handleStart} />}
         {phase === 'quiz' && <QuizScreen questions={questions} onFinish={handleFinish} />}
         {phase === 'results' && (
