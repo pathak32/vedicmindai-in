@@ -43,8 +43,6 @@ export default function FoundingSection({ onJoin, currentUser }) {
     fetch();
   }, [currentUser?.id]);
 
-  const pct = Math.min(100, Math.round(((500 - seatsLeft) / 500) * 100));
-  const barColor = pct > 80 ? '#EF4444' : pct > 50 ? '#F59E0B' : '#22C55E';
   const isSoldOut = seatsLeft === 0;
 
   return (
@@ -67,20 +65,12 @@ export default function FoundingSection({ onJoin, currentUser }) {
         </p>
       </div>
 
-      {/* Scarcity counter */}
-      <div style={{ background: 'white', borderRadius: 16, padding: '16px 20px',
-        border: '1px solid #E5E7EB', boxShadow: '0 2px 8px rgba(10,22,40,0.06)', marginBottom: 16 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-          <span style={{ fontSize: 12, color: '#9CA3AF' }}>
-            {loading ? 'Checking seats...' : isSoldOut ? 'All 500 seats claimed' : `${500 - seatsLeft} of 500 seats claimed`}
-          </span>
-          <span style={{ fontSize: 12, fontWeight: 700, color: isSoldOut ? '#9CA3AF' : '#EF4444' }}>
-            {isSoldOut ? 'Sold Out' : `Only ${seatsLeft} left!`}
-          </span>
-        </div>
-        <div style={{ background: '#F3F4F6', borderRadius: 99, height: 8 }}>
-          <div style={{ height: 8, borderRadius: 99, background: barColor, width: pct + '%', transition: 'width 0.6s ease' }} />
-        </div>
+      {/* The live "X of 500 seats claimed" counter was removed. It showed
+          "Only 499 left" while loading and then jumped to a much lower
+          number, which looked rigged. The number is still fetched so the
+          offer closes itself when the seats really run out. */}
+      <div style={{ textAlign: 'center', marginBottom: 16, fontSize: 13, color: '#6B7280' }}>
+        {isSoldOut ? 'All 500 Founding seats have been claimed.' : 'Open to the first 500 students only.'}
       </div>
 
       {/* 3-step pricing */}

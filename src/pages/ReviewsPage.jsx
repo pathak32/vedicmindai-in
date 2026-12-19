@@ -253,19 +253,23 @@ export default function ReviewsPage() {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem('vedicmind_reviews') || '[]');
-    // Seed some sample reviews if empty
-    if (stored.length === 0) {
-      const samples = [
-        { id: '1', role: 'Parent', name: 'Sunita', city: 'Mumbai', stars: 5, duration: t('durationMonth1'), text: t('familiesReview1Text'), date: '2025-05-10T00:00:00.000Z', approved: true },
-        { id: '2', role: 'Student', name: 'Arjun', city: 'Pune', stars: 5, duration: t('durationMonths3'), text: t('familiesReview2Text'), date: '2025-05-18T00:00:00.000Z', approved: true },
-        { id: '3', role: 'Parent', name: 'Kavitha', city: 'Chennai', stars: 4, duration: t('durationWeeks2'), text: t('familiesReview3Text'), date: '2025-06-01T00:00:00.000Z', approved: true },
-      ];
-      localStorage.setItem('vedicmind_reviews', JSON.stringify(samples));
-      setReviews(samples);
-    } else {
-      setReviews(stored.filter(r => r.approved));
+    // This page used to seed three sample reviews (Sunita, Arjun, Kavitha)
+    // into localStorage when it was empty, and show them as if they were
+    // real. They were not, so they are gone. Browsers that already have
+    // those samples saved get them cleaned out here (they used ids 1-3;
+    // real submissions use a timestamp id).
+    const SAMPLE_IDS = new Set(['1', '2', '3']);
+    let stored = [];
+    try {
+      stored = JSON.parse(localStorage.getItem('vedicmind_reviews') || '[]');
+    } catch {
+      stored = [];
     }
+    const real = stored.filter(r => !SAMPLE_IDS.has(String(r.id)));
+    if (real.length !== stored.length) {
+      localStorage.setItem('vedicmind_reviews', JSON.stringify(real));
+    }
+    setReviews(real.filter(r => r.approved));
   }, []);
 
   const filtered = reviews
@@ -298,11 +302,13 @@ export default function ReviewsPage() {
             {t('reviewsPageSubtitle')}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+            {reviews.length > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ fontSize: 24, color: '#F59E0B' }}>★</span>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 22, fontWeight: 700, color: '#0A1628' }}>{avgRating}</span>
               <span style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#4B5563' }}>· {reviews.length} {t('reviewsCount')}</span>
             </div>
+            )}
             <button
               onClick={() => setShowForm(true)}
               style={{ padding: '10px 24px', background: '#0A1628', color: 'white', border: 'none', borderRadius: 10, fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600, cursor: 'pointer', minHeight: 44 }}
@@ -364,7 +370,15 @@ export default function ReviewsPage() {
           {filtered.map(r => <ReviewCard key={r.id} review={r} t={t} />)}
           {filtered.length === 0 && (
             <div style={{ textAlign: 'center', padding: '40px 0', color: '#4B5563', fontFamily: 'var(--font-body)' }}>
-              {t('reviewsNoReviews')}
+              <p style={{ margin: '0 0 10px' }}>{t('reviewsNoReviews')}</p>
+              <a
+                href="https://play.google.com/store/apps/details?id=in.vedicmindai.app&showAllReviews=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontSize: 14, fontWeight: 600, color: '#1E40AF' }}
+              >
+                {t('reviewsPlayNote')}
+              </a>
             </div>
           )}
         </div>

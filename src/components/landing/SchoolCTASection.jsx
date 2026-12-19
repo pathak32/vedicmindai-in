@@ -103,7 +103,7 @@ export default function SchoolCTASection() {
             flexShrink: 0, position: 'relative',
           }}>
             {[
-              { icon: '🏆', value: '40+', label: 'Vedic Maths Lessons' },
+              { icon: '🏆', value: '50', label: 'Vedic Maths Lessons' },
               { icon: '🧠', value: 'AI', label: 'Personalised Tutor' },
               { icon: '📊', label: 'Class Progress Dashboard', value: 'Live' },
             ].map(({ icon, value, label }) => (
