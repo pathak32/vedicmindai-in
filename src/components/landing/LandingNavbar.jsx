@@ -10,11 +10,11 @@ export default function LandingNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(
-    () => typeof window !== 'undefined' && localStorage.getItem('playBannerDismissed') === '1'
+    () => typeof window !== 'undefined' && localStorage.getItem('webSignupBannerDismissed') === '1'
   );
   const dismissBanner = () => {
     setBannerDismissed(true);
-    localStorage.setItem('playBannerDismissed', '1');
+    localStorage.setItem('webSignupBannerDismissed', '1');
   };
   const navigate = useNavigate();
   const location = useLocation();
@@ -153,23 +153,32 @@ export default function LandingNavbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile sticky Play Store banner — patch-navbar-applied */}
+      {/* Mobile sticky banner — sends visitors to web signup, where paid plans work.
+          The Play Store stays as a small secondary link. */}
       {!bannerDismissed && (
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-[90] bg-white border-t border-[#E5E7EB] shadow-lg px-4 py-3 flex items-center gap-3">
           <img src="/icons/icon-64.png" alt="VedicMindAI" className="w-10 h-10 rounded-xl flex-shrink-0" />
           <div className="flex-1 min-w-0">
-            <div style={{fontSize:'13px',fontWeight:'700',color:'#0A1628'}}>Learn 10× faster on the App</div>
-            <div style={{fontSize:'11px',color:'#6B7280'}}>Free download · Vedic Maths + Reasoning</div>
+            <div style={{fontSize:'13px',fontWeight:'700',color:'#0A1628'}}>Learn 10× faster, free</div>
+            <div style={{fontSize:'11px',color:'#6B7280'}}>
+              Vedic Maths + Reasoning ·{' '}
+              <a
+                href="https://play.google.com/store/apps/details?id=in.vedicmindai.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{color:'#3B82F6',textDecoration:'underline'}}
+              >
+                Get the app
+              </a>
+            </div>
           </div>
-          <a
-            href="https://play.google.com/store/apps/details?id=in.vedicmindai.app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/auth?mode=signup"
             className="flex-shrink-0 h-9 px-4 rounded-xl bg-[#0A1628] text-white flex items-center"
             style={{fontSize:'13px',fontWeight:'700',textDecoration:'none'}}
           >
-            Install
-          </a>
+            Start free
+          </Link>
           <button
             onClick={dismissBanner}
             className="flex-shrink-0 p-1 text-[#9CA3AF] hover:text-[#374151]"

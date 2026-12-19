@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { isRunningInTWA } from '@/lib/isTWA';
 
@@ -9,7 +10,8 @@ const DELAY_MS    = 10000; // 10 seconds
 
 // Website popup — shown to public visitors after 10 seconds.
 // Two variants:
-//   - Logged-out visitor → "Get the app free on Google Play"
+//   - Logged-out visitor → "Start free on the web" (web signup, where paid plans work),
+//     with Google Play as a secondary link
 //   - Logged-in user who hasn't been asked to rate → "Rate us on Play Store"
 // Rules:
 //   - Never shown inside the Android TWA (they already have the app)
@@ -18,6 +20,7 @@ const DELAY_MS    = 10000; // 10 seconds
 
 export default function SitePopup() {
   const { user } = useVedicAuth();
+  const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
   const [variant, setVariant] = useState(null); // 'download' | 'rate'
 
@@ -55,6 +58,11 @@ export default function SitePopup() {
   function handleCTA() {
     window.open(PLAY_STORE_URL, '_blank', 'noopener noreferrer');
     dismiss();
+  }
+
+  function handleWebSignup() {
+    dismiss();
+    navigate('/auth?mode=signup');
   }
 
   if (!visible || !variant) return null;
@@ -102,10 +110,10 @@ export default function SitePopup() {
                 <img src="/icons/icon-192.png" alt="VedicMindAI" style={{ width: 52, height: 52, borderRadius: 12, flexShrink: 0 }} />
                 <div>
                   <div style={{ fontFamily: 'var(--font-heading)', fontSize: 17, fontWeight: 700, color: '#0A1628', lineHeight: 1.2 }}>
-                    Take VedicMindAI with you
+                    Start learning free
                   </div>
                   <div style={{ fontSize: 12, color: '#6B7280', marginTop: 3 }}>
-                    Free on Google Play · No sign-up needed to explore
+                    Create your free account on the web in a minute
                   </div>
                 </div>
               </div>
@@ -118,16 +126,22 @@ export default function SitePopup() {
                 ))}
               </div>
 
-              <button onClick={handleCTA} style={{
+              <button onClick={handleWebSignup} style={{
                 width: '100%', height: 46, background: '#0A1628', color: 'white',
                 border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 700,
                 cursor: 'pointer', display: 'flex', alignItems: 'center',
                 justifyContent: 'center', gap: 10, fontFamily: 'var(--font-body)',
               }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.82a1.5 1.5 0 0 0 2.07.56l11.04-6.38-2.9-2.9-10.21 8.72zm17.04-12.74L17.5 9.36 14.6 12.25l2.9 2.9 2.72-1.57a1.5 1.5 0 0 0 0-2.6zM2.5.56A1.5 1.5 0 0 0 .5 2v20a1.5 1.5 0 0 0 2 1.44V.5a1.5 1.5 0 0 0 0-.07zM5.25.62L16.17 7 13.27 9.9 2.87.93 5.25.62z"/></svg>
-                Download Free on Google Play
+                Start Free on the Web →
               </button>
-              <div onClick={dismiss} style={{ textAlign: 'center', marginTop: 10, fontSize: 12, color: '#9CA3AF', cursor: 'pointer' }}>
+              <button onClick={handleCTA} style={{
+                width: '100%', marginTop: 8, background: 'none', border: 'none',
+                fontSize: 12, fontWeight: 600, color: '#3B82F6', cursor: 'pointer',
+                fontFamily: 'var(--font-body)',
+              }}>
+                Or get the app on Google Play
+              </button>
+              <div onClick={dismiss} style={{ textAlign: 'center', marginTop: 6, fontSize: 12, color: '#9CA3AF', cursor: 'pointer' }}>
                 Not now
               </div>
             </>

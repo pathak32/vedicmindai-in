@@ -483,12 +483,13 @@ const Err = ({ children }) => <p style={{ color:'#EF4444', fontSize:12, margin:'
 // ─── Main AuthPage ───────────────────────────────────────────────────────────
 export default function AuthPage() {
   const { t } = useLanguage();
-  const [tab, setTab] = useState('signin');
+  const [searchParams] = useSearchParams();
+  // "Start free" buttons link to /auth?mode=signup so new visitors land on Sign Up.
+  const [tab, setTab] = useState(() => (searchParams.get('mode') === 'signup' ? 'signup' : 'signin'));
   // True while a WhatsApp login is choosing a PIN. Keeps the page here until it's saved.
   const [pinSetupPending, setPinSetupPending] = useState(false);
   const { user, loading } = useVedicAuth();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get('redirect');
 
   useEffect(() => {
