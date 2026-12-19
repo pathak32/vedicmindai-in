@@ -21,6 +21,7 @@ import { tagDifficulty } from '../lib/difficulty.js';
 import { APT_LOCALIZERS } from './aptHindi.js';
 import { applyAptDifficulty } from './aptDifficulty.js';
 import { APTITUDE_EXTRA_QUESTIONS } from './aptitudeExtra.js';
+import { APTITUDE_MIDDLE_EXTRA_QUESTIONS } from './aptitudeMiddleExtra.js';
 
 export const APTITUDE_QUESTIONS = [
   { chapter: 'match-the-picture', prompt: 'Which picture matches the Apple?', options: [{ image: 'https://cdn.pixabay.com/photo/2019/10/03/01/44/apple-4522286_640.png', label: 'Apple' }, { image: 'https://cdn.pixabay.com/photo/2019/07/11/10/11/banana-4330436_640.png', label: 'Banana' }, { image: 'https://cdn.pixabay.com/photo/2024/07/11/14/32/orange-8888447_640.png', label: 'Orange' }], answer: 'Apple', exp: 'The Apple picture matches the Apple.' },
@@ -383,10 +384,13 @@ export const APTITUDE_QUESTIONS = [
 ];
 
 // Pre-K questions in emoji text, added so each Pre-K chapter reaches 20.
+// Middle chapters added later (Ratio & Proportion) come from aptitudeMiddleExtra.js.
 // Add the extra questions first, then the Pre-K set, skipping any exact repeat.
-const bankKey = (q) => `${q.chapter}|${q.prompt}|${q.options.map((o) => (typeof o === 'object' ? o.label : String(o))).join(',')}`;
+// Bilingual questions store text as { en, hi }; compare them by their English text.
+const keyText = (v) => (v && typeof v === 'object' ? (v.label ?? v.en) : String(v));
+const bankKey = (q) => `${q.chapter}|${keyText(q.prompt)}|${q.options.map(keyText).join(',')}`;
 const seenKeys = new Set(APTITUDE_QUESTIONS.map(bankKey));
-for (const q of [...APTITUDE_EXTRA_QUESTIONS, ...APTITUDE_PREK_EXTRA_QUESTIONS]) {
+for (const q of [...APTITUDE_EXTRA_QUESTIONS, ...APTITUDE_MIDDLE_EXTRA_QUESTIONS, ...APTITUDE_PREK_EXTRA_QUESTIONS]) {
   const key = bankKey(q);
   if (seenKeys.has(key)) continue;
   seenKeys.add(key);

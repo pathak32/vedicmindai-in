@@ -7,8 +7,10 @@
 //
 // Status as of this file: Level 0 (Pre-K) chapters have simpler
 // parent/teacher-facing notes instead of the full pattern, since toddlers
-// can't read — see prekNote field. Levels 1-2 chapters below are complete.
-// Levels 3-4 (Secondary, Intermediate) not yet built.
+// can't read — see prekNote field. Primary, Middle, Secondary and
+// Intermediate chapters use the full pattern. Middle chapter 2 is still to
+// be written (chapter 3, Ratio & Proportion, was added Dec 2026; its
+// questions live in aptitudeMiddleExtra.js).
 
 export const APTITUDE_CHAPTERS = [
   // ── Level 0: Pre-K ──────────────────────────────────────────────────────
@@ -135,6 +137,21 @@ export const APTITUDE_CHAPTERS = [
     example: { title: { en: 'Which word does NOT belong: Red, Blue, Green, Circle?', hi: 'कौन सा शब्द नहीं जुड़ता: Red, Blue, Green, Circle?' }, lines: [{ en: 'Red, Blue, and Green are all colours', hi: 'Red, Blue, और Green सभी रंग हैं' }, { en: 'Circle is a shape, not a colour', hi: 'Circle एक आकृति है, रंग नहीं' }], result: { en: 'Answer: Circle ✓', hi: 'उत्तर: Circle ✓' } },
     commonMistake: { en: "The most common error is picking a category that's too broad or too vague instead of the SPECIFIC shared category intended. A good check: can you name the category in one precise word?", hi: 'सबसे आम गलती एक ऐसी श्रेणी चुनना है जो बहुत व्यापक या अस्पष्ट है। एक अच्छी जांच: क्या आप श्रेणी को एक सटीक शब्द में नाम दे सकते हैं?' },
     realWorld: { en: 'This exact skill is what a librarian uses to shelve books, what a doctor uses to diagnose symptoms into a category, and what anyone uses organizing files into sensible groups.', hi: 'यही कौशल एक लाइब्रेरियन किताबों को सही जगह रखने के लिए, एक डॉक्टर लक्षणों को पहचानने के लिए इस्तेमाल करता है।' },
+  },
+  {
+    id: 'ratio-proportion', order: 3, level: 'MIDDLE',
+    title: { en: 'Ratio & Proportion', hi: 'अनुपात और समानुपात' },
+    subtitle: { en: 'Numerical Aptitude', hi: 'संख्यात्मक योग्यता' },
+    origin: { en: "A ratio compares two quantities by how many times one fits into the other, and a proportion says two ratios are equal. Indian mathematicians used this idea, the 'rule of three', for trade, recipes and land measurement more than a thousand years ago, and it is still the first numerical topic in almost every Class 6-8 aptitude test because percentages, speed, maps and mixtures are all built on it.", hi: 'अनुपात दो राशियों की तुलना करता है कि एक राशि दूसरी में कितनी बार आती है, और समानुपात बताता है कि दो अनुपात बराबर हैं। भारतीय गणितज्ञ एक हज़ार साल से भी पहले व्यापार, रसोई और ज़मीन नापने में इसी विचार ("त्रैराशिक" नियम) का उपयोग करते थे। आज भी Class 6-8 की लगभग हर Aptitude परीक्षा में यह पहला संख्यात्मक विषय होता है, क्योंकि प्रतिशत, चाल, नक्शे और मिश्रण सब इसी पर टिके हैं।' },
+    steps: [
+      { text: { en: 'Put both quantities in the SAME unit first, then simplify by dividing both terms by their HCF', hi: 'पहले दोनों राशियों को एक ही इकाई में लाएं, फिर दोनों पदों को उनके HCF से भाग देकर सरल करें' }, example: { en: '50 paise : ₹2 = 50 : 200 = 1 : 4', hi: '50 पैसे : ₹2 = 50 : 200 = 1 : 4' } },
+      { text: { en: 'To share an amount in a ratio, add the parts, find the value of ONE part, then multiply', hi: 'किसी राशि को अनुपात में बाँटने के लिए भागों को जोड़ें, एक भाग का मान निकालें, फिर गुणा करें' }, example: { en: '₹120 in 2 : 3 → 5 parts, one part = ₹24, shares ₹48 and ₹72', hi: '₹120 को 2 : 3 में → 5 भाग, एक भाग = ₹24, हिस्से ₹48 और ₹72' } },
+      { text: { en: 'In a proportion a : b = c : d, the outer terms multiply to the same number as the inner terms (a × d = b × c)', hi: 'समानुपात a : b = c : d में बाहरी पदों का गुणनफल भीतरी पदों के गुणनफल के बराबर होता है (a × d = b × c)' }, example: { en: '3 : 5 = 12 : ? → 3 × ? = 5 × 12 = 60, so ? = 20', hi: '3 : 5 = 12 : ? → 3 × ? = 5 × 12 = 60, इसलिए ? = 20' } },
+    ],
+    whyItWorks: { en: 'A ratio does not change when both terms are multiplied or divided by the same number, just like an equivalent fraction. That one fact explains every method in this chapter: simplifying, finding one part, checking a proportion by cross-multiplying, and scaling a map or a recipe up or down.', hi: 'जब किसी अनुपात के दोनों पदों को एक ही संख्या से गुणा या भाग किया जाता है, तो अनुपात नहीं बदलता, ठीक बराबर भिन्नों की तरह। इस अध्याय का हर तरीका इसी एक बात पर टिका है: सरल करना, एक भाग निकालना, तिरछा गुणा करके समानुपात जाँचना, और नक्शे या रेसिपी को बढ़ाना-घटाना।' },
+    example: { title: { en: 'In a class of 35 students, boys and girls are in the ratio 3 : 4. How many girls are there?', hi: '35 विद्यार्थियों की कक्षा में लड़कों और लड़कियों का अनुपात 3 : 4 है। कितनी लड़कियाँ हैं?' }, lines: [{ en: 'Total parts = 3 + 4 = 7, so one part = 35 ÷ 7 = 5 students', hi: 'कुल भाग = 3 + 4 = 7, इसलिए एक भाग = 35 ÷ 7 = 5 विद्यार्थी' }, { en: 'Girls are 4 parts = 4 × 5 = 20 (check: boys = 15, and 15 + 20 = 35)', hi: 'लड़कियाँ 4 भाग = 4 × 5 = 20 (जाँच: लड़के = 15, और 15 + 20 = 35)' }], result: { en: 'Answer: 20 girls ✓', hi: 'उत्तर: 20 लड़कियाँ ✓' } },
+    commonMistake: { en: "The two most common slips: comparing quantities in different units (writing 50 paise : ₹2 as 25 : 1), and dividing the total by one term of the ratio instead of by the SUM of the terms (35 ÷ 4 instead of 35 ÷ 7). Always convert units first, and always add up the parts before finding one part.", hi: 'दो सबसे आम गलतियाँ: अलग-अलग इकाइयों में राशियों की तुलना करना (50 पैसे : ₹2 को 25 : 1 लिख देना), और कुल राशि को भागों के जोड़ की जगह अनुपात के किसी एक पद से भाग देना (35 ÷ 7 की जगह 35 ÷ 4)। हमेशा पहले इकाई एक करें, और एक भाग निकालने से पहले भागों को जोड़ें।' },
+    realWorld: { en: 'Ratios are everywhere: doubling a recipe, mixing paint or cement, reading a map scale, splitting a shared bill fairly, and comparing which pack of biscuits is better value. Later, percentages, speed-time-distance and profit and loss all use exactly these steps.', hi: 'अनुपात हर जगह हैं: रेसिपी को दोगुना करना, पेंट या सीमेंट मिलाना, नक्शे का पैमाना पढ़ना, साझा बिल को सही-सही बाँटना, और यह देखना कि बिस्कुट का कौन सा पैक सस्ता पड़ता है। आगे चलकर प्रतिशत, चाल-समय-दूरी और लाभ-हानि में भी ठीक यही तरीके काम आते हैं।' },
   },
   {
     id: 'percentage-puzzles', order: 4, level: 'MIDDLE',

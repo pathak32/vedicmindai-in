@@ -85,6 +85,10 @@ export function isAptitudeChapterUnlocked(chapterId, sortedChapterIds, level) {
   const idx = sortedChapterIds.indexOf(chapterId);
   if (idx <= 0) return true;
   const scores = getAptitudeScores();
+  // A chapter the student has already scored on stays open. This matters when a new chapter is
+  // slotted in before it (e.g. Middle chapter 3 added Dec 2026): without this, a student who was
+  // already working on Percentage Puzzles would suddenly find it locked again.
+  if (scores[chapterId] !== undefined) return true;
   const prevId = sortedChapterIds[idx - 1];
   return (scores[prevId] ?? 0) >= APTITUDE_PASS_THRESHOLD;
 }
@@ -99,6 +103,9 @@ export function isAptitudeLevelUnlocked(level) {
   const scores = getAptitudeScores();
   const allCleared = (priorLevel) =>
     getAptitudeChaptersByLevel(priorLevel).every((c) => (scores[c.id] ?? 0) >= APTITUDE_PASS_THRESHOLD);
+  // Same reason as above: a level the student has already started stays open even if a new
+  // chapter was later added to the level before it.
+  if (getAptitudeChaptersByLevel(level).some((c) => scores[c.id] !== undefined)) return true;
   if (level === 'MIDDLE') return allCleared('PRIMARY');
   if (level === 'SECONDARY') return allCleared('MIDDLE');
   if (level === 'INTERMEDIATE') return allCleared('SECONDARY');
