@@ -49,9 +49,20 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
+          "@type": ["Organization", "EducationalOrganization"],
+          "@id": "https://www.vedicmindai.in/#org",
           "name": "VedicMindAI",
           "url": "https://www.vedicmindai.in",
+          "logo": "https://www.vedicmindai.in/icons/icon-512.png",
+          "description": "Vedic Maths, Reasoning and Aptitude for school students, taught by an AI tutor in English and Hindi.",
+          "email": "support@vedicmindai.in",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lucknow",
+            "addressRegion": "Uttar Pradesh",
+            "postalCode": "226002",
+            "addressCountry": "IN"
+          },
           "sameAs": [
             "https://instagram.com/vedicmindai",
             "https://youtube.com/@vedicmindai",
@@ -72,6 +83,24 @@
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
         }
       ]
+    }
+    </script>
+    <script type="application/ld+json" id="home-course-ld">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Vedic Maths Course for Class 4 to 10",
+      "description": "50 Vedic Maths lessons with step-by-step sutras, daily practice and an AI tutor, in English and Hindi. The first chapters are free.",
+      "url": "https://www.vedicmindai.in/curriculum",
+      "inLanguage": ["en", "hi"],
+      "educationalLevel": "Class 4 to 10",
+      "provider": { "@id": "https://www.vedicmindai.in/#org" },
+      "isAccessibleForFree": true,
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "Online",
+        "courseWorkload": "PT10M"
+      }
     }
     </script>
   </head>

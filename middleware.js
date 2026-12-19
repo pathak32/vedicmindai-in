@@ -49,6 +49,11 @@ export const config = {
     '/for-schools',
     '/tools/vedic-square-calculator',
     '/tools/speed-math-test',
+    '/tools',
+    '/tools/square-numbers-ending-in-5',
+    '/tools/multiply-by-11',
+    '/tools/nikhilam-multiplication',
+    '/tools/digit-sum-checker',
     '/sat-math-tricks',
     '/vedic-science',
     '/life-skills',
@@ -102,6 +107,26 @@ const STATIC_META = {
     title: 'Free Vedic Square Calculator — Square Any Number in Seconds | VedicMindAI',
     description: 'Square any number instantly using Vedic Maths. See the exact sutra (Nikhilam, Ekadhikena, Duplex) with step-by-step working. Free tool — no signup.',
   },
+  '/tools': {
+    title: 'Free Vedic Maths Tools — Step-by-Step Calculators | VedicMindAI',
+    description: 'Free Vedic Maths calculators that show every step: square numbers ending in 5, multiply by 11, Nikhilam multiplication and digit-sum answer checks. No signup.',
+  },
+  '/tools/square-numbers-ending-in-5': {
+    title: 'Square Any Number Ending in 5 — Free Vedic Maths Checker | VedicMindAI',
+    description: 'Square 35, 85 or 115 in one step with the Ekadhikena Purvena trick. Type a number ending in 5 and see the working. Free, no signup.',
+  },
+  '/tools/multiply-by-11': {
+    title: 'Multiply Any Number by 11 — Free Vedic Maths Trick Calculator | VedicMindAI',
+    description: 'Multiply any number by 11 in your head by adding neighbouring digits. Type a number and see each step, carries included. Free, no signup.',
+  },
+  '/tools/nikhilam-multiplication': {
+    title: 'Multiply Numbers Near 100 or 1000 — Free Nikhilam Calculator | VedicMindAI',
+    description: 'Multiply numbers close to 10, 100 or 1000 with the Nikhilam sutra. Enter two numbers like 97 × 96 and see the step-by-step working. Free.',
+  },
+  '/tools/digit-sum-checker': {
+    title: 'Check a Maths Answer with Digit Sums — Free Navasesh Checker | VedicMindAI',
+    description: 'Check a multiplication or addition answer in seconds with digit sums (casting out nines). See each step and whether the answer can be right. Free.',
+  },
   '/sat-math-tricks': {
     title: 'Vedic Maths for SAT — Master No-Calculator Section | VedicMindAI',
     description: 'Use Vedic Mathematics to ace the SAT no-calculator section. Ancient Indian speed-math techniques for SAT, ACT, GRE, GCSE. Free demo available.',
@@ -132,6 +157,60 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Split stored post text into paragraphs (blank-line separated), the same way
+// BlogContent.jsx does on the client.
+function postParagraphs(content) {
+  return String(content || '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+function looksLikeHeading(p) {
+  if (p.includes('\n') || p.length > 80) return false;
+  if (/[.,;:]$/.test(p)) return false;
+  if (/^(Example|Step|Check|Answer|Practice|Note|Tip)\b/i.test(p)) return false;
+  return p.split(/\s+/).length <= 12;
+}
+
+// Plain HTML copy of the article for crawlers that don't run JavaScript.
+// React's createRoot replaces it as soon as the app starts, and it is styled
+// like the real page so the swap is quiet.
+function articleHtml(meta, slug) {
+  const paras = postParagraphs(meta.content);
+  const body = paras
+    .map((p) => (looksLikeHeading(p)
+      ? `<h2 style="font-size:22px;margin:28px 0 10px;color:#0A1628">${escapeHtml(p)}</h2>`
+      : `<p style="margin:0 0 16px">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`))
+    .join('');
+  return `<main style="max-width:720px;margin:0 auto;padding:96px 16px 60px;font-family:system-ui,-apple-system,sans-serif;line-height:1.7;color:#1F2937;font-size:16px">`
+    + `<p style="margin:0 0 12px"><a href="/blog" style="color:#1E40AF">← Back to Blog</a></p>`
+    + `<h1 style="font-size:32px;line-height:1.25;margin:0 0 20px;color:#0A1628">${escapeHtml(meta.rawTitle)}</h1>`
+    + body
+    + `<p style="margin:28px 0 0"><a href="/auth?mode=signup" style="color:#C2410C;font-weight:700">Learn Vedic Maths free with VedicMindAI</a> · <a href="/tools" style="color:#1E40AF">Free tools</a></p>`
+    + `</main>`;
+}
+
+// FAQPage data when a post is written as questions and answers: a paragraph
+// ending in "?" followed by a paragraph that answers it. Needs at least two pairs.
+function faqEntities(content) {
+  const paras = postParagraphs(content);
+  const pairs = [];
+  for (let i = 0; i < paras.length - 1; i += 1) {
+    const q = paras[i];
+    const a = paras[i + 1];
+    if (q.endsWith('?') && q.length <= 200 && !q.includes('\n') && !a.endsWith('?')) {
+      pairs.push({
+        '@type': 'Question',
+        name: q.replace(/^(Q\d*[.:)]\s*|\d+[.)]\s*)/i, ''),
+        acceptedAnswer: { '@type': 'Answer', text: a.replace(/^A\d*[.:)]\s*/i, '').replace(/\s+/g, ' ') },
+      });
+      i += 1;
+    }
+  }
+  return pairs.length >= 2 ? pairs : null;
+}
+
 async function getBlogPostMeta(slug) {
   // 3-second timeout -- if Supabase is slow, fall through rather than
   // hanging the edge function until Vercel's own timeout kills it.
@@ -153,6 +232,7 @@ async function getBlogPostMeta(slug) {
       title: `${row.title} — VedicMindAI`,
       description: row.content.replace(/\s+/g, ' ').trim().slice(0, 155),
       rawTitle: row.title,
+      content: row.content,
       publishedAt: row.published_at || row.created_at,
     };
   } finally {
@@ -180,6 +260,7 @@ function blogListJsonLd() {
 // the outer-scope `path` variable, which was never accessible here and
 // caused a ReferenceError (silently caught, middleware fell through).
 function blogPostJsonLd(meta, canonicalUrl, slug) {
+  const faq = faqEntities(meta.content);
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -188,7 +269,9 @@ function blogPostJsonLd(meta, canonicalUrl, slug) {
         headline: meta.rawTitle,
         description: meta.description,
         datePublished: meta.publishedAt,
-        author: { '@type': 'Organization', name: 'VedicMindAI' },
+        dateModified: meta.publishedAt,
+        inLanguage: 'en',
+        author: { '@type': 'Organization', name: 'VedicMindAI', url: SITE_URL },
         publisher: {
           '@type': 'Organization',
           name: 'VedicMindAI',
@@ -205,6 +288,7 @@ function blogPostJsonLd(meta, canonicalUrl, slug) {
           { '@type': 'ListItem', position: 3, name: meta.rawTitle, item: canonicalUrl },
         ],
       },
+      ...(faq ? [{ '@type': 'FAQPage', mainEntity: faq }] : []),
     ],
   });
 }
@@ -267,7 +351,15 @@ export default async function middleware(request) {
     }
     if (jsonLd) {
       const safeJsonLd = jsonLd.replace(/<\/script/gi, '<\\/script');
-      html = html.replace('</head>', `<script type="application/ld+json">${safeJsonLd}</script></head>`);
+      html = html.replace('</head>', () => `<script type="application/ld+json">${safeJsonLd}</script></head>`);
+    }
+
+    // The homepage course data in index.html is only for the homepage.
+    html = html.replace(/<script type="application\/ld\+json" id="home-course-ld">[\s\S]*?<\/script>/, '');
+
+    // Blog posts: put the article itself in the HTML for crawlers that don't run JavaScript.
+    if (blogSlug && meta.content) {
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${articleHtml(meta, blogSlug)}</div>`);
     }
 
     // no-store: prevent Vercel CDN from caching this middleware-modified
