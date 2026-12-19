@@ -6,6 +6,7 @@ import { ProgressProvider } from '@/lib/ProgressContext';
 import { ProfileProvider } from '@/lib/ProfileContext';
 import ScrollToTop from '@/lib/ScrollToTop';
 import VisitorTracker from '@/lib/visitorTracking';
+import TitleSync from '@/components/TitleSync';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { LanguageProvider } from "@/lib/LanguageContext";
@@ -238,6 +239,7 @@ function App() {
               <Router>
                 <DarkModeSync />
                 <ScrollToTop />
+                <TitleSync />
                 <VisitorTracker />
                 <Routes>
                   <Route path="/admin-panel" element={

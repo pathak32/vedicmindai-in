@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useCanonical } from '@/lib/useCanonical';
 import { useNavigate } from 'react-router-dom';
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar';
+import LandingNavbar from '@/components/landing/LandingNavbar';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { loadRazorpayScript } from '@/lib/loadRazorpay';
@@ -396,9 +397,13 @@ export default function PricingPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF' }}>
-      <DashboardNavbar />
-      <main style={{ maxWidth: 1200, margin: '0 auto', padding: '48px 16px 80px' }}>
+      {/* Logged-out visitors are on the website, so they get the website
+          header. Only signed-in users see the app header and the
+          "Back to Dashboard" link. */}
+      {user ? <DashboardNavbar /> : <LandingNavbar />}
+      <main style={{ maxWidth: 1200, margin: '0 auto', padding: user ? '48px 16px 80px' : '104px 16px 80px' }}>
 
+        {user && (
         <button
           onClick={() => navigate('/dashboard')}
           style={{
@@ -411,6 +416,7 @@ export default function PricingPage() {
         >
           ← Back to Dashboard
         </button>
+        )}
 
         {isPaid && (
           <div style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: 12, padding: '16px 20px', marginBottom: 24 }}>
@@ -467,7 +473,9 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* International early adopter banner */}
+        {/* International early adopter banner — only when the visitor
+            switches to USD, so Indian visitors see Indian plans first. */}
+        {showUSD && (
         <div style={{
           background: 'linear-gradient(135deg, #0A1628 0%, #1E40AF 100%)',
           borderRadius: 14, padding: '14px 20px', marginBottom: 24,
@@ -491,6 +499,7 @@ export default function PricingPage() {
             🔒 Early Adopter Price
           </div>
         </div>
+        )}
 
         {/* Plan cards */}
         <FoundingSection

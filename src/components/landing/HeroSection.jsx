@@ -48,70 +48,32 @@ export default function HeroSection() {
             <p className="mt-6 text-lg sm:text-xl text-blue-200 font-body leading-relaxed max-w-lg">
               {t('heroDesc')}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            {/* One main action. The demo and the Android app stay as quiet
+                secondary links so the visitor isn't choosing between five
+                buttons and a QR code. */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
                 to="/auth?mode=signup"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-xl bg-[#3B82F6] text-white font-semibold hover:bg-[#2563EB] transition-colors"
+                className="inline-flex items-center gap-2 h-12 px-7 rounded-xl bg-[#F59E0B] text-[#0A1628] font-bold hover:bg-[#FBBF24] transition-colors shadow-lg shadow-amber-500/20"
               >
-                {t('startFreeOnWeb')}
+                {t('startFree')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href="https://play.google.com/store/apps/details?id=in.vedicmindai.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-12 px-5 rounded-xl border-[1.5px] border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
-                style={{ textDecoration: 'none' }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.82a1.5 1.5 0 0 0 2.07.56l11.04-6.38-2.9-2.9-10.21 8.72zm17.04-12.74L17.5 9.36 14.6 12.25l2.9 2.9 2.72-1.57a1.5 1.5 0 0 0 0-2.6zM2.5.56A1.5 1.5 0 0 0 .5 2v20a1.5 1.5 0 0 0 2 1.44V.5a1.5 1.5 0 0 0 0-.07zM5.25.62L16.17 7 13.27 9.9 2.87.93 5.25.62z"/></svg>
-                {t('downloadOnAndroid')}
-              </a>
-
-              {/* QR code — desktop only, lets laptop users scan to install instantly */}
-              <div className="hidden lg:flex items-center gap-3 ml-2 pl-4 border-l border-white/20">
-                <img
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=72x72&data=https://play.google.com/store/apps/details?id=in.vedicmindai.app&bgcolor=0A1628&color=ffffff&format=png&margin=1"
-                  alt="Scan to download VedicMindAI on Google Play"
-                  style={{ width: 64, height: 64, borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)' }}
-                />
-                <div>
-                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', lineHeight: 1.3 }}>Scan with</div>
-                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', lineHeight: 1.3 }}>your phone</div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.8)', lineHeight: 1.3 }}>to install →</div>
-                </div>
-              </div>
-              <button
-                onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-xl border-[1.5px] border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
-              >
-                {t('seeHowItWorks')}
-              </button>
               <Link
                 to="/demo"
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-xl border-[1.5px] border-yellow-400/60 text-yellow-300 font-semibold hover:bg-yellow-400/10 transition-colors"
+                className="inline-flex items-center gap-1.5 text-white/85 font-semibold hover:text-white transition-colors"
                 style={{ textDecoration: 'none' }}
               >
-                ⚡ {t('tryFreeDemo')}
+                {t('tryFreeDemo')}
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="mt-12 flex items-center gap-3">
-              <div className="flex -space-x-2">
-                {['P', 'R', 'A', 'S'].map((letter, i) => (
-                  <div key={i} className="w-8 h-8 rounded-full bg-[#1E40AF] border-2 border-[#0A1628] flex items-center justify-center text-white text-xs font-bold">
-                    {letter}
-                  </div>
-                ))}
-              </div>
-              <p className="text-sm text-blue-200">
-                Trusted by <span className="text-white font-semibold">1,000+</span> students across CBSE, ICSE, UP Board &amp; State Boards
-              </p>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="https://play.google.com/store/apps/details?id=in.vedicmindai.app" target="_blank" rel="noopener noreferrer" style={{ display:"inline-flex", alignItems:"center", gap:6, background:"rgba(255,255,255,0.10)", border:"1px solid rgba(255,255,255,0.20)", borderRadius:30, padding:"5px 12px", textDecoration:"none" }}>
                 <span style={{ color:"#FBBF24", fontSize:13 }}>★★★★★</span>
                 <span style={{ color:"white", fontSize:13, fontWeight:700 }}>5.0</span>
-                <span style={{ color:"rgba(255,255,255,0.55)", fontSize:12 }}>on Google Play · 5 reviews</span>
+                <span style={{ color:"rgba(255,255,255,0.65)", fontSize:12 }}>on Google Play · Android app</span>
               </a>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">

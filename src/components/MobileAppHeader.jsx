@@ -3,15 +3,37 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useVedicAuth } from '@/lib/VedicAuthContext';
+import { isRunningInTWA } from '@/lib/isTWA';
 
 const ROOT_ROUTES = ['/', '/dashboard', '/learn', '/practice'];
+
+// Public pages that already have the website's own top bar (LandingNavbar).
+// On the website, the app-style "Back" bar sat on top of that bar and hid
+// the logo and menu, so a new visitor on a phone saw "< Back" and nothing
+// else. Inside the Android app the Back bar stays, because the app has no
+// browser back button.
+const WEBSITE_ROUTES = ['/blog', '/curriculum', '/demo', '/reviews'];
+const WEBSITE_ROUTE_PREFIXES = ['/blog/', '/ref/'];
+
+function isWebsitePage(pathname, user) {
+  if (WEBSITE_ROUTES.includes(pathname)) return true;
+  if (WEBSITE_ROUTE_PREFIXES.some(p => pathname.startsWith(p))) return true;
+  // Pricing shows the website bar to logged-out visitors and the dashboard
+  // bar to students, so the Back bar is only dropped for logged-out visitors.
+  if (pathname === '/pricing' && !user) return true;
+  return false;
+}
 
 export default function MobileAppHeader() {
   const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
+  const auth = useVedicAuth();
+  const user = auth?.user ?? null;
 
   if (ROOT_ROUTES.includes(location.pathname)) return null;
+  if (!isRunningInTWA() && isWebsitePage(location.pathname, user)) return null;
 
   return (
     <>

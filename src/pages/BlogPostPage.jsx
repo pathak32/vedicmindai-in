@@ -42,6 +42,7 @@ export default function BlogPostPage() {
   const [commentSubmitted, setCommentSubmitted] = useState(false);
   const [shareMenuOpen, setShareMenuOpen] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [commentFormOpen, setCommentFormOpen] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -80,7 +81,7 @@ export default function BlogPostPage() {
               setRelatedLoading(false);
             });
 
-          const pageTitle = `${data.title} — VedicMindAI™`;
+          const pageTitle = `${data.title} — VedicMindAI`;
           const description = data.content.slice(0, 155);
           const canonicalUrl = `https://www.vedicmindai.in/blog/${data.slug}`;
 
@@ -157,7 +158,14 @@ export default function BlogPostPage() {
     return (
       <div style={{ minHeight: '100vh', background: '#F0F4FF' }}>
         <LandingNavbar />
-        <p style={{ textAlign: 'center', padding: '120px 16px', color: '#6B7280' }}>{t('loadingText')}</p>
+        <div aria-busy="true" aria-label={t('loadingText')} style={{ maxWidth: 720, margin: '0 auto', padding: '104px 16px 64px' }}>
+          <div style={{ height: 22, width: 120, background: '#E0E7FF', borderRadius: 100, marginBottom: 20 }} />
+          <div style={{ height: 34, width: '90%', background: '#E0E7FF', borderRadius: 8, marginBottom: 12 }} />
+          <div style={{ height: 34, width: '65%', background: '#E0E7FF', borderRadius: 8, marginBottom: 36 }} />
+          {[100, 96, 92, 98, 70].map((w, i) => (
+            <div key={i} style={{ height: 14, width: `${w}%`, background: '#E8EDFB', borderRadius: 4, marginBottom: 14 }} />
+          ))}
+        </div>
       </div>
     );
   }
@@ -190,6 +198,10 @@ export default function BlogPostPage() {
   const displayTitle = (language === 'hi' && post.title_hi) ? post.title_hi : post.title;
   const displayContent = (language === 'hi' && post.content_hi) ? post.content_hi : post.content;
   const paragraphs = displayContent.split(/\n\s*\n/).filter(p => p.trim());
+  // One signup card part-way through the article, so a reader who is
+  // convinced half-way down doesn't have to scroll to the very end.
+  // Short posts (fewer than 6 paragraphs) only get the end-of-post card.
+  const midCtaAfter = paragraphs.length >= 6 ? Math.floor(paragraphs.length / 2) : -1;
 
   async function handleLike() {
     if (liked) return; // one like per browser per post, enforced client-side via localStorage
@@ -284,7 +296,33 @@ export default function BlogPostPage() {
 
           <div style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: '#1F2937', lineHeight: 1.8 }}>
             {paragraphs.map((para, i) => (
-              <p key={i} style={{ marginBottom: 20 }}>{para.trim()}</p>
+              <React.Fragment key={i}>
+                <p style={{ marginBottom: 20 }}>{para.trim()}</p>
+                {i === midCtaAfter - 1 && (
+                  <aside style={{
+                    margin: '8px 0 28px', padding: '20px 22px', borderRadius: 16,
+                    background: 'linear-gradient(135deg, #0A1628 0%, #1E3A8A 100%)', color: 'white',
+                  }}>
+                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: 18, fontWeight: 700, marginBottom: 6 }}>
+                      {t('blogMidCtaTitle')}
+                    </div>
+                    <p style={{ fontSize: 14, lineHeight: 1.6, color: 'rgba(255,255,255,0.8)', margin: '0 0 14px' }}>
+                      {t('blogMidCtaText')}
+                    </p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+                      <Link to="/auth?mode=signup" style={{
+                        display: 'inline-block', padding: '10px 22px', borderRadius: 10,
+                        background: '#F97316', color: 'white', fontWeight: 700, fontSize: 14, textDecoration: 'none',
+                      }}>
+                        {t('blogMidCtaBtn')}
+                      </Link>
+                      <Link to="/demo" style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, fontWeight: 600, textDecoration: 'underline' }}>
+                        {t('blogMidCtaDemo')}
+                      </Link>
+                    </div>
+                  </aside>
+                )}
+              </React.Fragment>
             ))}
           </div>
 
@@ -391,8 +429,8 @@ export default function BlogPostPage() {
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: '#4B5563', marginBottom: 16 }}>
               {t('blogCtaText')}
             </p>
-            <button onClick={() => navigate('/auth')} style={{
-              padding: '12px 32px', background: '#0A1628', color: 'white', border: 'none',
+            <button onClick={() => navigate('/auth?mode=signup')} style={{
+              padding: '12px 32px', background: '#F97316', color: 'white', border: 'none',
               borderRadius: 12, fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 15, cursor: 'pointer',
             }}>
               {t('blogCtaBtn')}
@@ -451,7 +489,18 @@ export default function BlogPostPage() {
               {t('blogCommentsTitle')} {comments.length > 0 && `(${comments.length})`}
             </h2>
 
-            {commentSubmitted ? (
+            {!commentSubmitted && comments.length === 0 && !commentFormOpen ? (
+              <button
+                type="button"
+                onClick={() => setCommentFormOpen(true)}
+                style={{
+                  padding: '10px 20px', borderRadius: 10, border: '1px solid #E5E7EB', background: 'white',
+                  color: '#0A1628', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14, cursor: 'pointer',
+                }}
+              >
+                {t('blogCommentOpen')}
+              </button>
+            ) : commentSubmitted ? (
               <div style={{ padding: 16, borderRadius: 12, background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#065F46', fontFamily: 'var(--font-body)', fontSize: 14, marginBottom: 24 }}>
                 {t('blogCommentPendingMsg')}
               </div>
@@ -486,9 +535,7 @@ export default function BlogPostPage() {
               </form>
             )}
 
-            {comments.length === 0 ? (
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: '#9CA3AF' }}>{t('blogCommentEmpty')}</p>
-            ) : (
+            {comments.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {comments.map((c) => (
                   <div key={c.id} style={{ padding: 16, borderRadius: 12, background: 'white', border: '1px solid #F0F4FF' }}>
