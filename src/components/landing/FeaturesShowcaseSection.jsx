@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Sprout, PencilLine } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
 
 export default function FeaturesShowcaseSection() {
@@ -16,7 +17,7 @@ export default function FeaturesShowcaseSection() {
 
   const cards = [
     {
-      emoji: '🌱',
+      Icon: Sprout,
       title: t('showcaseLifeSkillsTitle'),
       desc: t('showcaseLifeSkillsDesc'),
       badge: t('showcaseLifeSkillsBadge'),
@@ -29,7 +30,7 @@ export default function FeaturesShowcaseSection() {
       restNote: t('showcaseLifeSkillsRest'),
     },
     {
-      emoji: '📝',
+      Icon: PencilLine,
       title: t('showcaseScreenlessTitle'),
       desc: t('showcaseScreenlessDesc'),
       badge: t('showcaseScreenlessBadge'),
@@ -77,7 +78,7 @@ export default function FeaturesShowcaseSection() {
                 width: 56, height: 56, borderRadius: 16, background: card.accentBg,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, marginBottom: 16,
               }}>
-                {card.emoji}
+                <card.Icon size={28} color={card.accent} aria-hidden="true" />
               </div>
               <h3 className="font-heading" style={{ fontSize: 20, fontWeight: 700, color: '#0A1628', marginBottom: 8 }}>
                 {card.title}

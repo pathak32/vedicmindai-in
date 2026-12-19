@@ -1,18 +1,32 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Check, X, TriangleAlert } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
+
+// One icon set (lucide) instead of emoji, so the table looks the same on
+// every phone and matches the rest of the site.
+const MARKS = {
+  yes: { Icon: Check, color: '#10B981', label: 'Yes' },
+  no: { Icon: X, color: '#EF4444', label: 'No' },
+  partly: { Icon: TriangleAlert, color: '#F59E0B', label: 'Partly' },
+};
+
+function Mark({ kind }) {
+  const { Icon, color, label } = MARKS[kind];
+  return <Icon size={20} strokeWidth={2.6} color={color} aria-label={label} role="img" />;
+}
 
 export default function ComparisonSection() {
   const { t } = useLanguage();
 
   const rows = [
-    { feature: t('comparisonRow1'), us: '✅', them: '❌', usSub: null },
-    { feature: t('comparisonRow2'), us: '✅', them: '❌', usSub: null },
-    { feature: t('comparisonRow3'), us: '✅', them: '❌', usSub: null },
-    { feature: t('comparisonRow4'), us: '✅', them: '❌', usSub: null },
-    { feature: t('comparisonRow5'), us: '✅', them: '⚠️', usSub: null, themSub: t('comparisonRow5Sub') },
-    { feature: t('comparisonRow6'), us: '✅', them: '❌', usSub: t('comparisonRow6Sub') },
-    { feature: t('comparisonRow7'), us: '✅', them: '⚠️', usSub: t('comparisonRow7UsSub'), themSub: t('comparisonRow7ThemSub') },
+    { feature: t('comparisonRow1'), us: 'yes', them: 'no', usSub: null },
+    { feature: t('comparisonRow2'), us: 'yes', them: 'no', usSub: null },
+    { feature: t('comparisonRow3'), us: 'yes', them: 'no', usSub: null },
+    { feature: t('comparisonRow4'), us: 'yes', them: 'no', usSub: null },
+    { feature: t('comparisonRow5'), us: 'yes', them: 'partly', usSub: null, themSub: t('comparisonRow5Sub') },
+    { feature: t('comparisonRow6'), us: 'yes', them: 'no', usSub: t('comparisonRow6Sub') },
+    { feature: t('comparisonRow7'), us: 'yes', them: 'partly', usSub: t('comparisonRow7UsSub'), themSub: t('comparisonRow7ThemSub') },
   ];
 
   return (
@@ -52,7 +66,7 @@ export default function ComparisonSection() {
               textAlign: 'center',
               fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600, color: 'white',
             }}>
-              VedicMind 🧮
+              VedicMindAI
             </div>
             <div style={{
               padding: '12px 8px', background: '#F3F4F6',
@@ -81,7 +95,7 @@ export default function ComparisonSection() {
 
               {/* VedicMind col */}
               <div style={{ padding: '14px 8px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
-                <span style={{ fontSize: 18 }}>{row.us}</span>
+                <Mark kind={row.us} />
                 {row.usSub && (
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: '#10B981', fontWeight: 600 }}>
                     {row.usSub}
@@ -91,9 +105,7 @@ export default function ComparisonSection() {
 
               {/* Others col */}
               <div style={{ padding: '14px 8px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
-                <span style={{ fontSize: 18, color: row.them === '⚠️' ? '#F59E0B' : row.them === '❌' ? '#EF4444' : 'inherit' }}>
-                  {row.them}
-                </span>
+                <Mark kind={row.them} />
                 {row.themSub && (
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: '#9CA3AF', fontWeight: 600 }}>
                     {row.themSub}
