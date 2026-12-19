@@ -38,6 +38,16 @@ function formatFormula(p, numbers) {
   return `${numbers[0]}²`;
 }
 
+// Most hints already start with the sutra's name ("Nikhilam: ..."). The page
+// shows the name in bold just before the hint, so drop it from the hint to
+// avoid "Nikhilam: Nikhilam: ...".
+function hintText(puzzle, hi) {
+  const name = hi ? puzzle.sutraHi : puzzle.sutra;
+  const hint = (hi ? puzzle.hintHi : puzzle.hint) || '';
+  const prefix = `${name}: `;
+  return name && hint.startsWith(prefix) ? hint.slice(prefix.length) : hint;
+}
+
 export default function DailyPuzzlePage() {
   const [params, setParams] = useSearchParams();
   const board = params.get('board') === 'junior' ? 'junior' : 'main';
@@ -187,7 +197,7 @@ export default function DailyPuzzlePage() {
             </button>
             {showHint && (
               <div style={{ marginTop: 8, background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 12, padding: 12, fontSize: 13, color: '#78350F', textAlign: 'left', lineHeight: 1.6 }}>
-                <b>{hi ? puzzle.sutraHi : puzzle.sutra}</b><br />{hi ? puzzle.hintHi : puzzle.hint}
+                <b>{hi ? puzzle.sutraHi : puzzle.sutra}</b><br />{hintText(puzzle, hi)}
               </div>
             )}
           </>
@@ -200,7 +210,7 @@ export default function DailyPuzzlePage() {
             </div>
             <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700, color: DARK }}>{formatFormula(puzzle, puzzle.answer)} = {puzzle.target}</div>
             <div style={{ marginTop: 10, fontSize: 13, color: '#4B5563', lineHeight: 1.6 }}>
-              <b>{hi ? puzzle.sutraHi : puzzle.sutra}</b>: {hi ? puzzle.hintHi : puzzle.hint}
+              <b>{hi ? puzzle.sutraHi : puzzle.sutra}</b>: {hintText(puzzle, hi)}
             </div>
             {!preview && streak.current > 0 && (
               <div style={{ marginTop: 12, display: 'inline-block', background: '#FFF7ED', color: '#C2410C', borderRadius: 30, padding: '6px 14px', fontWeight: 800 }}>🔥 {streak.current}-day streak</div>
