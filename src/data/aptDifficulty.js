@@ -1,3 +1,5 @@
+import { RATIO_DIFFICULTY_MARKS } from './aptitudeMiddleExtra.js';
+
 // Hand-judged difficulty per Aptitude question: e = easy, m = medium, h = hard, one letter per
 // question in the order it appears in the chapter. If a chapter's question count changes this
 // string no longer fits and the chapter falls back to the rotating easy/medium/hard tags.
@@ -18,6 +20,8 @@ export const APT_DIFFICULTY = {
   'verbal-reasoning': 'eeeeemmmhm' + 'mmhmhmhmhm' + 'eeeeeeeeee' + 'eemmemeeme',
   'critical-reasoning': 'mmmmhmhmmh' + 'mhmhhhmhmh' + 'mmmemhemmh' + 'hmmeemhmmm',
   'data-sufficiency': 'eehmmmmhmm' + 'hmhhmmmmhm' + 'emmmmhmmmm' + 'mmmemeheem',
+  // Marks for chapters in aptitudeMiddleExtra.js live next to their questions, so they can't drift.
+  'ratio-proportion': RATIO_DIFFICULTY_MARKS,
 };
 
 const NAMES = { e: 'easy', m: 'medium', h: 'hard' };

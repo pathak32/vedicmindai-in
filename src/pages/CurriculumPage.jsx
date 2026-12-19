@@ -8,6 +8,7 @@ import { RA_LEVEL1_CHAPTERS } from '@/data/reasoningAptitudeLevel1Content';
 import { RA_LEVEL2_CHAPTERS } from '@/data/reasoningAptitudeLevel2Content';
 import { RA_LEVEL3_CHAPTERS } from '@/data/reasoningAptitudeLevel3Content';
 import { RA_LEVEL4_CHAPTERS } from '@/data/reasoningAptitudeLevel4Content';
+import { getAptitudeChaptersByLevel } from '@/data/aptitudeContent';
 import { useLanguage } from '@/lib/LanguageContext';
 
 const LEVEL_BG = {
@@ -18,6 +19,18 @@ const LEVEL_BG = {
 };
 
 // Levels 1 to 4 are all built (reasoningAptitudeLevel{1..4}Content.js).
+
+// Mindful Aptitude levels, in the same order and with the same names as the
+// in-app Aptitude sidebar. Chapters come straight from aptitudeContent.js, so
+// this tab always lists exactly what students can open. Pre-K and Primary are
+// open from the start; later levels unlock as earlier ones are cleared.
+const APTITUDE_LEVELS = [
+  { id: 'PRE_K', icon: '🧸', bg: '#0A1628', locked: false, name: { en: 'Little Learners', hi: 'छोटे शिक्षार्थी' } },
+  { id: 'PRIMARY', icon: '🌱', bg: '#0D2252', locked: false, name: { en: 'Primary (Class 1-5)', hi: 'प्राइमरी (कक्षा 1-5)' } },
+  { id: 'MIDDLE', icon: '📈', bg: '#1E40AF', locked: true, name: { en: 'Middle (Class 6-8)', hi: 'मिडिल (कक्षा 6-8)' } },
+  { id: 'SECONDARY', icon: '⚡', bg: 'linear-gradient(135deg, #0A1628, #1E40AF)', locked: true, name: { en: 'Secondary (Class 9-10)', hi: 'सेकेंडरी (कक्षा 9-10)' } },
+  { id: 'INTERMEDIATE', icon: '👑', bg: 'linear-gradient(135deg, #1E40AF, #5B21B6)', locked: true, name: { en: 'Intermediate (Class 11-12)', hi: 'इंटरमीडिएट (कक्षा 11-12)' } },
+];
 
 // Real questions for the inline chapter/lesson preview (Item: "solve it in
 // 3 seconds" for Vedic Maths, no answer shown; worked example with answer
@@ -330,20 +343,73 @@ export default function CurriculumPage() {
         </div>
         )}
 
-        {/* Mindful Aptitude — Coming Soon */}
+        {/* Mindful Aptitude — every level and chapter that exists in the app */}
         {pillar === 'aptitude' && (
-          <div style={{
-            background: 'white', border: '1px dashed rgba(30,64,175,0.25)',
-            borderRadius: 20, padding: '60px 24px', textAlign: 'center',
-          }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>🎯</div>
-            <h2 className="font-heading" style={{ fontSize: 22, fontWeight: 700, color: '#0A1628', marginBottom: 10 }}>
-              {t('curriculumAptitudeComingSoonTitle')}
-            </h2>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: '#4B5563', maxWidth: 440, margin: '0 auto' }}>
-              {t('curriculumAptitudeComingSoonDesc')}
-            </p>
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          {APTITUDE_LEVELS.map((lvl) => ({ ...lvl, chapters: getAptitudeChaptersByLevel(lvl.id) }))
+            .filter((lvl) => lvl.chapters.length > 0)
+            .map((lvl, li) => (
+            <motion.div key={lvl.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: li * 0.08 }}>
+              <div style={{
+                background: lvl.bg, borderRadius: 16, padding: '20px 24px',
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                flexWrap: 'wrap', gap: 12, marginBottom: 16,
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ fontSize: 28 }}>{lvl.icon}</span>
+                  <span className="font-heading" style={{ fontSize: 'clamp(18px,3vw,22px)', fontWeight: 700, color: 'white' }}>
+                    {lvl.name[language] || lvl.name.en}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'rgba(255,255,255,0.7)' }}>
+                    {lvl.chapters.length} {t('curriculumLessonsCount')}
+                  </span>
+                  {lvl.locked && (
+                    <span style={{
+                      background: 'rgba(255,255,255,0.1)', color: 'white',
+                      borderRadius: 100, padding: '4px 14px',
+                      fontFamily: 'var(--font-body)', fontSize: 12,
+                    }}>
+                      {t('curriculumLockedMsg')}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="lesson-grid">
+                {lvl.chapters.map((chapter, idx) => (
+                  <div key={chapter.id} style={{
+                    background: 'white', border: '1px solid rgba(30,64,175,0.12)',
+                    borderRadius: 12, padding: 16,
+                    opacity: lvl.locked ? 0.75 : 1,
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                      <div style={{
+                        width: 28, height: 28, borderRadius: '50%', background: '#F0F4FF',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 12,
+                        color: '#0A1628', flexShrink: 0,
+                      }}>
+                        {lvl.locked ? '🔒' : idx + 1}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <span style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14, color: '#0A1628', lineHeight: 1.4 }}>
+                          {chapter.title[language] || chapter.title.en}
+                        </span>
+                        {chapter.subtitle && (
+                          <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: '#6B7280', margin: '4px 0 0' }}>
+                            {chapter.subtitle[language] || chapter.subtitle.en}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
         )}
 
         {/* Bottom CTA */}
