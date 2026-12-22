@@ -216,7 +216,7 @@ const MORE_LINKS = [
   { label: '📊 Progress Report', path: '/progress-report' },
   { label: '🌱 Life Skills', path: '/life-skills' },
   { label: '🎯 Knowledge Points', path: '/knowledge-points' },
-  { label: '📝 Screenless Teaching', path: '/screenless' },
+  { label: '📝 Screenless Learning', path: '/screenless' },
   { label: 'Reviews',     path: '/reviews' },
 ];
 
@@ -434,7 +434,7 @@ export default function DashboardNavbar() {
             { label: '🌱 Life Skills', path: '/life-skills' },
             { label: '🎯 Knowledge Points', path: '/knowledge-points' },
             { label: 'Leaderboard', path: '/leaderboard' },
-            { label: '📝 Screenless Teaching', path: '/screenless' },
+            { label: '📝 Screenless Learning', path: '/screenless' },
             { label: 'Reviews', path: '/reviews' },
             { label: 'Profile', path: '/profile' },
           ].map(link => {

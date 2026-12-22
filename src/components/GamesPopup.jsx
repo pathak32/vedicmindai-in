@@ -16,7 +16,7 @@ const SNOOZE_MS = 3 * 24 * 3600 * 1000;
 const STORAGE_KEY = 'vm_games_popup_snoozed';
 const SESSION_KEY = 'vm_games_popup_seen';
 
-const ALLOWED = [/^\/blog(\/|$)/, /^\/about$/, /^\/reviews$/, /^\/curriculum$/, /^\/tools\//, /^\/sat-math-tricks$/, /^\/vedic-science(\/|$)/, /^\/screenless$/, /^\/life-skills$/, /^\/for-schools$/];
+const ALLOWED = [/^\/blog(\/|$)/, /^\/about$/, /^\/reviews$/, /^\/curriculum$/, /^\/tools\//, /^\/sat-math-tricks$/, /^\/vedic-science(\/|$)/, /^\/life-skills$/, /^\/for-schools$/];
 
 function snoozed() {
   try {
