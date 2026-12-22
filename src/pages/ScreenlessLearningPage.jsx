@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useCanonical } from '@/lib/useCanonical';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { getSupabase } from '@/lib/supabaseClient';
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { toast } from 'sonner';
 import { useLanguage } from '@/lib/LanguageContext';
+import { currentScreenlessMonth, screenlessPdfUrl, SCREENLESS_CLASSES } from '@/lib/screenless';
 
 const glass = {
   background: 'rgba(255,255,255,0.75)',
@@ -17,7 +18,8 @@ const glass = {
   borderRadius: 16,
 };
 
-const MONTH_LABEL = 'October 2026';
+const PAPERS = 5;
+const PER_PAPER = 7;
 
 function ClassCard({ cls, onSelect, selected }) {
   return (
@@ -42,16 +44,23 @@ function ClassCard({ cls, onSelect, selected }) {
   );
 }
 
-function ScoreSubmitForm({ onSubmitted, classes, t }) {
+function ScoreSubmitForm({ classId, onClassChange, classes, month, t }) {
   const { user } = useVedicAuth();
-  const [classId, setClassId] = useState('8');
-  const [score, setScore] = useState('');
-  const [total, setTotal] = useState('35');
+  const [papers, setPapers] = useState(Array(PAPERS).fill(''));
   const [loading, setLoading] = useState(false);
 
+  const filled = papers.filter(p => p !== '');
+  const score = filled.reduce((sum, p) => sum + Number(p), 0);
+  const total = filled.length * PER_PAPER;
+
+  const setPaper = (i, value) => {
+    const clean = value.replace(/\D/g, '').slice(0, 1);
+    setPapers(prev => prev.map((p, j) => (j === i ? clean : p)));
+  };
+
   const handleSubmit = async () => {
-    if (!score || Number(score) < 0 || Number(score) > Number(total)) {
-      toast.error(`${t('slErrValidScore')} ${total}).`);
+    if (filled.length === 0 || filled.some(p => Number(p) > PER_PAPER)) {
+      toast.error(t('slErrValidScore'));
       return;
     }
     setLoading(true);
@@ -60,16 +69,15 @@ function ScoreSubmitForm({ onSubmitted, classes, t }) {
       const { error } = await supabase.from('screenless_submissions').insert({
         user_id: user?.id || null,
         class_id: classId,
-        month_label: MONTH_LABEL,
-        score: Number(score),
-        total: Number(total),
+        month_label: month.label,
+        score,
+        total,
         submitted_at: new Date().toISOString(),
         status: 'pending_review',
       });
       if (error) throw error;
       toast.success(t('slSuccessMsg'));
-      setScore('');
-      onSubmitted && onSubmitted();
+      setPapers(Array(PAPERS).fill(''));
     } catch (err) {
       console.error('Screenless submission error:', err.message);
       toast.error(t('slErrGeneric'));
@@ -83,6 +91,7 @@ function ScoreSubmitForm({ onSubmitted, classes, t }) {
     border: '1.5px solid rgba(30,64,175,0.2)', fontSize: 15, outline: 'none',
     fontFamily: 'var(--font-body)', color: '#0A1628', background: 'white', boxSizing: 'border-box',
   };
+  const labelStyle = { display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 4 };
 
   return (
     <div style={{ ...glass, padding: 24 }}>
@@ -93,28 +102,34 @@ function ScoreSubmitForm({ onSubmitted, classes, t }) {
         {t('slSubmitScoreDesc')}
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
-        <div>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 4 }}>{t('slClassLabel')}</label>
-          <select value={classId} onChange={e => setClassId(e.target.value)} style={{ ...inputStyle, appearance: 'none', cursor: 'pointer' }}>
-            {classes.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-          </select>
-        </div>
-        <div>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 4 }}>{t('slTotalQuestions')}</label>
-          <input value={total} onChange={e => setTotal(e.target.value.replace(/\D/g, ''))} style={inputStyle} />
-        </div>
+      <div style={{ marginBottom: 14 }}>
+        <label style={labelStyle}>{t('slClassLabel')}</label>
+        <select value={classId} onChange={e => onClassChange(e.target.value)} style={{ ...inputStyle, appearance: 'none', cursor: 'pointer' }}>
+          {classes.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+        </select>
       </div>
 
-      <div style={{ marginBottom: 18 }}>
-        <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 4 }}>{t('slYourScore')} {total || '35'})</label>
-        <input
-          type="number" min="0" max={total || 35} value={score}
-          onChange={e => setScore(e.target.value)}
-          placeholder={t('slScorePlaceholder')}
-          style={inputStyle}
-        />
+      <label style={labelStyle}>{t('slPapersLabel')}</label>
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${PAPERS}, 1fr)`, gap: 8, marginBottom: 8 }}>
+        {papers.map((p, i) => (
+          <div key={i} style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: '#6B7280', marginBottom: 4, fontFamily: 'var(--font-body)' }}>
+              {t('slPaperShort')} {i + 1}
+            </div>
+            <input
+              inputMode="numeric"
+              aria-label={`${t('slPaperShort')} ${i + 1}`}
+              value={p}
+              onChange={e => setPaper(i, e.target.value)}
+              placeholder={`/${PER_PAPER}`}
+              style={{ ...inputStyle, padding: 0, textAlign: 'center' }}
+            />
+          </div>
+        ))}
       </div>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#374151', marginBottom: 18 }}>
+        {t('slTotalLabel')}: <strong>{score} / {total || PAPERS * PER_PAPER}</strong>
+      </p>
 
       <button
         onClick={handleSubmit}
@@ -134,9 +149,15 @@ function ScoreSubmitForm({ onSubmitted, classes, t }) {
 export default function ScreenlessLearningPage() {
   useCanonical('/screenless');
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useLanguage();
-  const [selectedClass, setSelectedClass] = useState('8');
-  const [submitted, setSubmitted] = useState(false);
+  const { user } = useVedicAuth();
+  const month = currentScreenlessMonth();
+  // A link like /screenless?class=9 opens with that class picked.
+  const classFromLink = new URLSearchParams(location.search).get('class');
+  const [selectedClass, setSelectedClass] = useState(
+    SCREENLESS_CLASSES.includes(classFromLink) ? classFromLink : '8',
+  );
 
   const CLASSES = [
     { id: '6',  label: `${t('authClassWord')} 6`,  tagline: t('slClass6Tagline') },
@@ -146,13 +167,14 @@ export default function ScreenlessLearningPage() {
     { id: '10', label: `${t('authClassWord')} 10`, tagline: t('slClass10Tagline') },
   ];
 
-  const pdfUrl = `/screenless/VedicMind_Screenless_Class${selectedClass}_October2026.pdf`;
+  const pdfUrl = screenlessPdfUrl(selectedClass, month);
 
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF' }}>
       <DashboardNavbar />
       <main style={{ maxWidth: 1000, margin: '0 auto', padding: '40px 16px 80px' }}>
 
+        {user && (
         <button
           onClick={() => navigate('/dashboard')}
           style={{
@@ -165,6 +187,7 @@ export default function ScreenlessLearningPage() {
         >
           {t('slBackToDashboard')}
         </button>
+        )}
 
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
@@ -201,7 +224,7 @@ export default function ScreenlessLearningPage() {
             borderRadius: 99, padding: '4px 14px', fontSize: 12, fontWeight: 700,
             fontFamily: 'var(--font-body)', marginBottom: 10,
           }}>
-            {MONTH_LABEL} {t('slMonthSet')}
+            {month.label} {t('slMonthSet')}
           </div>
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#0A1628', marginBottom: 6 }}>
             {CLASSES.find(c => c.id === selectedClass)?.label} {t('slMockTestBooklet')}
@@ -215,7 +238,7 @@ export default function ScreenlessLearningPage() {
               { icon: '📄', text: t('slStat1') },
               { icon: '🧮', text: t('slStat2') },
               { icon: '⏱️', text: t('slStat3') },
-              { icon: '💰', text: t('slStat4') },
+              { icon: '🎁', text: t('slStat4') },
             ].map(item => (
               <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ fontSize: 16 }}>{item.icon}</span>
@@ -242,7 +265,7 @@ export default function ScreenlessLearningPage() {
         </div>
 
         {/* Score submission */}
-        <ScoreSubmitForm onSubmitted={() => setSubmitted(true)} classes={CLASSES} t={t} />
+        <ScoreSubmitForm classId={selectedClass} onClassChange={setSelectedClass} classes={CLASSES} month={month} t={t} />
 
         {/* Footer note */}
         <p style={{ textAlign: 'center', fontFamily: 'var(--font-body)', fontSize: 12, color: '#9CA3AF', marginTop: 24 }}>

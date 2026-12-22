@@ -1,6 +1,7 @@
 // Generates the monthly screenless (offline) mock test booklets for Classes 6-10.
 // Every arithmetic answer is computed here, not typed by hand, so the keys match the questions.
 // Run from the project root: node scripts/generate-screenless.mjs
+// After adding a month here and generating it, also add it to SCREENLESS_MONTHS in src/lib/screenless.js.
 import { jsPDF } from 'jspdf';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -13,7 +14,14 @@ const CLASSES = [6, 7, 8, 9, 10];
 const MONTHS = [
   { file: 'October2026', label: 'October 2026', focus: 'Vedic multiplication shortcuts, squares and near-base numbers', seed: 1010, shift: 0 },
   { file: 'November2026', label: 'November 2026', focus: 'Vedic speed checks, ratios, series and reasoning patterns', seed: 1111, shift: 1 },
+  { file: 'December2026', label: 'December 2026', focus: 'Mixed revision of this term\'s sutras with reasoning practice', seed: 1212, shift: 2 },
+  { file: 'January2027', label: 'January 2027', focus: 'Vedic multiplication shortcuts with series and number patterns', seed: 2701, shift: 0 },
+  { file: 'February2027', label: 'February 2027', focus: 'Speed practice for exam season: sutras plus aptitude', seed: 2702, shift: 1 },
+  { file: 'March2027', label: 'March 2027', focus: 'Full revision: every sutra of the year with reasoning', seed: 2703, shift: 2 },
 ];
+
+// Only generate the months named on the command line, if any (e.g. December2026 January2027).
+const ONLY = process.argv.slice(2);
 
 const SUTRA = {
   x11: 'Ekadhikena Purvena (multiplication by 11)',
@@ -242,7 +250,7 @@ function renderBooklet(cls, month, tests) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(147, 197, 253);
-    doc.text('Screenless Teaching by VedicMindAI', M, 16);
+    doc.text('Screenless Learning by VedicMindAI', M, 16);
     doc.setFontSize(10);
     doc.setTextColor(251, 191, 36);
     doc.text(`Class ${cls} | ${month.label}`, W - M, 10, { align: 'right' });
@@ -297,7 +305,7 @@ function renderBooklet(cls, month, tests) {
       doc.setFontSize(7.5);
       doc.setTextColor(107, 114, 128);
       doc.text(
-        `(c) 2026 VedicMindAI - Ancient Wisdom. Infinite Speed.  |  Free trial: vedicmindai.in  |  Page ${i} of ${total}`,
+        `(c) ${month.label.slice(-4)} VedicMindAI - Ancient Wisdom. Infinite Speed.  |  vedicmindai.in/screenless  |  Page ${i} of ${total}`,
         W / 2,
         H - 10,
         { align: 'center' },
@@ -308,9 +316,9 @@ function renderBooklet(cls, month, tests) {
   // Cover
   header();
   y = 60;
-  para('Screenless Teaching', { size: 26, style: 'bold', color: [10, 22, 40], gap: 2 });
+  para('Screenless Learning', { size: 26, style: 'bold', color: [10, 22, 40], gap: 2 });
   para('by VedicMindAI', { size: 12, color: [107, 114, 128], gap: 10 });
-  para(`Class ${cls}   |   5 Mock Tests   |   35 Questions   |   Rs. 49 / month`, {
+  para(`Class ${cls}   |   5 Mock Tests   |   35 Questions   |   Free every month`, {
     size: 11,
     style: 'bold',
     color: [30, 64, 175],
@@ -321,7 +329,7 @@ function renderBooklet(cls, month, tests) {
     '5 fresh mock test papers: Vedic Maths sutras plus Aptitude & Reasoning',
     'Designed for offline, screen-free practice: pen, paper and focus',
     'Each paper takes about 20 minutes, for daily practice or weekend revision',
-    'Submit your scores in the app to unlock a subscription discount',
+    'Optional: add your scores at vedicmindai.in/screenless',
     'Answer key at the end of the booklet, for parents and teachers',
   ].forEach((line) => para(`- ${line}`, { size: 10.5, gap: 3, indent: 2 }));
 
@@ -356,7 +364,7 @@ function renderBooklet(cls, month, tests) {
   newPage();
   banner('Answer Key - All 5 Papers');
   para(
-    'Submit your completed papers\' scores on the VedicMindAI app (Profile -> Share Your Story) to unlock a subscription discount.',
+    'Optional: add each paper\'s score (out of 7) at vedicmindai.in/screenless. A new booklet comes out every month.',
     { size: 9.5, color: [75, 85, 99], gap: 6 },
   );
   tests.forEach((test, idx) => {
@@ -370,7 +378,7 @@ function renderBooklet(cls, month, tests) {
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
-for (const month of MONTHS) {
+for (const month of MONTHS.filter((m) => ONLY.length === 0 || ONLY.includes(m.file))) {
   for (const cls of CLASSES) {
     const tests = buildBooklet(cls, month);
     const doc = renderBooklet(cls, month, tests);
