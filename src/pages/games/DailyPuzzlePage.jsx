@@ -44,8 +44,12 @@ function formatFormula(p, numbers) {
 function hintText(puzzle, hi) {
   const name = hi ? puzzle.sutraHi : puzzle.sutra;
   const hint = (hi ? puzzle.hintHi : puzzle.hint) || '';
-  const prefix = `${name}: `;
-  return name && hint.startsWith(prefix) ? hint.slice(prefix.length) : hint;
+  // Hints can start with the sutra's name or its short form ("Ekadhikena: ..."
+  // for "Ekadhikena Purvena"). The name is already shown, so drop that label.
+  const colon = hint.indexOf(': ');
+  if (!name || colon < 1) return hint;
+  const label = hint.slice(0, colon);
+  return name === label || name.startsWith(`${label} `) ? hint.slice(colon + 2) : hint;
 }
 
 export default function DailyPuzzlePage() {
