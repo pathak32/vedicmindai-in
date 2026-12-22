@@ -4,7 +4,7 @@
     { "source": "/login", "destination": "/auth", "permanent": true },
     { "source": "/refund", "destination": "/terms", "permanent": true },
     {
-      "source": "/((?!\\.well-known).*)",
+      "source": "/((?!\\.well-known|sw\\.js).*)",
       "has": [{ "type": "host", "value": "vedicmindai.in" }],
       "missing": [{ "type": "header", "key": "referer", "value": "android-app://in\\.vedicmindai\\.app/?" }],
       "destination": "https://www.vedicmindai.in/$1",
