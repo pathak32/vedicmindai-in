@@ -1060,7 +1060,7 @@ export default function QuizTab({lesson, glass, onComplete, onNextLesson, allLes
         setTimeout(() => { burst(0.5, 90); }, 1800);
       };
 
-      const shareText = encodeURIComponent('I just completed all 40 Vedic Maths lessons on VedicMind and became a Master! 🧮🏆\nTry it free at vedicmindai.in');
+      const shareText = encodeURIComponent('I just completed all 50 Vedic Maths lessons on VedicMind and became a Master! 🧮🏆\nTry it free at vedicmindai.in');
 
       return (
         <MasterCelebration
