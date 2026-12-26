@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import LandingNavbar from '@/components/landing/LandingNavbar';
+import BlogQuickTry from '@/components/BlogQuickTry';
 import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -298,6 +299,7 @@ export default function BlogPostPage() {
             {paragraphs.map((para, i) => (
               <React.Fragment key={i}>
                 <p style={{ marginBottom: 20 }}>{para.trim()}</p>
+                {i === 0 && paragraphs.length >= 3 && <BlogQuickTry language={language} />}
                 {i === midCtaAfter - 1 && (
                   <aside style={{
                     margin: '8px 0 28px', padding: '20px 22px', borderRadius: 16,

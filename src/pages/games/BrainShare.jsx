@@ -56,7 +56,31 @@ export function BrainSharePanel({ report }) {
           <ShareButton text={brainShareText(report)} label="Send the link on WhatsApp" />
         </div>
       </div>
+      <SocialLinks report={report} />
       {note && <div style={{ marginTop: 10, fontSize: 13, color: '#166534', lineHeight: 1.5 }}>{note}</div>}
+    </div>
+  );
+}
+
+const CHECK_URL = 'https://www.vedicmindai.in/games/brain-skills-check';
+
+// Facebook, LinkedIn and X take a link, not a picture, from a website. The post
+// opens in that network for the person to check and post themselves.
+function SocialLinks({ report }) {
+  const line = `I scored ${report.total}/100 on the VedicMindAI Brain Skills Check. My top skill: ${report.top.name}. Can you beat it?`;
+  const links = [
+    { label: 'Facebook', bg: '#1877F2', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(CHECK_URL)}` },
+    { label: 'LinkedIn', bg: '#0A66C2', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(CHECK_URL)}` },
+    { label: 'X', bg: '#111827', href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(line)}&url=${encodeURIComponent(CHECK_URL)}` },
+  ];
+  return (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}>
+      <span style={{ fontSize: 13, color: '#6B7280' }}>Also post on</span>
+      {links.map((l) => (
+        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" style={{
+          background: l.bg, color: 'white', borderRadius: 10, padding: '7px 14px', fontSize: 13, fontWeight: 700, textDecoration: 'none',
+        }}>{l.label}</a>
+      ))}
     </div>
   );
 }
