@@ -100,7 +100,7 @@ export default function ProfileCompletionGate({ children }) {
   };
 
   return (
-    <div style={{
+    <div data-vm-popup="profile" style={{
       position: 'fixed', inset: 0, background: 'rgba(10,22,40,0.6)', zIndex: 1000,
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
