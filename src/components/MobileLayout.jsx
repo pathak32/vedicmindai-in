@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
@@ -9,12 +9,22 @@ export default function MobileBottomNav() {
     { path: '/dashboard',   label: t('home'),        icon: '🏠' },
     { path: '/learn',       label: t('learn'),       icon: '📖' },
     { path: '/practice',    label: t('practice'),    icon: '⚡' },
-    { path: '/games',       label: t('gamesNavLabel'), icon: '🎮' },
+    { path: '/games',       label: t('gamesNavLabel'), icon: '🎮', isNew: true },
     { path: '/leaderboard', label: t('leaderboard'), icon: '🏆' },
   ];
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useVedicAuth() || {};
+  // A small NEW tag on the Games tab until the person opens Games once.
+  const [gamesSeen, setGamesSeen] = useState(() => {
+    try { return !!localStorage.getItem('vm_games_tab_seen'); } catch { return true; }
+  });
+  useEffect(() => {
+    if (location.pathname.startsWith('/games') && !gamesSeen) {
+      try { localStorage.setItem('vm_games_tab_seen', '1'); } catch { /* ignore */ }
+      setGamesSeen(true);
+    }
+  }, [location.pathname, gamesSeen]);
 
   // Only show on tab pages. /games is public, so visitors who aren't signed
   // in don't get the app's tab bar there (its other tabs need an account).
@@ -77,6 +87,9 @@ export default function MobileBottomNav() {
                 aria-current={active ? 'page' : undefined}
               >
                 <span style={{ fontSize: 20, lineHeight: 1 }}>{tab.icon}</span>
+                {tab.isNew && !gamesSeen && (
+                  <span style={{ position: 'absolute', top: 4, left: '50%', marginLeft: 8, background: '#F59E0B', color: 'white', borderRadius: 99, padding: '1px 5px', fontSize: 8, fontWeight: 800, fontFamily: 'var(--font-body)', lineHeight: 1.4 }}>NEW</span>
+                )}
                 <span style={{
                   fontSize: 10,
                   fontFamily: 'var(--font-body)',

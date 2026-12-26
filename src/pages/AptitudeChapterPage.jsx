@@ -13,6 +13,8 @@ import { buildAptitudeLessons, getLessonBests, saveLessonResult } from '@/lib/ap
 import { saveAptitudeChapterResult, isAptitudeChapterUnlocked, isAptitudeLevelUnlocked, getAptitudeScores, APTITUDE_PASS_THRESHOLD, reconcileAptitudeFromServer } from '@/lib/aptitudeProgress';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { isAptitudeChapterFreeAccess, getUserPlan } from '@/lib/planEngine';
+import { WinSharePanel, WinSharePopup } from '@/components/share/WinShare';
+import { chapterWin } from '@/lib/share/winShare';
 import {
   StepBox, ExampleCard, SectionTitle, OriginBox, WhyItWorksBox, CommonMistakeBox, RealWorldBox,
 } from '@/components/learn/ConceptTab';
@@ -355,6 +357,17 @@ export default function AptitudeChapterPage() {
                           </Link>
                         )}
                       </div>
+                      {finalScore >= APTITUDE_PASS_THRESHOLD && (() => {
+                        const lv = String(chapter?.level || '');
+                        const levelLabel = lv === 'PRE_K' ? 'Pre-K' : (lv.match(/\d+/)?.[0] || '');
+                        const win = chapterWin({ subject: 'Aptitude', id: chapterId, title: chapter?.title, level: levelLabel, correct: score, total: questions.length, pct: finalScore });
+                        return (
+                          <>
+                            <WinSharePanel win={win} style={{ marginTop: 18 }} />
+                            <WinSharePopup win={win} />
+                          </>
+                        );
+                      })()}
                     </div>
                   )}
                 </div>

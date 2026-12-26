@@ -68,10 +68,20 @@ export function getGamesPlayed() {
 }
 
 // Last Brain Skills Check result, so the visitor can come back to their report.
+// Pass a compactReport() from brainSkills.js; read it back with expandReport().
 export function saveBrainReport(report) {
   write('brain_report', { ...report, at: Date.now() });
 }
 
 export function getBrainReport() {
   return read('brain_report', null);
+}
+
+// Whether the visitor turned the result sound off.
+export function getSoundMuted() {
+  return read('sound_muted', false) === true;
+}
+
+export function setSoundMuted(muted) {
+  write('sound_muted', !!muted);
 }
