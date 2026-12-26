@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const STEPS = [
   'Understanding your learning style...',
   'Calculating your optimal starting level...',
-  'Personalizing your 40-lesson curriculum...',
+  'Personalizing your 50-lesson curriculum...',
   'Generating your AI learning plan...',
 ];
 

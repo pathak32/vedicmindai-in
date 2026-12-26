@@ -32,9 +32,18 @@
 // Also added: no-store cache headers on all middleware responses (belt-
 // and-suspenders), and a 3-second AbortController timeout on the
 // Supabase fetch so a slow DB response never hangs the edge function.
+//
+// ADDED (Dec 2026): page text in the HTML. AI search tools (ChatGPT
+// search, Perplexity, Claude) and many bots read only the raw HTML, which
+// had an empty <div id="root">. For the homepage, the main public pages and
+// every blog post, the real page text is now put inside #root (built in
+// seo/snapshots.js), with matching JSON-LD. React replaces it on start-up.
+
+import { staticSnapshot, blogListSnapshot, blogPostSnapshot } from './seo/snapshots.js';
 
 export const config = {
   matcher: [
+    '/',
     '/blog',
     '/blog/:slug',
     '/pricing',
@@ -162,6 +171,13 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+function supabaseHeaders(signal) {
+  return {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+    signal,
+  };
+}
+
 async function getBlogPostMeta(slug) {
   // 3-second timeout -- if Supabase is slow, fall through rather than
   // hanging the edge function until Vercel's own timeout kills it.
@@ -170,10 +186,7 @@ async function getBlogPostMeta(slug) {
   try {
     const res = await fetch(
       `${SUPABASE_URL}/rest/v1/blog_posts?slug=eq.${encodeURIComponent(slug)}&status=eq.published&select=title,content,published_at,created_at`,
-      {
-        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
-        signal: controller.signal,
-      }
+      supabaseHeaders(controller.signal)
     );
     if (!res.ok) return null;
     const rows = await res.json();
@@ -181,68 +194,43 @@ async function getBlogPostMeta(slug) {
     const row = rows[0];
     return {
       title: `${row.title} — VedicMindAI`,
-      description: row.content.replace(/\s+/g, ' ').trim().slice(0, 155),
+      description: row.content.replace(/[#*]/g, '').replace(/\s+/g, ' ').trim().slice(0, 155),
       rawTitle: row.title,
-      publishedAt: row.published_at || row.created_at,
+      post: row,
     };
   } finally {
     clearTimeout(timeoutId);
   }
 }
 
-function blogListJsonLd() {
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'Blog', name: 'VedicMindAI Blog', url: `${SITE_URL}/blog`, publisher: { '@type': 'Organization', name: 'VedicMindAI' } },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-        ],
-      },
-    ],
-  });
-}
-
-// FIX: slug is now passed as an explicit parameter instead of reading
-// the outer-scope `path` variable, which was never accessible here and
-// caused a ReferenceError (silently caught, middleware fell through).
-function blogPostJsonLd(meta, canonicalUrl, slug) {
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: meta.rawTitle,
-        description: meta.description,
-        datePublished: meta.publishedAt,
-        author: { '@type': 'Organization', name: 'VedicMindAI' },
-        publisher: {
-          '@type': 'Organization',
-          name: 'VedicMindAI',
-          logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-192.png` },
-        },
-        image: `${SITE_URL}/api/og?slug=${encodeURIComponent(slug)}`,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-          { '@type': 'ListItem', position: 3, name: meta.rawTitle, item: canonicalUrl },
-        ],
-      },
-    ],
-  });
+// Latest published post titles for the /blog page's HTML, so crawlers can
+// find the articles. Any failure just means an empty list.
+async function getLatestPosts() {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 2500);
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/blog_posts?status=eq.published&select=slug,title,published_at&order=published_at.desc.nullslast&limit=60`,
+      supabaseHeaders(controller.signal)
+    );
+    if (!res.ok) return [];
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : [];
+  } catch (e) {
+    return [];
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 export default async function middleware(request) {
   try {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    // The bare domain is redirected to www by vercel.json (except for the
+    // Android app). Leave those requests alone so that keeps working.
+    if (url.hostname === 'vedicmindai.in') return;
 
     let meta = null;
     let canonicalPath = path;
@@ -258,46 +246,53 @@ export default async function middleware(request) {
       meta = STATIC_META[path];
     }
 
-    if (!meta) return; // not a route we handle -- pass through untouched
+    // Page text + JSON-LD for the HTML (see seo/snapshots.js). The homepage
+    // has no STATIC_META entry: index.html already carries its own meta tags.
+    let snapshot = null;
+    try {
+      if (blogSlug && meta) snapshot = blogPostSnapshot(meta.post, blogSlug);
+      else if (path === '/blog') snapshot = blogListSnapshot(await getLatestPosts());
+      else snapshot = staticSnapshot(path);
+    } catch (e) {
+      snapshot = null; // never let a snapshot problem break the page
+    }
+
+    if (!meta && !snapshot) return; // not a route we handle -- pass through untouched
 
     const originResponse = await fetch(new URL('/index.html', request.url));
     if (!originResponse.ok) return; // fall through, never break the page
 
     let html = await originResponse.text();
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
-    const safeTitle = escapeHtml(meta.title);
-    const safeDesc = escapeHtml(meta.description);
 
-    html = html
-      .replace(/<title>.*?<\/title>/s, `<title>${safeTitle}</title>`)
-      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${safeDesc}" />`)
-      .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${safeTitle}" />`)
-      .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${safeDesc}" />`)
-      .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
-      .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${SITE_URL}/icons/icon-512.png" />`)
-      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${safeTitle}" />`)
-      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${safeDesc}" />`)
-      .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${SITE_URL}/icons/icon-512.png" />`)
-      .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+    if (meta) {
+      const safeTitle = escapeHtml(meta.title);
+      const safeDesc = escapeHtml(meta.description);
 
-    // Structured data (JSON-LD) -- same schema BlogListPage.jsx/
-    // BlogPostPage.jsx already inject client-side, now also in the raw
-    // HTML for the same non-JS-crawler reason as everything else here.
-    // The </script escaping guards against article content that happens
-    // to contain that literal substring breaking out of the tag.
-    let jsonLd = null;
-    if (path === '/blog') {
-      jsonLd = blogListJsonLd();
-    } else if (blogSlug && meta.rawTitle) {
-      // FIX: pass blogSlug explicitly -- the old call passed nothing for
-      // the third argument, so blogPostJsonLd read an outer `path` that
-      // was out of scope, threw ReferenceError, and the catch returned
-      // undefined on every single blog post request.
-      jsonLd = blogPostJsonLd(meta, canonicalUrl, blogSlug);
+      html = html
+        .replace(/<title>.*?<\/title>/s, `<title>${safeTitle}</title>`)
+        .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${safeDesc}" />`)
+        .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${safeTitle}" />`)
+        .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${safeDesc}" />`)
+        .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
+        .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${SITE_URL}/icons/icon-512.png" />`)
+        .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${safeTitle}" />`)
+        .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${safeDesc}" />`)
+        .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${SITE_URL}/icons/icon-512.png" />`)
+        .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
     }
-    if (jsonLd) {
-      const safeJsonLd = jsonLd.replace(/<\/script/gi, '<\\/script');
-      html = html.replace('</head>', `<script type="application/ld+json">${safeJsonLd}</script></head>`);
+
+    // Structured data (JSON-LD) and the page text, for crawlers that don't
+    // run JavaScript. Every "<" in the JSON is written as \u003c, so article
+    // text containing "</script" can never break out of the tag.
+    if (snapshot && Array.isArray(snapshot.jsonLd) && snapshot.jsonLd.length) {
+      const tags = snapshot.jsonLd
+        .map(({ id, data }) => `<script type="application/ld+json" id="${escapeHtml(id)}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`)
+        .join('');
+      html = html.replace('</head>', () => `${tags}</head>`);
+    }
+    if (snapshot && snapshot.html) {
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${snapshot.html}</div>`);
     }
 
     // no-store: prevent Vercel CDN from caching this middleware-modified
