@@ -7,6 +7,8 @@ import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { QUIZ_EXTRA } from '../../data/vedicExtraQuestions';
 import { difficultyAt } from './curriculumData';
 import { localizeVedicQuestion } from '../../data/vedicHindiLocalize';
+import { WinSharePanel, WinSharePopup } from '@/components/share/WinShare';
+import { SITE } from '@/lib/share/winShare';
 
 // Resolves a field that may be a plain string (older English-only question
 // banks) or a { en, hi } bilingual object (new banks). Falls back to English.
@@ -779,9 +781,30 @@ function OptionButton({ label, idx, selected, correct, revealed, onClick }) {
   );
 }
 
+// The share picture and caption for a passed lesson.
+function lessonWin(lesson, correct, total, pct) {
+  const level = /^l(\d+)_/.exec(lesson.id || '')?.[1];
+  const title = lesson.title || 'a Vedic Maths lesson';
+  return {
+    id: `lesson-${lesson.id}`,
+    kicker: lesson.isAssessment ? 'LEVEL TEST PASSED' : 'LESSON COMPLETE',
+    big: String(pct),
+    bigSuffix: '%',
+    pill: level ? `Vedic Maths · Level ${level}` : 'Vedic Maths',
+    cardTitle: title,
+    cardLines: [`${correct} of ${total} correct`],
+    cta: 'Learn Vedic Maths with me',
+    ctaSub: 'Free lessons in Hindi and English',
+    urlLabel: 'vedicmindai.in',
+    text: `I just completed "${title}" on VedicMindAI with ${pct}%! 🧮 Learn Vedic Maths free: ${SITE}`,
+    xText: `I just completed "${title}" on VedicMindAI with ${pct}%! 🧮 Learn Vedic Maths free:`,
+    url: SITE,
+  };
+}
+
 // ─── Master Celebration ───────────────────────────────────────────────────────
 
-function MasterCelebration({ totalXP, badgeCount, xpEarned, correct, total, shareText, onComplete, fireConfetti, glass }) {
+function MasterCelebration({ totalXP, badgeCount, xpEarned, correct, total, shareText, onComplete, fireConfetti, glass, win }) {
   const { t } = useLanguage();
   useEffect(() => {
     fireConfetti();
@@ -873,6 +896,8 @@ function MasterCelebration({ totalXP, badgeCount, xpEarned, correct, total, shar
       >
         🎉 Celebrate again!
       </button>
+      {win && <WinSharePanel win={win} title="Share that you're a Master" style={{ marginTop: 16 }} />}
+      {win && <WinSharePopup win={win} delay={2600} />}
     </motion.div>
   );
 }
@@ -1070,6 +1095,7 @@ export default function QuizTab({lesson, glass, onComplete, onNextLesson, allLes
           correct={correct}
           total={questions.length}
           shareText={shareText}
+          win={{ ...lessonWin(lesson, correct, questions.length, pct), kicker: 'VEDIC MATHS MASTER', pill: 'All lessons complete' }}
           onComplete={() => onComplete(pct, xpEarned)}
           fireConfetti={fireConfetti}
           glass={glass}
@@ -1140,6 +1166,12 @@ export default function QuizTab({lesson, glass, onComplete, onNextLesson, allLes
             Retake Quiz
           </button>
         </div>
+        {pct >= 60 && (
+          <WinSharePanel win={lessonWin(lesson, correct, questions.length, pct)} style={{ marginTop: 16 }} />
+        )}
+        {pct >= 60 && (
+          <WinSharePopup win={lessonWin(lesson, correct, questions.length, pct)} enabled={!isReviewOfPastAttempt} />
+        )}
       </motion.div>
     );
   }

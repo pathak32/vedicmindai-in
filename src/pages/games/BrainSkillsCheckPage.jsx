@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { makeBrainCheck, scoreBrainCheck, compactReport, expandReport, QUESTION_SECONDS, SKILLS, SKILL_ORDER } from '@/lib/games/brainSkills';
+import { makeBrainCheck, scoreBrainCheck, compactReport, expandReport, brainShareText, QUESTION_SECONDS, SKILLS, SKILL_ORDER } from '@/lib/games/brainSkills';
+import { makeBrainShareFile } from '@/lib/games/brainShareImage';
+import { WinSharePopup } from '@/components/share/WinShare';
 import { randomSeed } from '@/lib/games/rng';
 import { saveBrainReport, getBrainReport, bumpGamesPlayed } from '@/lib/games/gameStorage';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
@@ -22,6 +24,7 @@ export default function BrainSkillsCheckPage() {
   const [answers, setAnswers] = useState([]);
   const [timeLeft, setTimeLeft] = useState(QUESTION_SECONDS);
   const [report, setReport] = useState(openLast ? previous : null);
+  const [fresh, setFresh] = useState(false); // true only right after finishing, for the share pop-up
   const startedAt = useRef(0);
 
   const q = questions[index];
@@ -62,6 +65,7 @@ export default function BrainSkillsCheckPage() {
     } else {
       const r = scoreBrainCheck(next);
       setReport(r);
+      setFresh(true);
       saveBrainReport(compactReport(r));
       bumpGamesPlayed();
       setPhase('report');
@@ -163,6 +167,18 @@ export default function BrainSkillsCheckPage() {
           <Card style={{ marginTop: 14 }}>
             <BrainSharePanel report={report} />
           </Card>
+          {fresh && (
+            <WinSharePopup
+              win={{
+                id: `brain-${report.total}`,
+                text: brainShareText(report),
+                xText: `I scored ${report.total}/100 on the VedicMindAI Brain Skills Check. My top skill: ${report.top.name}. Can you beat it?`,
+                url: 'https://www.vedicmindai.in/games/brain-skills-check',
+              }}
+              maker={() => makeBrainShareFile(report)}
+              delay={2200}
+            />
+          )}
 
           <Card style={{ marginTop: 14 }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: '#16A34A' }}>💪 Your top skill: {report.top.name}</div>
