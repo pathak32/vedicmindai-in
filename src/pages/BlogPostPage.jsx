@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import LandingNavbar from '@/components/landing/LandingNavbar';
 import BlogQuickTry from '@/components/BlogQuickTry';
+import BlogFeatureCard from '@/components/BlogFeatureCard';
 import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -327,6 +328,8 @@ export default function BlogPostPage() {
               </React.Fragment>
             ))}
           </div>
+
+          <BlogFeatureCard post={post} />
 
           <div style={{ marginTop: 8, marginBottom: 8, display: 'flex', gap: 10, flexWrap: 'wrap', position: 'relative' }}>
             <button
