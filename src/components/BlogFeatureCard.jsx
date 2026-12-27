@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { track } from '@/lib/track';
 
 // One small card near the end of a blog post that points to the VedicMindAI
 // feature closest to what the post is about, so it reads as the next step and
@@ -53,7 +54,7 @@ export default function BlogFeatureCard({ post }) {
         <div style={{ fontSize: 16, fontWeight: 800, color: '#0A1628' }}>{f.title}</div>
         <div style={{ fontSize: 14, color: '#4B5563', lineHeight: 1.5, marginTop: 4 }}>{f.text}</div>
       </div>
-      <Link to={f.to} style={{
+      <Link to={f.to} onClick={() => track('blog_cta_click', { cta: `feature_${f.id}`, slug: post?.slug })} style={{
         background: '#F59E0B', color: '#0A1628', fontWeight: 800, borderRadius: 12, padding: '10px 16px',
         fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap',
       }}>{f.cta}</Link>
