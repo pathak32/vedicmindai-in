@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import usePullToRefresh from '@/hooks/usePullToRefresh';
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar';
 import ConsentPrompt from '@/components/dashboard/ConsentPrompt';
+import FinishAccountCard from '@/components/dashboard/FinishAccountCard';
 import LiveClassBanner from '@/components/dashboard/LiveClassBanner';
 import TrialBanner from '@/components/dashboard/TrialBanner';
 import VedicMindToday from '@/components/dashboard/VedicMindToday';
@@ -663,6 +664,7 @@ function DashboardPage() {
       <DashboardNavbar />
       <LiveClassBanner />
       <ConsentPrompt />
+      <FinishAccountCard />
 
       {/* First-time welcome onboarding modal */}
       {showWelcome && (
