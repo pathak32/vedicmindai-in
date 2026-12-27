@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { track, demoLink } from '@/lib/track';
 
 // A small "try it in 30 seconds" box shown right after a blog post's first
 // paragraph. It sits inside the article (no pop-up, nothing to close, the post
@@ -19,7 +20,9 @@ const TEXT = {
     right: 'Correct!',
     wrong: 'Not quite. The answer is',
     trick: (a, b, n) => `The Vedic trick: keep ${a} and ${b} on the outside and put ${a} + ${b} = ${a + b} in the middle, so ${n} × 11 = ${a}${a + b}${b}.`,
-    play: "Play today's free puzzle",
+    practise: 'Practise 5 more like this',
+    practiseSub: 'Free, no sign-up',
+    play: "or play today's free puzzle",
     follow: 'Follow for a daily trick:',
   },
   hi: {
@@ -28,7 +31,9 @@ const TEXT = {
     right: 'सही जवाब!',
     wrong: 'थोड़ा चूक गए। सही जवाब है',
     trick: (a, b, n) => `वैदिक ट्रिक: ${a} और ${b} को बाहर रखें और बीच में ${a} + ${b} = ${a + b} लिखें, यानी ${n} × 11 = ${a}${a + b}${b}।`,
-    play: 'आज की फ्री पहेली खेलें',
+    practise: 'ऐसे 5 और सवाल हल करें',
+    practiseSub: 'फ्री, बिना साइन-अप',
+    play: 'या आज की फ्री पहेली खेलें',
     follow: 'रोज़ एक ट्रिक के लिए फॉलो करें:',
   },
 };
@@ -47,7 +52,7 @@ function makeQuestion() {
   return { a, b, n, answer, options: [...options].sort(() => Math.random() - 0.5) };
 }
 
-export default function BlogQuickTry({ language = 'en' }) {
+export default function BlogQuickTry({ language = 'en', post }) {
   const t = TEXT[language === 'hi' ? 'hi' : 'en'];
   const q = useMemo(makeQuestion, []);
   const [picked, setPicked] = useState(null);
@@ -65,7 +70,7 @@ export default function BlogQuickTry({ language = 'en' }) {
           const isAnswer = o === q.answer;
           const bg = !done ? 'white' : isAnswer ? '#DCFCE7' : o === picked ? '#FEE2E2' : 'white';
           return (
-            <button key={o} type="button" disabled={done} onClick={() => setPicked(o)} style={{
+            <button key={o} type="button" disabled={done} onClick={() => { setPicked(o); track('blog_try_answer', { correct: o === q.answer, slug: post?.slug }); }} style={{
               minWidth: 72, padding: '8px 14px', borderRadius: 10, fontSize: 16, fontWeight: 700,
               border: '1px solid #E5E7EB', background: bg, color: '#0A1628',
               cursor: done ? 'default' : 'pointer', fontFamily: 'inherit', touchAction: 'manipulation',
@@ -80,10 +85,24 @@ export default function BlogQuickTry({ language = 'en' }) {
           </b>{' '}
           {t.trick(q.a, q.b, q.n)}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: 12 }}>
-            <Link to="/games/daily-puzzle" style={{
-              display: 'inline-block', padding: '9px 16px', borderRadius: 10, background: '#0A1628',
-              color: 'white', fontWeight: 700, fontSize: 14, textDecoration: 'none',
-            }}>{t.play}</Link>
+            <Link
+              to={demoLink('Vedic Maths')}
+              onClick={() => track('blog_cta_click', { cta: 'try_box_practise', slug: post?.slug, category: post?.category })}
+              style={{
+                display: 'inline-block', padding: '10px 18px', borderRadius: 10, background: '#0A1628',
+                color: 'white', fontWeight: 700, fontSize: 15, textDecoration: 'none',
+              }}
+            >
+              {t.practise} →
+              <span style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'rgba(255,255,255,0.75)' }}>{t.practiseSub}</span>
+            </Link>
+            <Link
+              to="/games/daily-puzzle"
+              onClick={() => track('blog_cta_click', { cta: 'try_box_puzzle', slug: post?.slug })}
+              style={{ fontSize: 14, color: '#1E40AF', fontWeight: 700 }}
+            >{t.play}</Link>
+          </div>
+          <div style={{ marginTop: 10 }}>
             <span style={{ fontSize: 13, color: '#6B7280' }}>
               {t.follow}{' '}
               {SOCIAL.map((s, i) => (

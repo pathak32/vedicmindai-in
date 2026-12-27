@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { track } from '@/lib/track';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
@@ -127,6 +128,7 @@ function SignUpForm({ onSwitchTab }) {
         parentMobile: isUnder18(dob) ? parentMobile : null,
       });
       toast.success(t('authToastAccountCreated'));
+      track('sign_up', { method: 'password', user_type: userType });
       localStorage.removeItem('vedicmind_ref');
       navigate(redirectTo || '/dashboard');
     } catch (err) {

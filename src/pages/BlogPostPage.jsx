@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import LandingNavbar from '@/components/landing/LandingNavbar';
 import BlogQuickTry from '@/components/BlogQuickTry';
 import BlogFeatureCard from '@/components/BlogFeatureCard';
+import BlogStickyCta from '@/components/BlogStickyCta';
+import { track, rememberBlog, demoLink } from '@/lib/track';
+import { useVedicAuth } from '@/lib/VedicAuthContext';
 import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -30,6 +33,7 @@ export default function BlogPostPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { t, language } = useLanguage();
+  const { user } = useVedicAuth() || {};
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -60,6 +64,8 @@ export default function BlogPostPage() {
           setNotFound(true);
         } else {
           setPost(data);
+          rememberBlog(data.slug);
+          track('blog_view', { slug: data.slug, category: data.category, from_blog: data.slug });
           setLikeCount(data.likes || 0);
           setLiked(localStorage.getItem(`vedicmind_blog_liked_${data.id}`) === '1');
 
@@ -300,7 +306,7 @@ export default function BlogPostPage() {
             {paragraphs.map((para, i) => (
               <React.Fragment key={i}>
                 <p style={{ marginBottom: 20 }}>{para.trim()}</p>
-                {i === 0 && paragraphs.length >= 3 && <BlogQuickTry language={language} />}
+                {i === 0 && paragraphs.length >= 3 && <BlogQuickTry language={language} post={post} />}
                 {i === midCtaAfter - 1 && (
                   <aside style={{
                     margin: '8px 0 28px', padding: '20px 22px', borderRadius: 16,
@@ -313,15 +319,25 @@ export default function BlogPostPage() {
                       {t('blogMidCtaText')}
                     </p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-                      <Link to="/auth?mode=signup" style={{
-                        display: 'inline-block', padding: '10px 22px', borderRadius: 10,
-                        background: '#F97316', color: 'white', fontWeight: 700, fontSize: 14, textDecoration: 'none',
-                      }}>
-                        {t('blogMidCtaBtn')}
+                      <Link
+                        to={user ? '/learn' : demoLink(post.category)}
+                        onClick={() => track('blog_cta_click', { cta: 'mid_card_demo', slug: post.slug, category: post.category })}
+                        style={{
+                          display: 'inline-block', padding: '10px 22px', borderRadius: 10,
+                          background: '#F97316', color: 'white', fontWeight: 700, fontSize: 14, textDecoration: 'none',
+                        }}
+                      >
+                        {t('blogMidCtaTryBtn')}
                       </Link>
-                      <Link to="/demo" style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, fontWeight: 600, textDecoration: 'underline' }}>
-                        {t('blogMidCtaDemo')}
-                      </Link>
+                      {!user && (
+                        <Link
+                          to="/auth?mode=signup"
+                          onClick={() => track('blog_cta_click', { cta: 'mid_card_signup', slug: post.slug })}
+                          style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, fontWeight: 600, textDecoration: 'underline' }}
+                        >
+                          {t('blogMidCtaSignupLink')}
+                        </Link>
+                      )}
                     </div>
                   </aside>
                 )}
@@ -434,7 +450,7 @@ export default function BlogPostPage() {
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: '#4B5563', marginBottom: 16 }}>
               {t('blogCtaText')}
             </p>
-            <button onClick={() => navigate('/auth?mode=signup')} style={{
+            <button onClick={() => { track('blog_cta_click', { cta: 'end_signup', slug: post.slug }); navigate(user ? '/learn' : '/auth?mode=signup'); }} style={{
               padding: '12px 32px', background: '#F97316', color: 'white', border: 'none',
               borderRadius: 12, fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 15, cursor: 'pointer',
             }}>
@@ -558,6 +574,8 @@ export default function BlogPostPage() {
           </div>
         </motion.div>
       </main>
+      <div aria-hidden="true" style={{ height: 72 }} />
+      <BlogStickyCta post={post} language={language} user={user} />
       <Footer />
     </div>
   );
