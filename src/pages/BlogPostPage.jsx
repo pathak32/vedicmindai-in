@@ -458,6 +458,20 @@ export default function BlogPostPage() {
             </button>
           </div>
 
+          {/* Parents: free printable Paper 1 in exchange for a WhatsApp number */}
+          <div style={{ marginTop: 24, background: '#FFF4EA', border: '1px solid #FED7AA', borderRadius: 14, padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <div style={{ flex: 1, minWidth: 220 }}>
+              <div style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 15, color: '#0A1628', marginBottom: 2 }}>{t('blogParentPaperTitle')}</div>
+              <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#4B5563' }}>{t('blogParentPaperText')}</div>
+            </div>
+            <button onClick={() => { track('blog_cta_click', { cta: 'parent_paper', slug: post.slug }); navigate('/free-paper?from=blog'); }} style={{
+              padding: '10px 18px', background: '#E8751A', color: 'white', border: 'none', borderRadius: 10,
+              fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 14, cursor: 'pointer',
+            }}>
+              {t('blogParentPaperBtn')}
+            </button>
+          </div>
+
           {relatedLoading && (
             <div style={{ marginTop: 40, paddingTop: 32, borderTop: '1px solid #F0F4FF' }}>
               <div style={{ height: 24, width: 160, background: '#F0F4FF', borderRadius: 6, marginBottom: 20 }} />
