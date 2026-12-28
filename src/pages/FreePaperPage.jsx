@@ -38,6 +38,9 @@ const TEXT = {
     download: 'Download Paper 1 (PDF)',
     levelNote: 'The Class 11 and 12 paper is coming soon, and we will WhatsApp you when it is ready. For now, here is the Class 10 paper as a warm-up.',
     soon: 'paper coming soon',
+    buyTitle: 'Liked Paper 1? Get the full January booklet',
+    buyText: '5 papers, 35 questions, the trick of the month and worked answers. ₹49 one time.',
+    buyBtn: 'Get the booklet for ₹49 →',
     nextTitle: 'Want more practice today?',
     nextText: '5 free questions with instant answers, no sign-up.',
     nextBtn: 'Try 5 free questions →',
@@ -62,6 +65,9 @@ const TEXT = {
     download: 'पेपर 1 डाउनलोड करें (PDF)',
     levelNote: 'कक्षा 11 और 12 का पेपर जल्द आ रहा है, तैयार होते ही हम WhatsApp करेंगे। तब तक अभ्यास के लिए कक्षा 10 का पेपर लें।',
     soon: 'पेपर जल्द आ रहा है',
+    buyTitle: 'पेपर 1 पसंद आया? जनवरी की पूरी बुकलेट लें',
+    buyText: '5 पेपर, 35 सवाल, महीने की ट्रिक और स्टेप्स वाले उत्तर। एक बार ₹49।',
+    buyBtn: '₹49 में बुकलेट लें →',
     nextTitle: 'आज और प्रैक्टिस करनी है?',
     nextText: '5 मुफ़्त सवाल, तुरंत उत्तर, साइन-अप की ज़रूरत नहीं।',
     nextBtn: '5 मुफ़्त सवाल हल करें →',
@@ -101,6 +107,7 @@ export default function FreePaperPage() {
       }
       if (error) throw error;
       track('booklet_lead', { child_class: cls, from });
+      try { sessionStorage.setItem('vm_parent_wa', wa); } catch { /* private mode */ }
       setState('done');
     } catch {
       setErrors({ save: t.errSave });
@@ -171,6 +178,16 @@ export default function FreePaperPage() {
                 {t.download}
               </a>
               {!READY.includes(cls) && <p style={{ fontSize: 13, color: '#92400E', background: '#FFFBEB', borderRadius: 10, padding: '10px 12px', margin: 0, lineHeight: 1.5 }}>{t.levelNote}</p>}
+              {READY.includes(cls) && (
+                <div style={{ background: '#FFF4EA', border: '1px solid #F6C9A1', borderRadius: 14, padding: '14px 14px' }}>
+                  <div style={{ fontWeight: 700, color: '#0A1628', marginBottom: 4 }}>{t.buyTitle}</div>
+                  <div style={{ fontSize: 14, color: '#4B5563', marginBottom: 10, lineHeight: 1.5 }}>{t.buyText}</div>
+                  <Link to={`/booklet?class=${cls}&from=free_paper`} onClick={() => track('booklet_upsell_click', { child_class: cls })}
+                    style={{ display: 'inline-block', background: '#E8751A', color: 'white', borderRadius: 10, padding: '10px 16px', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
+                    {t.buyBtn}
+                  </Link>
+                </div>
+              )}
               <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: 14 }}>
                 <div style={{ fontWeight: 700, color: '#0A1628', marginBottom: 4 }}>{t.nextTitle}</div>
                 <div style={{ fontSize: 14, color: '#4B5563', marginBottom: 10 }}>{t.nextText}</div>

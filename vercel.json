@@ -42,6 +42,7 @@
     { "source": "/sat-math-tricks", "destination": "/_seo/sat-math-tricks.html" },
     { "source": "/vedic-science", "destination": "/_seo/vedic-science.html" },
     { "source": "/life-skills", "destination": "/_seo/life-skills.html" },
+    { "source": "/booklet/download", "destination": "/api/create-razorpay-order?booklet=download" },
     { "source": "/((?!robots\\.txt|sitemap\\.xml|api/|downloads/|\\.well-known/|[^/]+\\.html$).*)", "destination": "/app.html" }
   ],
   "headers": [
