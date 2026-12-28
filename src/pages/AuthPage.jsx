@@ -24,41 +24,31 @@ function isUnder18(dob) {
 }
 
 
-function generatePasswordHint(name, dob) {
-  // hint: DDMM + first 4 UPPERCASE letters of name (e.g. 0506HITE)
-  const namePart = name.trim().split("").filter(c => /[a-zA-Z]/.test(c)).slice(0, 4).join("").toUpperCase();
-  const parts = dob.split("/");
-  const dd = (parts[0] || "").padStart(2, "0");
-  const mm = (parts[1] || "").padStart(2, "0");
-  return dd + mm + namePart;
-}
-
 // ─── Sign Up Form ────────────────────────────────────────────────────────────
+// One short screen: name, student or parent, class, mobile, password.
+// Students also give a date of birth, because under-18 accounts need a
+// parent's approval (ProtectedRoute sends them to /consent). Everything else
+// (recovery question, WhatsApp, email) is asked later on the dashboard by
+// FinishAccountCard. Referral code is prefilled from /ref links and stays
+// behind a small "Have a referral code?" link.
 function SignUpForm({ onSwitchTab }) {
   const { t } = useLanguage();
   const { signUpWithPassword } = useVedicAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get('redirect');
-  const [step, setStep]       = useState(1); // 1 = essentials, 2 = recovery info
   const [name, setName]       = useState('');
   const [mobile, setMobile]   = useState('');
   const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY.code);
   const [customCountryCode, setCustomCountryCode] = useState("");
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState(DEFAULT_COUNTRY.code);
-  const [whatsappCustomCountryCode, setWhatsappCustomCountryCode] = useState("");
   const [dob, setDob]         = useState('');
-  const [email, setEmail]     = useState('');
   const [referralCode, setReferralCode] = useState(() => {
     // Auto-fill from referral URL if user came via /ref/:code
     return localStorage.getItem('vedicmind_ref') || '';
   });
+  const [showReferral, setShowReferral] = useState(false);
   const [password, setPassword] = useState('');
-  const [secQ, setSecQ]       = useState('');
-  const [secA, setSecA]       = useState('');
-  const [whatsapp, setWhatsapp] = useState('');
   const [parentMobile, setParentMobile] = useState('');
-  const [sameNum, setSameNum] = useState(true);
   const [showPass, setShowPass] = useState(false);
   const [userType, setUserType] = useState(''); // 'student' or 'parent'
   const [grade, setGrade] = useState('');
@@ -66,69 +56,50 @@ function SignUpForm({ onSwitchTab }) {
   const [errors, setErrors]   = useState({});
   const [loading, setLoading] = useState(false);
 
-  // Auto-fill password hint (needs name + dob, so only kicks in once Step 2 is reached)
-  const hint = name && dob && validateDOB(dob) ? generatePasswordHint(name, dob) : '';
-  useEffect(() => { if (hint && !password) setPassword(hint); }, [hint]);
+  const isStudent = userType === 'student';
+  const needsParent = isStudent && validateDOB(dob) && isUnder18(dob);
 
-  const validateStep1 = () => {
+  const validate = () => {
     const e = {};
     if (!name.trim())            e.name     = t('authErrNameRequired');
     if (!userType)               e.userType = t('authErrSelectType');
     if (!grade)                  e.grade    = userType === 'parent' ? t('authErrChildClassRequired') : t('authErrYourClassRequired');
     if (grade === 'other' && !customGrade.trim()) e.grade = t('authErrSpecifyClass');
+    if (isStudent && !validateDOB(dob)) e.dob = t('authErrDobFormat');
+    if (needsParent && !/^[6-9]\d{9}$/.test(parentMobile)) e.parentMobile = t('authErrParentMobile');
     if (!validateMobile(mobile, countryCode)) e.mobile = t('authErrValidMobile');
     if (countryCode === 'OTHER' && !validateCustomCountryCode(customCountryCode)) e.mobile = t('authErrValidCountryCode');
     if (!password || password.length < 8) e.password = t('authErrMin8');
     return e;
   };
 
-  const validateStep2 = () => {
-    const e = {};
-    if (!validateDOB(dob))      e.dob    = t('authErrDobFormat');
-    if (validateDOB(dob) && isUnder18(dob) && !/^[6-9]\d{9}$/.test(parentMobile)) e.parentMobile = 'Students under 18 need a parent or guardian mobile number (10 digits).';
-    if (!secQ.trim())           e.secQ   = t('authErrSecQRequired');
-    if (!secA.trim())           e.secA   = t('authErrSecARequired');
-    if (!sameNum && !validateMobile(whatsapp, whatsappCountryCode)) e.whatsapp = t('authErrValidWhatsapp');
-    if (!sameNum && whatsappCountryCode === 'OTHER' && !validateCustomCountryCode(whatsappCustomCountryCode)) e.whatsapp = t('authErrValidCountryCode');
-    return e;
-  };
-
-  const handleContinue = () => {
-    const e = validateStep1();
-    setErrors(e);
-    if (Object.keys(e).length) return;
-    setErrors({});
-    setStep(2);
-  };
-
   const handleSignUp = async () => {
-    const e = validateStep2();
+    const e = validate();
     setErrors(e);
     if (Object.keys(e).length) return;
     setLoading(true);
     try {
       const mobileCountryInfo = resolveCountryInfo(countryCode, customCountryCode);
-      const whatsappCountryInfo = sameNum
-        ? mobileCountryInfo
-        : resolveCountryInfo(whatsappCountryCode, whatsappCustomCountryCode);
+      const fullMobile = `${mobileCountryInfo.code}${mobile}`;
       await signUpWithPassword({
         name: name.trim(),
-        mobile: `${mobileCountryInfo.code}${mobile}`,
+        mobile: fullMobile,
         countryCode: mobileCountryInfo.code,
         countryName: mobileCountryInfo.name,
-        dob,
-        email: email.trim() || null,
+        dob: isStudent ? dob : null,
+        email: null,
         referralCode: referralCode.trim() || null,
         password,
-        securityQuestion: secQ.trim(),
-        securityAnswer: secA.trim().toLowerCase(),
-        whatsapp: sameNum ? `${mobileCountryInfo.code}${mobile}` : `${whatsappCountryInfo.code}${whatsapp}`,
+        securityQuestion: null,
+        securityAnswer: null,
+        // WhatsApp defaults to the login mobile; it can be changed later.
+        whatsapp: fullMobile,
         userType,
         grade: grade === 'other' ? customGrade.trim() : grade,
-        parentMobile: isUnder18(dob) ? parentMobile : null,
+        parentMobile: needsParent ? parentMobile : null,
       });
       toast.success(t('authToastAccountCreated'));
-      track('sign_up', { method: 'password', user_type: userType });
+      track('sign_up', { method: 'password', user_type: userType, form: 'short' });
       localStorage.removeItem('vedicmind_ref');
       navigate(redirectTo || '/dashboard');
     } catch (err) {
@@ -145,236 +116,161 @@ function SignUpForm({ onSwitchTab }) {
     color: '#0A1628', background: 'white', boxSizing: 'border-box',
   });
 
-  // ─── Step indicator (2 dots) — tells the user there's just one more short step
-  const StepDots = () => (
-    <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:18 }}>
-      <div style={{ display:'flex', alignItems:'center', gap:6, flex:1 }}>
-        <div style={{ width:24, height:24, borderRadius:'50%', background:'#0A1628', color:'white', fontSize:12, fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>1</div>
-        <span style={{ fontSize:12, fontWeight:600, color:'#0A1628' }}>{t('authStepBasics')}</span>
-      </div>
-      <div style={{ flex:1, height:2, background: step >= 2 ? '#0A1628' : 'rgba(30,64,175,0.15)', borderRadius:1 }} />
-      <div style={{ display:'flex', alignItems:'center', gap:6, flex:1 }}>
-        <div style={{ width:24, height:24, borderRadius:'50%', background: step >= 2 ? '#0A1628' : 'rgba(30,64,175,0.15)', color: step >= 2 ? 'white' : '#9CA3AF', fontSize:12, fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>2</div>
-        <span style={{ fontSize:12, fontWeight:600, color: step >= 2 ? '#0A1628' : '#9CA3AF' }}>{t('authStepRecovery')}</span>
-      </div>
-    </div>
-  );
-
-  if (step === 1) {
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <StepDots />
-
-        {/* Name */}
-        <div>
-          <label style={lbl}>{t('authFullName')}</label>
-          <input value={name} onChange={e => setName(e.target.value)}
-            placeholder="Hitesh Pathak" style={inp(errors.name)} autoFocus />
-          {errors.name && <Err>{errors.name}</Err>}
-        </div>
-
-        {/* Student or Parent */}
-        <div>
-          <label style={lbl}>{t('authIAmA')}</label>
-          <div style={{ display:'flex', gap:10 }}>
-            {['student','parent'].map(type => (
-              <button key={type} type="button"
-                onClick={() => { setUserType(type); setGrade(''); }}
-                style={{
-                  flex:1, height:44, borderRadius:12, border: userType===type ? '2px solid #0A1628' : '1.5px solid rgba(30,64,175,0.2)',
-                  background: userType===type ? '#0A1628' : 'white',
-                  color: userType===type ? 'white' : '#4B5563',
-                  fontFamily:'var(--font-body)', fontSize:14, fontWeight:600, cursor:'pointer',
-                }}>
-                {type === 'student' ? t('authStudent') : t('authParent')}
-              </button>
-            ))}
-          </div>
-          {errors.userType && <Err>{errors.userType}</Err>}
-        </div>
-
-        {/* Grade — shown only after user type is selected */}
-        {userType && (
-          <div>
-            <label style={lbl}>
-              {userType === 'parent' ? t('authChildClass') : t('authYourClass')}
-            </label>
-            <select value={grade} onChange={e => { setGrade(e.target.value); setCustomGrade(''); }}
-              style={{ ...inp(errors.grade), appearance:'none', cursor:'pointer' }}>
-              <option value="">{t('authSelectClass')}</option>
-              <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authEarlyYears')}</option>
-              <option value="Nursery">{t('authNursery')}</option>
-              <option value="1">{t('authClassWord')} 1</option>
-              <option value="2">{t('authClassWord')} 2</option>
-              <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authPrimarySupported')}</option>
-              {['3','4','5','6','7','8','9','10'].map(g => (
-                <option key={g} value={g}>{t('authClassWord')} {g}</option>
-              ))}
-              <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authSeniorSecondary')}</option>
-              <option value="11">{t('authClassWord')} 11</option>
-              <option value="12">{t('authClassWord')} 12</option>
-              <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authCompetitivePrep')}</option>
-              <option value="JEE">{t('authJEE')}</option>
-              <option value="NEET">{t('authNEET')}</option>
-              <option value="SSC">{t('authSSC')}</option>
-              <option value="other">{t('authOtherSpecify')}</option>
-            </select>
-            {grade === 'other' && (
-              <input
-                value={customGrade}
-                onChange={e => setCustomGrade(e.target.value)}
-                placeholder={t('authCustomGradePlaceholder')}
-                style={{ ...inp(false), marginTop: 8 }}
-                autoFocus
-              />
-            )}
-            {errors.grade && <Err>{errors.grade}</Err>}
-          </div>
-        )}
-
-        {/* Mobile */}
-        <div>
-          <label style={lbl}>{t('authMobileNumber')}</label>
-          <MobileNumberInput
-            countryCode={countryCode}
-            onCountryCodeChange={setCountryCode}
-            customCountryCode={customCountryCode}
-            onCustomCountryCodeChange={setCustomCountryCode}
-            mobile={mobile}
-            onMobileChange={setMobile}
-            placeholder={t('authMobilePlaceholder')}
-            hasError={!!errors.mobile}
-          />
-          {errors.mobile && <Err>{errors.mobile}</Err>}
-        </div>
-
-        {/* Password */}
-        <div>
-          <label style={lbl}>{t('authPassword')}</label>
-          <div style={{ position:'relative' }}>
-            <input type={showPass?'text':'password'} value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder={t('authPasswordPlaceholderMin')}
-              style={{ ...inp(errors.password), paddingRight:44 }} />
-            <button type="button" onClick={() => setShowPass(!showPass)}
-              style={{ position:'absolute', right:12, top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', fontSize:16, color:'#6B7280' }}>
-              {showPass ? '🙈' : '👁'}
-            </button>
-          </div>
-          {errors.password && <Err>{errors.password}</Err>}
-        </div>
-
-        <button type="button" onClick={handleContinue}
-          style={{ width:'100%', height:46, background:'#0A1628', color:'white', border:'none', borderRadius:12, fontSize:15, fontWeight:700, cursor:'pointer', marginTop:4 }}>
-          {t('authContinue')}
-        </button>
-        <p style={{ textAlign:'center', fontSize:12, color:'#9CA3AF', margin:0 }}>
-          {t('authOneMoreStep')}
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <StepDots />
-
-      {/* WhatsApp same? */}
-      <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-        <input type="checkbox" id="sameNum" checked={sameNum} onChange={e => setSameNum(e.target.checked)}
-          style={{ width:16, height:16, cursor:'pointer' }} />
-        <label htmlFor="sameNum" style={{ fontSize:13, color:'#4B5563', cursor:'pointer' }}>
-          {t('authWhatsappSame')}
-        </label>
+      {/* Name */}
+      <div>
+        <label style={lbl}>{t('authFullName')}</label>
+        <input value={name} onChange={e => setName(e.target.value)}
+          placeholder="Hitesh Pathak" style={inp(errors.name)} autoFocus />
+        {errors.name && <Err>{errors.name}</Err>}
       </div>
-      {!sameNum && (
+
+      {/* Student or Parent */}
+      <div>
+        <label style={lbl}>{t('authIAmA')}</label>
+        <div style={{ display:'flex', gap:10 }}>
+          {['student','parent'].map(type => (
+            <button key={type} type="button"
+              onClick={() => { setUserType(type); setGrade(''); }}
+              style={{
+                flex:1, height:44, borderRadius:12, border: userType===type ? '2px solid #0A1628' : '1.5px solid rgba(30,64,175,0.2)',
+                background: userType===type ? '#0A1628' : 'white',
+                color: userType===type ? 'white' : '#4B5563',
+                fontFamily:'var(--font-body)', fontSize:14, fontWeight:600, cursor:'pointer',
+              }}>
+              {type === 'student' ? t('authStudent') : t('authParent')}
+            </button>
+          ))}
+        </div>
+        {errors.userType && <Err>{errors.userType}</Err>}
+      </div>
+
+      {/* Grade — shown only after user type is selected */}
+      {userType && (
         <div>
-          <label style={lbl}>{t('authWhatsappNumber')}</label>
-          <MobileNumberInput
-            countryCode={whatsappCountryCode}
-            onCountryCodeChange={setWhatsappCountryCode}
-            customCountryCode={whatsappCustomCountryCode}
-            onCustomCountryCodeChange={setWhatsappCustomCountryCode}
-            mobile={whatsapp}
-            onMobileChange={setWhatsapp}
-            placeholder={t('authWhatsappPlaceholder')}
-            hasError={!!errors.whatsapp}
-          />
-          {errors.whatsapp && <Err>{errors.whatsapp}</Err>}
+          <label style={lbl}>
+            {userType === 'parent' ? t('authChildClass') : t('authYourClass')}
+          </label>
+          <select value={grade} onChange={e => { setGrade(e.target.value); setCustomGrade(''); }}
+            style={{ ...inp(errors.grade), appearance:'none', cursor:'pointer' }}>
+            <option value="">{t('authSelectClass')}</option>
+            <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authEarlyYears')}</option>
+            <option value="Nursery">{t('authNursery')}</option>
+            <option value="1">{t('authClassWord')} 1</option>
+            <option value="2">{t('authClassWord')} 2</option>
+            <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authPrimarySupported')}</option>
+            {['3','4','5','6','7','8','9','10'].map(g => (
+              <option key={g} value={g}>{t('authClassWord')} {g}</option>
+            ))}
+            <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authSeniorSecondary')}</option>
+            <option value="11">{t('authClassWord')} 11</option>
+            <option value="12">{t('authClassWord')} 12</option>
+            <option disabled style={{ color:'#9CA3AF', fontSize:12 }}>{t('authCompetitivePrep')}</option>
+            <option value="JEE">{t('authJEE')}</option>
+            <option value="NEET">{t('authNEET')}</option>
+            <option value="SSC">{t('authSSC')}</option>
+            <option value="other">{t('authOtherSpecify')}</option>
+          </select>
+          {grade === 'other' && (
+            <input
+              value={customGrade}
+              onChange={e => setCustomGrade(e.target.value)}
+              placeholder={t('authCustomGradePlaceholder')}
+              style={{ ...inp(false), marginTop: 8 }}
+              autoFocus
+            />
+          )}
+          {errors.grade && <Err>{errors.grade}</Err>}
         </div>
       )}
-      {/* DOB */}
-      <div>
-        <label style={lbl}>{t('authDOB')}</label>
-        <input value={dob}
-          onChange={e => {
-            const raw = e.target.value.replace(/\D/g,'').slice(0,8);
-            let v = raw;
-            if (raw.length > 4) v = raw.slice(0,2) + '/' + raw.slice(2,4) + '/' + raw.slice(4);
-            else if (raw.length > 2) v = raw.slice(0,2) + '/' + raw.slice(2);
-            setDob(v);
-          }}
-          placeholder="15/06/1985" style={inp(errors.dob)} maxLength={10} autoFocus />
-        {errors.dob && <Err>{errors.dob}</Err>}
-      </div>
 
-      {/* Parent or guardian mobile, required only for users under 18 */}
-      {validateDOB(dob) && isUnder18(dob) && (
+      {/* Student's date of birth (needed for parent approval under 18) */}
+      {isStudent && (
         <div>
-          <label style={lbl}>Parent or guardian mobile number (for approval)</label>
+          <label style={lbl}>{t('authDOB')}</label>
+          <input value={dob}
+            onChange={e => {
+              const raw = e.target.value.replace(/\D/g,'').slice(0,8);
+              let v = raw;
+              if (raw.length > 4) v = raw.slice(0,2) + '/' + raw.slice(2,4) + '/' + raw.slice(4);
+              else if (raw.length > 2) v = raw.slice(0,2) + '/' + raw.slice(2);
+              setDob(v);
+            }}
+            inputMode="numeric" placeholder="DD/MM/YYYY" style={inp(errors.dob)} maxLength={10} />
+          {errors.dob && <Err>{errors.dob}</Err>}
+        </div>
+      )}
+
+      {/* Parent or guardian mobile, required only for students under 18 */}
+      {needsParent && (
+        <div>
+          <label style={lbl}>{t('authParentMobileLabel')}</label>
           <input value={parentMobile}
             onChange={e => setParentMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-            inputMode="numeric" placeholder="10-digit number" style={inp(errors.parentMobile)} />
+            inputMode="numeric" placeholder={t('authParentMobilePlaceholder')} style={inp(errors.parentMobile)} />
           {errors.parentMobile && <Err>{errors.parentMobile}</Err>}
         </div>
       )}
 
-      {/* Email (optional) */}
+      {/* Mobile */}
       <div>
-        <label style={lbl}>{t('authEmail')} <span style={{ color:'#9CA3AF', fontSize:12 }}>{t('authEmailOptional')}</span></label>
-        <input type="email" value={email} onChange={e => setEmail(e.target.value)}
-          placeholder="you@email.com" style={inp(false)} />
-      </div>
-      {/* Referral Code (optional) */}
-      <div>
-        <label style={lbl}>{t('authReferralCode')} <span style={{ color:'#9CA3AF', fontSize:12 }}>{t('authOptional')}</span></label>
-        <input type="text" value={referralCode} onChange={e => setReferralCode(e.target.value)}
-          placeholder={t('authReferralPlaceholder')} style={inp(false)} />
-      </div>
-
-      {/* Security Question */}
-      <div>
-        <label style={lbl}>{t('authSecurityQuestion')} <span style={{ color:'#9CA3AF', fontSize:12 }}>{t('authForgotPasswordHint')}</span></label>
-        <select value={secQ} onChange={e => setSecQ(e.target.value)}
-          style={{ ...inp(errors.secQ), appearance:'none', cursor:'pointer' }}>
-          <option value="">{t('authSelectQuestion')}</option>
-          <option>{t('authSecQ1')}</option>
-          <option>{t('authSecQ2')}</option>
-          <option>{t('authSecQ3')}</option>
-          <option>{t('authSecQ4')}</option>
-          <option>{t('authSecQ5')}</option>
-        </select>
-        {errors.secQ && <Err>{errors.secQ}</Err>}
+        <label style={lbl}>{t('authMobileNumber')}</label>
+        <MobileNumberInput
+          countryCode={countryCode}
+          onCountryCodeChange={setCountryCode}
+          customCountryCode={customCountryCode}
+          onCustomCountryCodeChange={setCustomCountryCode}
+          mobile={mobile}
+          onMobileChange={setMobile}
+          placeholder={t('authMobilePlaceholder')}
+          hasError={!!errors.mobile}
+        />
+        {errors.mobile && <Err>{errors.mobile}</Err>}
       </div>
 
-      {/* Security Answer */}
+      {/* Password */}
       <div>
-        <label style={lbl}>{t('authAnswer')}</label>
-        <input value={secA} onChange={e => setSecA(e.target.value)}
-          placeholder={t('authAnswerPlaceholder')} style={inp(errors.secA)} />
-        {errors.secA && <Err>{errors.secA}</Err>}
+        <label style={lbl}>{t('authPassword')}</label>
+        <div style={{ position:'relative' }}>
+          <input type={showPass?'text':'password'} value={password}
+            onChange={e => setPassword(e.target.value)}
+            placeholder={t('authPasswordPlaceholderMin')}
+            style={{ ...inp(errors.password), paddingRight:44 }} />
+          <button type="button" onClick={() => setShowPass(!showPass)}
+            style={{ position:'absolute', right:12, top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', fontSize:16, color:'#6B7280' }}>
+            {showPass ? '🙈' : '👁'}
+          </button>
+        </div>
+        {errors.password && <Err>{errors.password}</Err>}
       </div>
 
-      <div style={{ display:'flex', gap:10, marginTop:4 }}>
-        <button type="button" onClick={() => setStep(1)}
-          style={{ height:46, padding:'0 18px', background:'white', color:'#0A1628', border:'1.5px solid rgba(30,64,175,0.2)', borderRadius:12, fontSize:15, fontWeight:600, cursor:'pointer' }}>
-          {t('authBack')}
+      {/* Referral code: prefilled from /ref links, otherwise behind a small link */}
+      {referralCode && !showReferral ? (
+        <p style={{ fontSize:12, color:'#059669', margin:0 }}>
+          {t('authReferralApplied')} <strong>{referralCode}</strong>{' '}
+          <button type="button" onClick={() => setShowReferral(true)} style={{ background:'none', border:'none', color:'#3B82F6', fontSize:12, cursor:'pointer', padding:0 }}>{t('authChange')}</button>
+        </p>
+      ) : showReferral ? (
+        <div>
+          <label style={lbl}>{t('authReferralCode')} <span style={{ color:'#9CA3AF', fontSize:12 }}>{t('authOptional')}</span></label>
+          <input type="text" value={referralCode} onChange={e => setReferralCode(e.target.value)}
+            placeholder={t('authReferralPlaceholder')} style={inp(false)} />
+        </div>
+      ) : (
+        <button type="button" onClick={() => setShowReferral(true)}
+          style={{ alignSelf:'flex-start', background:'none', border:'none', color:'#3B82F6', fontSize:13, cursor:'pointer', padding:0 }}>
+          {t('authHaveReferral')}
         </button>
-        <button type="button" onClick={handleSignUp} disabled={loading}
-          style={{ flex:1, height:46, background: loading?'#6B7280':'#0A1628', color:'white', border:'none', borderRadius:12, fontSize:15, fontWeight:700, cursor: loading?'not-allowed':'pointer' }}>
-          {loading ? t('authCreatingAccount') : t('authCreateAccount')}
-        </button>
-      </div>
+      )}
+
+      <button type="button" onClick={handleSignUp} disabled={loading}
+        style={{ width:'100%', height:46, background: loading?'#6B7280':'#0A1628', color:'white', border:'none', borderRadius:12, fontSize:15, fontWeight:700, cursor: loading?'not-allowed':'pointer', marginTop:4 }}>
+        {loading ? t('authCreatingAccount') : t('authCreateAccount')}
+      </button>
+      <p style={{ textAlign:'center', fontSize:12, color:'#9CA3AF', margin:0 }}>
+        {t('authShortFormNote')}
+      </p>
     </div>
   );
 }
