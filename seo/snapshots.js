@@ -6,8 +6,8 @@
 // bots mostly read the raw HTML only. They saw a title and nothing else.
 //
 // scripts/prerender-seo-pages.mjs (fixed pages, at build time) and
-// api/seo-blog.js (blog pages) put the HTML built here inside #root. React's createRoot
-// replaces it as soon as the app starts, so visitors see the normal page.
+// seo/blog-page.js (blog pages, run by api/og.js) put the HTML built here
+// inside #root. React's createRoot replaces it as soon as the app starts, so visitors see the normal page.
 // It is styled simply so the swap is quiet on a slow connection.
 //
 // RULES for this file:

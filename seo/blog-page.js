@@ -1,8 +1,13 @@
-// api/seo-blog.js — the blog list (/blog) and blog posts (/blog/:slug), with
-// each page's own title, description, JSON-LD and article text in the HTML,
-// for link previews and crawlers that don't run JavaScript.
+// The blog list (/blog) and blog posts (/blog/:slug), with each page's own
+// title, description, JSON-LD and article text in the HTML, for link
+// previews and crawlers that don't run JavaScript.
 //
-// vercel.json rewrites /blog and /blog/:slug here. This used to be done by
+// vercel.json rewrites /blog to /api/og?page=blog and /blog/:slug to
+// /api/og?page=blog&slug=:slug, and api/og.js hands those requests here.
+// It lives inside the og function because the Hobby plan allows at most 12
+// functions per deployment and api/ already has 12.
+//
+// This used to be done by
 // middleware.js on every single visit, which could never be cached and used
 // up Vercel's free CPU time. Now Vercel's CDN keeps each answer for an hour
 // (and serves the old copy while it fetches a fresh one), so this function
@@ -13,8 +18,8 @@
 // that fallback is not cached for long.
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { STATIC_META, injectPage } from '../seo/meta.js';
-import { blogListPage, blogPostSnapshot } from '../seo/blog.js';
+import { STATIC_META, injectPage } from './meta.js';
+import { blogListPage, blogPostSnapshot } from './blog.js';
 
 const SUPABASE_URL = 'https://xlyfyqjmzwyyoqurvuzx.supabase.co';
 // Public anon key -- same one already shipped in the client bundle.
@@ -69,7 +74,7 @@ function send(res, html, cdnCache) {
   res.end(html);
 }
 
-export default async function handler(req, res) {
+export async function blogPageHandler(req, res) {
   let template;
   try {
     template = await getTemplate(req);

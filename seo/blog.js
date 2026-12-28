@@ -1,5 +1,5 @@
 // Crawler copies of the blog list and blog posts. Kept apart from
-// snapshots.js so api/seo-blog.js can load it in plain Node: it needs no
+// snapshots.js so seo/blog-page.js (served by api/og.js) can load it in plain Node: it needs no
 // app data (snapshots.js imports a .jsx file, which Node can't load).
 
 import {

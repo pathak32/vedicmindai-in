@@ -13,7 +13,7 @@
 //                     /pricing to /_seo/pricing.html, /games/sudoku to
 //                     /_seo/games-sudoku.html, and so on.
 //
-// Blog pages need live data from Supabase, so api/seo-blog.js builds those.
+// Blog pages need live data from Supabase, so seo/blog-page.js (served by api/og.js) builds those.
 //
 // Run with: node scripts/prerender-seo-pages.mjs (part of `npm run build`).
 import fs from 'node:fs';

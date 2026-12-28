@@ -1,5 +1,5 @@
 // Shared HTML and JSON-LD helpers for the crawler copies of the site's pages.
-// No app data is imported here, so the blog function (api/seo-blog.js) can
+// No app data is imported here, so the blog pages (seo/blog-page.js, run by api/og.js) can
 // load this file in plain Node without bundling the React app's data files.
 
 export const SITE_URL = 'https://www.vedicmindai.in';

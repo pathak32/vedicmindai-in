@@ -2,6 +2,7 @@
 import { ImageResponse } from '@vercel/og';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { blogPageHandler } from '../seo/blog-page.js';
 
 const SUPABASE_URL = 'https://xlyfyqjmzwyyoqurvuzx.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhseWZ5cWptend5eW9xdXJ2dXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3MjgxOTQsImV4cCI6MjA5NjMwNDE5NH0.4CXU3ksfCGfIA77-sFXebWi-hjDVjCsT-UdrMXYFLEM';
@@ -21,6 +22,10 @@ function trunc(str, max) {
 }
 
 export default async function handler(req, res) {
+  // /blog and /blog/:slug pages (see seo/blog-page.js for why they live here).
+  if (new URL(req.url, 'https://vedicmindai.in').searchParams.get('page') === 'blog') {
+    return blogPageHandler(req, res);
+  }
   try {
     const url = new URL(req.url, 'https://vedicmindai.in');
     const slug = url.searchParams.get('slug');

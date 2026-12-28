@@ -5,7 +5,7 @@
 // Vercel's free CPU time. Now:
 //   - the fixed pages are written as plain HTML files at build time
 //     (scripts/prerender-seo-pages.mjs), so serving them costs no CPU;
-//   - blog pages are built by api/seo-blog.js, whose answer Vercel's CDN keeps
+//   - blog pages are built by seo/blog-page.js (served by api/og.js), whose answer Vercel's CDN keeps
 //     for an hour, so the function runs about once an hour per page.
 // The HTML that comes out is the same as the middleware made.
 

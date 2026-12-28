@@ -18,8 +18,8 @@
   "rewrites": [
     { "source": "/.well-known/assetlinks.json", "destination": "/api/assetlinks" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/blog", "destination": "/api/seo-blog" },
-    { "source": "/blog/:slug", "destination": "/api/seo-blog?slug=:slug" },
+    { "source": "/blog", "destination": "/api/og?page=blog" },
+    { "source": "/blog/:slug", "destination": "/api/og?page=blog&slug=:slug" },
     { "source": "/pricing", "destination": "/_seo/pricing.html" },
     { "source": "/curriculum", "destination": "/_seo/curriculum.html" },
     { "source": "/reviews", "destination": "/_seo/reviews.html" },
