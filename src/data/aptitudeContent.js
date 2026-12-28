@@ -8,9 +8,9 @@
 // Status as of this file: Level 0 (Pre-K) chapters have simpler
 // parent/teacher-facing notes instead of the full pattern, since toddlers
 // can't read — see prekNote field. Primary, Middle, Secondary and
-// Intermediate chapters use the full pattern. Middle chapter 2 is still to
-// be written (chapter 3, Ratio & Proportion, was added Dec 2026; its
-// questions live in aptitudeMiddleExtra.js).
+// Intermediate chapters use the full pattern. Middle chapters 2 (Symmetry &
+// Reflections) and 3 (Ratio & Proportion) were added Dec 2026; their
+// questions live in aptitudeMiddleExtra.js.
 
 export const APTITUDE_CHAPTERS = [
   // ── Level 0: Pre-K ──────────────────────────────────────────────────────
@@ -137,6 +137,21 @@ export const APTITUDE_CHAPTERS = [
     example: { title: { en: 'Which word does NOT belong: Red, Blue, Green, Circle?', hi: 'कौन सा शब्द नहीं जुड़ता: Red, Blue, Green, Circle?' }, lines: [{ en: 'Red, Blue, and Green are all colours', hi: 'Red, Blue, और Green सभी रंग हैं' }, { en: 'Circle is a shape, not a colour', hi: 'Circle एक आकृति है, रंग नहीं' }], result: { en: 'Answer: Circle ✓', hi: 'उत्तर: Circle ✓' } },
     commonMistake: { en: "The most common error is picking a category that's too broad or too vague instead of the SPECIFIC shared category intended. A good check: can you name the category in one precise word?", hi: 'सबसे आम गलती एक ऐसी श्रेणी चुनना है जो बहुत व्यापक या अस्पष्ट है। एक अच्छी जांच: क्या आप श्रेणी को एक सटीक शब्द में नाम दे सकते हैं?' },
     realWorld: { en: 'This exact skill is what a librarian uses to shelve books, what a doctor uses to diagnose symptoms into a category, and what anyone uses organizing files into sensible groups.', hi: 'यही कौशल एक लाइब्रेरियन किताबों को सही जगह रखने के लिए, एक डॉक्टर लक्षणों को पहचानने के लिए इस्तेमाल करता है।' },
+  },
+  {
+    id: 'symmetry-reflections', order: 2, level: 'MIDDLE',
+    title: { en: 'Symmetry & Reflections', hi: 'सममिति और प्रतिबिंब' },
+    subtitle: { en: 'Non-Verbal Aptitude', hi: 'अशाब्दिक योग्यता' },
+    origin: { en: "A shape is symmetric when one half is the mirror image of the other. Builders in India used this idea for thousands of years: temple plans, rangoli designs and the Taj Mahal are laid out so that the left and right halves match. Mirror and water images are the same idea seen in real life, which is why almost every Class 6-8 aptitude and Olympiad paper has a few of these questions.", hi: 'कोई आकृति तब सममित होती है जब उसका एक आधा दूसरे आधे का दर्पण प्रतिबिंब हो। भारत में हज़ारों साल से यह विचार इस्तेमाल होता आया है: मंदिरों के नक्शे, रंगोली और ताजमहल ऐसे बने हैं कि बायाँ और दायाँ आधा एक जैसा हो। दर्पण और जल प्रतिबिंब इसी विचार का असल रूप हैं, इसलिए Class 6-8 की लगभग हर Aptitude और Olympiad परीक्षा में ऐसे कुछ सवाल आते हैं।' },
+    steps: [
+      { text: { en: 'A line of symmetry is a fold line: fold the shape along it and the two halves match exactly', hi: 'सममिति रेखा एक मोड़ रेखा है: आकृति को उस पर मोड़ें तो दोनों हिस्से बिल्कुल मिल जाते हैं' }, example: { en: 'A rectangle has 2 (not its diagonals); a regular polygon has as many lines as sides', hi: 'आयत में 2 रेखाएँ हैं (विकर्ण नहीं); सम बहुभुज में जितनी भुजाएँ उतनी रेखाएँ' } },
+      { text: { en: 'A mirror beside an object swaps LEFT and RIGHT; still water below it swaps TOP and BOTTOM', hi: 'बगल में रखा दर्पण बायाँ-दायाँ बदलता है; नीचे का शांत पानी ऊपर-नीचे बदलता है' }, example: { en: 'RAIN in a side mirror reads N I A R; in water the order stays R A I N, upside down', hi: 'RAIN बगल के दर्पण में N I A R दिखता है; पानी में क्रम R A I N ही रहता है, बस उल्टा' } },
+      { text: { en: 'For a clock in a mirror, take the time away from 11:60 (the same as 12:00)', hi: 'दर्पण में घड़ी का समय निकालने के लिए समय को 11:60 (यानी 12:00) में से घटाएँ' }, example: { en: '3:40 in a mirror → 11:60 − 3:40 = 8:20', hi: '3:40 दर्पण में → 11:60 − 3:40 = 8:20' } },
+    ],
+    whyItWorks: { en: 'A reflection keeps every point at the same distance from the mirror line, only on the other side. That one fact explains the whole chapter: why the two halves of a symmetric shape match, why a side mirror reverses the order of letters, why an image is as far behind a mirror as the object is in front, and why a mirror clock\'s hands add up to 12:00 with the real ones.', hi: 'प्रतिबिंब हर बिंदु को दर्पण रेखा से उतनी ही दूरी पर रखता है, बस दूसरी तरफ़। यही एक बात पूरे अध्याय को समझाती है: सममित आकृति के दोनों हिस्से क्यों मिलते हैं, बगल का दर्पण अक्षरों का क्रम क्यों उलट देता है, प्रतिबिंब दर्पण के पीछे उतनी ही दूर क्यों बनता है जितनी वस्तु आगे है, और दर्पण वाली घड़ी का समय असली समय के साथ जुड़कर 12:00 क्यों बनता है।' },
+    example: { title: { en: 'A wall clock shows 4:35. What time does its mirror image show?', hi: 'एक दीवार घड़ी 4:35 दिखा रही है। उसके दर्पण प्रतिबिंब में कौन सा समय दिखेगा?' }, lines: [{ en: 'Write 12:00 as 11:60 so the minutes can be subtracted', hi: 'मिनट घटाने के लिए 12:00 को 11:60 लिखें' }, { en: 'Hours 11 − 4 = 7, minutes 60 − 35 = 25 (check: 4:35 + 7:25 = 12:00)', hi: 'घंटे 11 − 4 = 7, मिनट 60 − 35 = 25 (जाँच: 4:35 + 7:25 = 12:00)' }], result: { en: 'Answer: 7:25 ✓', hi: 'उत्तर: 7:25 ✓' } },
+    commonMistake: { en: "Two slips cost the most marks. First, counting a rectangle's diagonals as lines of symmetry: fold a paper rectangle corner to corner and the halves do not match. Second, taking a clock time away from 12:00 without borrowing (12:00 − 3:40 written as 9:20 instead of 8:20). Use 11:60 whenever there are minutes.", hi: 'दो गलतियाँ सबसे ज़्यादा अंक कटवाती हैं। पहली, आयत के विकर्णों को सममिति रेखा मान लेना: काग़ज़ के आयत को कोने से कोने मोड़ें, दोनों हिस्से नहीं मिलते। दूसरी, घड़ी के समय को 12:00 में से बिना उधार लिए घटाना (12:00 − 3:40 को 8:20 की जगह 9:20 लिख देना)। मिनट हों तो हमेशा 11:60 का उपयोग करें।' },
+    realWorld: { en: 'Ambulances write AMBULANCE reversed on the front so drivers read it correctly in their rear-view mirror. Designers use symmetry for logos, rangoli and buildings, and the same skill helps you read a map turned around or set up a mirror for a science experiment.', hi: 'एम्बुलेंस के आगे AMBULANCE उल्टा लिखा होता है ताकि आगे वाली गाड़ी का ड्राइवर उसे अपने पीछे देखने वाले दर्पण में सही पढ़ सके। डिज़ाइनर लोगो, रंगोली और इमारतों में सममिति का उपयोग करते हैं, और यही कौशल उल्टा पकड़ा नक्शा पढ़ने या विज्ञान के प्रयोग में दर्पण लगाने में काम आता है।' },
   },
   {
     id: 'ratio-proportion', order: 3, level: 'MIDDLE',

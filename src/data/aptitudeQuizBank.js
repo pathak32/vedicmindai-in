@@ -384,7 +384,7 @@ export const APTITUDE_QUESTIONS = [
 ];
 
 // Pre-K questions in emoji text, added so each Pre-K chapter reaches 20.
-// Middle chapters added later (Ratio & Proportion) come from aptitudeMiddleExtra.js.
+// Middle chapters added later (Symmetry & Reflections, Ratio & Proportion) come from aptitudeMiddleExtra.js.
 // Add the extra questions first, then the Pre-K set, skipping any exact repeat.
 // Bilingual questions store text as { en, hi }; compare them by their English text.
 const keyText = (v) => (v && typeof v === 'object' ? (v.label ?? v.en) : String(v));
