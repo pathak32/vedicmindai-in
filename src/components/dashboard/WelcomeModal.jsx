@@ -27,6 +27,13 @@ const STEPS_FREE = [
     action: 'See Leaderboard',
     path: '/leaderboard',
   },
+  {
+    emoji: '🎮',
+    title: 'Brain Games and Screenless sheets',
+    desc: 'Play free Brain Games and the Daily Vedic Puzzle, and print Screenless worksheets for practice away from the phone.',
+    action: 'Open Brain Games',
+    path: '/games',
+  },
 ];
 
 const STEPS_PAID = [
@@ -50,6 +57,13 @@ const STEPS_PAID = [
     desc: 'Test yourself across everything you\'ve learnt so far. Your Daily Quiz is already live on the dashboard — the Weekly Exam goes deeper.',
     action: 'Take Weekly Exam',
     path: '/weekly-exam',
+  },
+  {
+    emoji: '🎮',
+    title: 'Brain Games and Screenless sheets',
+    desc: 'Play free Brain Games and the Daily Vedic Puzzle, and print Screenless worksheets for practice away from the phone.',
+    action: 'Open Brain Games',
+    path: '/games',
   },
 ];
 

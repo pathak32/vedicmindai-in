@@ -22,6 +22,8 @@ import { saveReasoningChapterResult, isReasoningChapterUnlocked, isLevel2Chapter
 import { awardPoints, recalculateMonthlyStatus, POINTS } from '@/lib/knowledgePoints';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { pickQuizQuestions } from '@/lib/quizQuestionPicker';
+import { WinSharePanel, WinSharePopup } from '@/components/share/WinShare';
+import { chapterWin } from '@/lib/share/winShare';
 
 const tr = (field, language) => field?.[language] ?? field?.en ?? '';
 
@@ -405,6 +407,15 @@ export default function ReasoningChapterPage() {
                           ) : null;
                         })()}
                       </div>
+                      {finalScore >= REASONING_PASS_THRESHOLD && (() => {
+                        const win = chapterWin({ subject: 'Reasoning', id: chapterId, title: chapter?.title, level, correct: score, total: questions.length, pct: finalScore });
+                        return (
+                          <>
+                            <WinSharePanel win={win} style={{ marginTop: 18 }} />
+                            <WinSharePopup win={win} />
+                          </>
+                        );
+                      })()}
                     </div>
                   )}
                 </div>

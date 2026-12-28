@@ -1,10 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useCanonical } from '@/lib/useCanonical';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { track } from '@/lib/track';
 import { motion, AnimatePresence } from 'framer-motion';
 import LandingNavbar from '@/components/landing/LandingNavbar';
 import { useLanguage } from '@/lib/LanguageContext';
 import { pickDemoQuestions, SUBJECTS, QUESTION_COUNTS } from '@/data/demoQuestions';
+
+const DEFAULT_SUBJECT = 'Mixed';
 
 const DIFFICULTY_LABELS = { All: 'All Levels', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const DIFFICULTY_COLORS = { easy: '#10B981', medium: '#F59E0B', hard: '#EF4444', All: '#6366F1' };
@@ -276,7 +279,7 @@ function ResultsScreen({ score, total, subject, difficulty, onRetry }) {
 
       {/* CTAs */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <button onClick={() => navigate('/auth')} style={{
+        <button onClick={() => { track('demo_signup_click', { subject, score, total }); navigate('/auth?mode=signup'); }} style={{
           height: 52, background: '#0A1628', color: 'white', border: 'none', borderRadius: 14,
           fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 16, cursor: 'pointer',
         }}>
@@ -304,6 +307,7 @@ function ResultsScreen({ score, total, subject, difficulty, onRetry }) {
 // ── MAIN DEMO PAGE ────────────────────────────────────────────────────────
 export default function DemoPage() {
   useCanonical('/demo');
+  const [searchParams] = useSearchParams();
   const [phase, setPhase] = useState('setup'); // setup | quiz | results
   const [config, setConfig] = useState({ subject: 'Mixed', difficulty: 'All', count: 10 });
   const [questions, setQuestions] = useState([]);
@@ -318,11 +322,26 @@ export default function DemoPage() {
     setConfig({ subject, difficulty, count });
     setQuestions(qs);
     setPhase('quiz');
+    track('demo_start', { subject, difficulty, count });
   }
+
+  // Readers who arrive from a blog button (/demo?subject=…&count=5&from=blog)
+  // skip the setup screen and go straight to the questions on that topic.
+  useEffect(() => {
+    if (searchParams.get('from') !== 'blog') return;
+    const s = searchParams.get('subject');
+    const subject = SUBJECTS.includes(s) ? s : DEFAULT_SUBJECT;
+    const c = Number(searchParams.get('count'));
+    const count = QUESTION_COUNTS.includes(c) ? c : 5;
+    handleStart(subject, 'All', count);
+    // run once on arrival
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function handleFinish(score, total) {
     setResult({ score, total });
     setPhase('results');
+    track('demo_complete', { subject: config.subject, score, total });
   }
 
   function handleRetry() {

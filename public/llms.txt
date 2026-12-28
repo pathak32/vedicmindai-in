@@ -1,26 +1,31 @@
 # VedicMindAI
 
-> India's AI-powered Vedic Mathematics, Reasoning & Aptitude learning platform — for school students (Class 1–12) and competitive exam aspirants (SSC, JEE, CAT, UPSC).
+> VedicMindAI is an Indian learning platform for Vedic Mathematics, Reasoning and Aptitude, with an AI tutor, daily practice and free brain games. It is for school students (Class 1 to 12, CBSE, ICSE and State Boards) and for competitive exam aspirants (JEE, SSC, CAT, UPSC). It works in English and Hindi, on the web and on Android.
 
-VedicMindAI combines 3,000-year-old Vedic Mathematics techniques with modern AI personalisation to help students calculate 10× faster. The platform includes 40 structured Vedic Maths lessons across 4 levels, an AI Personal Tutor, Daily Quiz, Battle Mode, Olympiad, and Reasoning & Aptitude tracks. Available as a web app and on Google Play Store.
+The Vedic Maths course has 50 structured lessons across 4 levels (Beginner, Intermediate, Advanced and Master), and each level ends with an assessment. Every lesson teaches a Vedic sutra with step-by-step examples, then practice questions. The platform also has a Daily Quiz, Weekly Exam, Battle Mode, Olympiad, Reasoning and Aptitude tracks, and printable offline mock test booklets. There is a free plan; paid plans start at ₹499 a month.
 
-## Key Pages
+## Key pages
 
-- [Home](https://www.vedicmindai.in/): Landing page with product overview, features, and free demo
-- [Curriculum](https://www.vedicmindai.in/curriculum): Full 40-lesson Vedic Maths curriculum breakdown across 4 levels
-- [Blog](https://www.vedicmindai.in/blog): Articles on Vedic Mathematics, Reasoning, and Aptitude for students and exam aspirants
-- [Pricing](https://www.vedicmindai.in/pricing): Free plan and subscription options
-- [Reviews](https://www.vedicmindai.in/reviews): Student and parent testimonials
-- [Screenless Learning](https://www.vedicmindai.in/screenless): Vedic Maths resources for offline/screenless practice
-- [Collaborate](https://www.vedicmindai.in/collaborate): School and institutional partnership enquiries
+- [Home](https://www.vedicmindai.in/): What VedicMindAI is, how it works, and answers to common questions
+- [Curriculum](https://www.vedicmindai.in/curriculum): All 50 Vedic Maths lessons, level by level
+- [Pricing](https://www.vedicmindai.in/pricing): Free plan and paid plans in INR and USD
+- [Free demo](https://www.vedicmindai.in/demo): Try Vedic Maths, Reasoning and Aptitude questions with no sign-up
+- [Free brain games](https://www.vedicmindai.in/games): Daily Vedic Puzzle, Speed Round, Make the Target, Sudoku, Memory Match
+- [Brain Skills Check](https://www.vedicmindai.in/games/brain-skills-check): 15 questions across 5 skills, with a free Brain Skills Score
+- [Screenless learning](https://www.vedicmindai.in/screenless): Printable mock test booklets for each class, for practice away from the screen
+- [For schools](https://www.vedicmindai.in/for-schools): School programme with a 30-day free pilot
+- [Blog](https://www.vedicmindai.in/blog): Articles on Vedic Maths tricks, Reasoning and Aptitude
+- [Reviews](https://www.vedicmindai.in/reviews): Reviews from students and parents
+- [About](https://www.vedicmindai.in/about): The founder, Hitesh Pathak, and why VedicMindAI was built
 - [Privacy Policy](https://www.vedicmindai.in/privacy): Data collection and privacy practices
 - [Terms & Conditions](https://www.vedicmindai.in/terms): Terms of use
 
 ## App
 
-- [Google Play Store](https://play.google.com/store/apps/details?id=in.vedicmindai.app): Android app — free to download
+- [Google Play Store](https://play.google.com/store/apps/details?id=in.vedicmindai.app): Android app, free to download
 
 ## Contact
 
 - Support: support@vedicmindai.in
 - Business: admin@vedicmindai.in
+- Based in Lucknow, Uttar Pradesh, India

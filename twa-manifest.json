@@ -15,7 +15,7 @@
   "splashScreenFadeOutDuration": 300,
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
-  "enableNotifications": false,
+  "enableNotifications": true,
   "shortcuts": [
     {
       "name": "Daily Quiz",

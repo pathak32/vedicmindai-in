@@ -5,6 +5,8 @@ import confetti from 'canvas-confetti';
 import { getTodayString } from '@/lib/dailyQuizEngine';
 import { useLanguage } from '@/lib/LanguageContext';
 import { tx } from '@/lib/bilingual';
+import { WinSharePanel, WinSharePopup } from '@/components/share/WinShare';
+import { SITE } from '@/lib/share/winShare';
 
 // ─── Countdown to midnight ────────────────────────────────────────────────────
 
@@ -182,33 +184,43 @@ function QuestionRow({ index, answer, question, expanded, onToggle }) {
   );
 }
 
-// ─── Share Modal ──────────────────────────────────────────────────────────────
+// ─── Share ─────────────────────────────────────────────────────────────────────
 
-function ShareModal({ score, maxScore = 110, onClose }) {
+function dailyQuizWin({ score, maxScore, correctCount, questionCount, streak, allCorrect, pct }) {
+  const pill = streak > 1 ? `${streak}-day streak` : allCorrect ? 'Perfect score' : `${pct}% accuracy`;
+  return {
+    id: `daily-quiz-${getTodayString()}`,
+    kicker: "TODAY'S DAILY QUIZ",
+    big: String(score),
+    bigSuffix: `/${maxScore}`,
+    pill,
+    cardTitle: 'Vedic Maths Daily Quiz',
+    cardLines: [`${correctCount} of ${questionCount} correct`, 'A new quiz every day'],
+    cta: 'Can you beat my score?',
+    ctaSub: 'Free daily maths quiz',
+    urlLabel: 'vedicmindai.in',
+    text: `I scored ${score}/${maxScore} on VedicMindAI's Daily Quiz today! 🧮⚡ Can you beat me?\n👉 Join FREE: ${SITE}`,
+    xText: `I scored ${score}/${maxScore} on VedicMindAI's Daily Quiz today! 🧮⚡ Can you beat me?`,
+    url: SITE,
+  };
+}
+
+function ShareModal({ win, onClose }) {
   const [copied, setCopied] = useState(false);
-  const shareText = `I scored ${score}/${maxScore} on VedicMind's Daily Quiz today! 🧮⚡ Can you beat me?\n👉 Join FREE: https://vedicmindai.in\n#VedicMind #VedicMaths #MentalMath`;
-  const encodedText = encodeURIComponent(shareText);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(shareText).then(() => {
+    navigator.clipboard.writeText(win.text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    });
+    }).catch(() => {});
   };
 
-  const btnStyle = (bg) => ({
-    background: bg, color: 'white', border: 'none', borderRadius: 12,
-    cursor: 'pointer', minHeight: 80, padding: '12px 8px',
-    display: 'flex', flexDirection: 'column', alignItems: 'center',
-    justifyContent: 'center', gap: 8,
-    fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600,
-    width: '100%', WebkitTapHighlightColor: 'transparent',
-    textDecoration: 'none',
-  });
+  const telegram = { label: 'Telegram', bg: '#0088cc', href: `https://t.me/share/url?url=${encodeURIComponent(SITE)}&text=${encodeURIComponent(win.text)}` };
 
   return (
     <div
       onClick={onClose}
+      data-vm-popup="daily-quiz-share"
       style={{
         position: 'fixed', inset: 0, zIndex: 1000,
         background: 'rgba(10,22,40,0.6)',
@@ -219,49 +231,26 @@ function ShareModal({ score, maxScore = 110, onClose }) {
       <div
         onClick={e => e.stopPropagation()}
         style={{
-          background: 'white', borderRadius: 16, padding: 24,
-          maxWidth: 400, width: '100%',
+          background: 'white', borderRadius: 16, padding: 20,
+          maxWidth: 420, width: '100%',
           boxShadow: '0 20px 60px rgba(10,22,40,0.25)',
         }}
       >
-        {/* Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
-          <div>
-            <p style={{ fontFamily: 'var(--font-heading)', fontSize: 18, fontWeight: 700, color: '#0A1628', margin: 0 }}>Share Your Score 🎉</p>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#6B7280', margin: '4px 0 0 0' }}>Challenge your friends!</p>
-          </div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: -8 }}>
           <button
             onClick={onClose}
+            aria-label="Close"
             style={{ background: '#F0F4FF', border: 'none', borderRadius: '50%', width: 36, height: 36, cursor: 'pointer', fontSize: 16, color: '#4B5563', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >✕</button>
         </div>
-
-        {/* 2x2 grid of share buttons */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-          {/* WhatsApp */}
-          <a href={`https://wa.me/?text=${encodedText}`} target="_blank" rel="noopener noreferrer" style={btnStyle('#25D366')}>
-            <span style={{ fontSize: 28 }}>💬</span>
-            WhatsApp
-          </a>
-
-          {/* Telegram */}
-          <a href={`https://t.me/share/url?url=https://vedicmindai.in&text=${encodedText}`} target="_blank" rel="noopener noreferrer" style={btnStyle('#0088cc')}>
-            <span style={{ fontSize: 28 }}>✈️</span>
-            Telegram
-          </a>
-
-          {/* Twitter/X */}
-          <a href={`https://twitter.com/intent/tweet?text=${encodedText}`} target="_blank" rel="noopener noreferrer" style={btnStyle('#000000')}>
-            <span style={{ fontSize: 28 }}>🐦</span>
-            Twitter / X
-          </a>
-
-          {/* Copy Text */}
-          <button onClick={handleCopy} style={btnStyle(copied ? '#10B981' : '#6B7280')}>
-            <span style={{ fontSize: 28 }}>📋</span>
-            {copied ? 'Copied! ✓' : 'Copy Text'}
-          </button>
-        </div>
+        <WinSharePanel win={win} title="Share Your Score 🎉" extra={[telegram]} style={{ border: 'none', padding: 4 }} />
+        <button onClick={handleCopy} style={{
+          marginTop: 12, width: '100%', minHeight: 44, borderRadius: 12, border: '1px solid #D1D5DB',
+          background: copied ? '#10B981' : 'white', color: copied ? 'white' : '#374151',
+          fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 14, cursor: 'pointer',
+        }}>
+          {copied ? 'Copied! ✓' : '📋 Copy Text'}
+        </button>
       </div>
     </div>
   );
@@ -313,6 +302,7 @@ function DailyQuizResultsPageInner() {
   const pct = Math.round((score / maxScore) * 100);
 
   const animatedScore = useCountUp(score, 1200);
+  const shareWin = dailyQuizWin({ score, maxScore, correctCount, questionCount, streak: quizStreak, allCorrect, pct });
 
   // Confetti on high score
   useEffect(() => {
@@ -556,8 +546,9 @@ function DailyQuizResultsPageInner() {
 
         {/* Share Modal */}
         {showShareModal && (
-          <ShareModal score={score} maxScore={maxScore} onClose={() => setShowShareModal(false)} />
+          <ShareModal win={shareWin} onClose={() => setShowShareModal(false)} />
         )}
+        {!showShareModal && <WinSharePopup win={shareWin} delay={2400} />}
 
       </div>
     </div>

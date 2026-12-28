@@ -22,6 +22,7 @@ const STATIC_ROUTES = [
   { path: '/blog', priority: '0.9', changefreq: 'daily' },
   { path: '/life-skills', priority: '0.6', changefreq: 'monthly' },
   { path: '/screenless', priority: '0.6', changefreq: 'monthly' },
+  { path: '/free-paper', priority: '0.7', changefreq: 'monthly' },
   { path: '/tools/vedic-square-calculator', priority: '0.8', changefreq: 'monthly' },
   { path: '/sat-math-tricks', priority: '0.8', changefreq: 'monthly' },
   { path: '/tools/speed-math-test', priority: '0.8', changefreq: 'monthly' },

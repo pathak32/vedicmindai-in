@@ -78,6 +78,7 @@ export default function SitePopup() {
       {/* Backdrop */}
       <div
         onClick={dismiss}
+        data-vm-popup="site"
         style={{
           position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)',
           zIndex: 9998, backdropFilter: 'blur(2px)',

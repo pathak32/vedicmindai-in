@@ -1,10 +1,11 @@
 {
+  "buildCommand": "npm run build",
   "redirects": [
     { "source": "/faq", "destination": "/", "permanent": true },
     { "source": "/login", "destination": "/auth", "permanent": true },
     { "source": "/refund", "destination": "/terms", "permanent": true },
     {
-      "source": "/((?!\\.well-known).*)",
+      "source": "/((?!\\.well-known|sw\\.js).*)",
       "has": [{ "type": "host", "value": "vedicmindai.in" }],
       "missing": [{ "type": "header", "key": "referer", "value": "android-app://in\\.vedicmindai\\.app/?" }],
       "destination": "https://www.vedicmindai.in/$1",
@@ -17,7 +18,31 @@
   "rewrites": [
     { "source": "/.well-known/assetlinks.json", "destination": "/api/assetlinks" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/((?!robots\\.txt|sitemap\\.xml|api/|downloads/|\\.well-known/|[^/]+\\.html$).*)", "destination": "/index.html" }
+    { "source": "/blog", "destination": "/api/og?page=blog" },
+    { "source": "/blog/:slug", "destination": "/api/og?page=blog&slug=:slug" },
+    { "source": "/pricing", "destination": "/_seo/pricing.html" },
+    { "source": "/curriculum", "destination": "/_seo/curriculum.html" },
+    { "source": "/reviews", "destination": "/_seo/reviews.html" },
+    { "source": "/collaborate", "destination": "/_seo/collaborate.html" },
+    { "source": "/screenless", "destination": "/_seo/screenless.html" },
+    { "source": "/terms", "destination": "/_seo/terms.html" },
+    { "source": "/privacy", "destination": "/_seo/privacy.html" },
+    { "source": "/demo", "destination": "/_seo/demo.html" },
+    { "source": "/about", "destination": "/_seo/about.html" },
+    { "source": "/for-schools", "destination": "/_seo/for-schools.html" },
+    { "source": "/tools/vedic-square-calculator", "destination": "/_seo/tools-vedic-square-calculator.html" },
+    { "source": "/tools/speed-math-test", "destination": "/_seo/tools-speed-math-test.html" },
+    { "source": "/games", "destination": "/_seo/games.html" },
+    { "source": "/games/daily-puzzle", "destination": "/_seo/games-daily-puzzle.html" },
+    { "source": "/games/brain-skills-check", "destination": "/_seo/games-brain-skills-check.html" },
+    { "source": "/games/speed-round", "destination": "/_seo/games-speed-round.html" },
+    { "source": "/games/make-the-target", "destination": "/_seo/games-make-the-target.html" },
+    { "source": "/games/sudoku", "destination": "/_seo/games-sudoku.html" },
+    { "source": "/games/memory-match", "destination": "/_seo/games-memory-match.html" },
+    { "source": "/sat-math-tricks", "destination": "/_seo/sat-math-tricks.html" },
+    { "source": "/vedic-science", "destination": "/_seo/vedic-science.html" },
+    { "source": "/life-skills", "destination": "/_seo/life-skills.html" },
+    { "source": "/((?!robots\\.txt|sitemap\\.xml|api/|downloads/|\\.well-known/|[^/]+\\.html$).*)", "destination": "/app.html" }
   ],
   "headers": [
     {
@@ -39,12 +64,6 @@
       "headers": [
         { "key": "Content-Type", "value": "application/json" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
-      ]
-    },
-    {
-      "source": "/blog/:path*",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" }
       ]
     },
     {

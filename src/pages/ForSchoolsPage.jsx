@@ -9,7 +9,7 @@ const BG        = '#F0F4FF';
 
 const BENEFITS = [
   { icon: '📊', title: 'Track Every Student', desc: 'Real-time mental math speed scores per student, per class. See who needs help before the exam.' },
-  { icon: '🎯', title: 'Exam-Aligned Curriculum', desc: '40+ lessons mapped to CBSE, ICSE, IB, and Olympiad syllabi. No extra prep work for teachers.' },
+  { icon: '🎯', title: 'Exam-Aligned Curriculum', desc: '50 lessons mapped to CBSE, ICSE, IB, and Olympiad syllabi. No extra prep work for teachers.' },
   { icon: '🧠', title: '3,500+ Questions', desc: 'Vedic Maths, Reasoning, and Aptitude, in English and Hindi, with step-by-step explanations. Content is reviewed by educators and improved continuously.' },
   { icon: '⚡', title: 'AI-Powered Speed Gains', desc: 'Students calculate 10× faster within weeks. AI adapts difficulty to each student automatically.' },
   { icon: '📱', title: 'Works Everywhere', desc: 'Web app + Android app. No installation headache. Works on school computers and student phones.' },
@@ -19,7 +19,7 @@ const BENEFITS = [
 const BOARDS = ['CBSE', 'ICSE', 'IB', 'UP Board', 'MP Board', 'RBSE', 'Math Olympiad', 'NTSE', 'JEE Foundation'];
 
 const STATS = [
-  { n: '40+', label: 'Structured Lessons' },
+  { n: '50', label: 'Structured Lessons' },
   { n: '3,500+', label: 'Practice Questions' },
   { n: '4', label: 'Learning Verticals' },
   { n: '5.0 ★', label: 'Google Play Rating' },

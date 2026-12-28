@@ -5,7 +5,9 @@ import Footer from '@/components/landing/Footer';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
 import { useCanonical } from '@/lib/useCanonical';
 import { getStreak, getBrainReport } from '@/lib/games/gameStorage';
+import { expandReport } from '@/lib/games/brainSkills';
 import { DARK, BLUE, SAFFRON } from './GameShell';
+import { BrainShareButton } from './BrainShare';
 
 const SECTIONS = [
   {
@@ -53,7 +55,7 @@ export default function GamesHubPage() {
   useEffect(() => {
     document.title = 'Free Brain Games: Vedic Maths Puzzles, Sudoku and More | VedicMindAI';
     setStreak(getStreak('main'));
-    setReport(getBrainReport());
+    setReport(expandReport(getBrainReport()));
   }, []);
 
   return (
@@ -76,22 +78,34 @@ export default function GamesHubPage() {
       </header>
 
       <main style={{ maxWidth: 1000, margin: '0 auto', padding: '24px 16px 60px' }}>
-        <Link to="/games/brain-skills-check" style={{ textDecoration: 'none' }}>
-          <div style={{ background: 'white', borderRadius: 18, padding: 20, border: '2px solid #C7D2FE', display: 'flex', gap: 16, alignItems: 'center', marginBottom: 28, boxShadow: '0 6px 24px rgba(30,64,175,0.08)' }}>
+        {report ? (
+          <div style={{ background: 'white', borderRadius: 18, padding: 20, border: '2px solid #C7D2FE', display: 'flex', gap: 16, alignItems: 'center', marginBottom: 28, boxShadow: '0 6px 24px rgba(30,64,175,0.08)', flexWrap: 'wrap' }}>
             <div style={{ fontSize: 40 }}>🧠</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 18, fontWeight: 800, color: DARK }}>
-                {report ? `Your Brain Skills Score: ${report.total}/100` : 'What is your Brain Skills Score?'}
-              </div>
+            <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+              <div style={{ fontSize: 18, fontWeight: 800, color: DARK }}>Your Brain Skills Score: {report.total}/100</div>
               <div style={{ fontSize: 14, color: '#4B5563', marginTop: 4, lineHeight: 1.5 }}>
-                {report ? 'Take it again to see if you have improved.' : '15 quick questions across 5 skills. See your strongest skill and the one to grow, with a free lesson for it.'}
+                Top skill: {report.top.name}. <Link to="/games/brain-skills-check?view=last" style={{ color: BLUE, fontWeight: 700 }}>See full result</Link>
               </div>
             </div>
-            <div style={{ background: SAFFRON, color: DARK, fontWeight: 800, borderRadius: 12, padding: '10px 16px', fontSize: 14, whiteSpace: 'nowrap' }}>
-              {report ? 'Retake' : 'Start'}
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <BrainShareButton report={report} />
+              <Link to="/games/brain-skills-check" style={{ background: SAFFRON, color: DARK, fontWeight: 800, borderRadius: 12, padding: '10px 16px', fontSize: 14, whiteSpace: 'nowrap', textDecoration: 'none' }}>Retake</Link>
             </div>
           </div>
-        </Link>
+        ) : (
+          <Link to="/games/brain-skills-check" style={{ textDecoration: 'none' }}>
+            <div style={{ background: 'white', borderRadius: 18, padding: 20, border: '2px solid #C7D2FE', display: 'flex', gap: 16, alignItems: 'center', marginBottom: 28, boxShadow: '0 6px 24px rgba(30,64,175,0.08)' }}>
+              <div style={{ fontSize: 40 }}>🧠</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: DARK }}>What is your Brain Skills Score?</div>
+                <div style={{ fontSize: 14, color: '#4B5563', marginTop: 4, lineHeight: 1.5 }}>
+                  15 quick questions across 5 skills. See your strongest skill and the one to grow, with a free lesson for it.
+                </div>
+              </div>
+              <div style={{ background: SAFFRON, color: DARK, fontWeight: 800, borderRadius: 12, padding: '10px 16px', fontSize: 14, whiteSpace: 'nowrap' }}>Start</div>
+            </div>
+          </Link>
+        )}
 
         {SECTIONS.map((section) => (
           <section key={section.id} id={section.id} style={{ marginBottom: 30 }}>
