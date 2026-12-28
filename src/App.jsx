@@ -26,6 +26,7 @@ const ReferralLandingPage    = lazy(() => import('@/pages/ReferralLandingPage'))
 const BlogListPage           = lazy(() => import('@/pages/BlogListPage'));
 const BlogPostPage           = lazy(() => import('@/pages/BlogPostPage'));
 const FreePaperPage          = lazy(() => import('@/pages/FreePaperPage'));
+const PartnerPage            = lazy(() => import('@/pages/PartnerPage'));
 const ReasoningPilotPage     = lazy(() => import('@/pages/ReasoningPilotPage'));
 const ReasoningChapterPage   = lazy(() => import('@/pages/reasoning/ReasoningChapterPage'));
 const VedicSciencePage        = lazy(() => import('@/pages/VedicSciencePage'));
@@ -227,6 +228,7 @@ function RouteTransition() {
                 <Route path="/privacy"             element={<PrivacyPolicy />} />
                 <Route path="/privacy-policy"      element={<PrivacyPolicy />} />
                 <Route path="/collaborate"         element={<CollaboratePage />} />
+                <Route path="/partners"            element={<PartnerPage />} />
                 <Route path="/reset-password"      element={<ResetPasswordPage />} />
                 <Route path="/games"                    element={<GamesHubPage />} />
                 <Route path="/games/daily-puzzle"       element={<DailyPuzzlePage />} />
