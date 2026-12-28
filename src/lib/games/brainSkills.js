@@ -167,7 +167,40 @@ export function scoreBrainCheck(answers) {
     skills,
     top: sorted[0],
     grow: sorted[sorted.length - 1],
-    band: total >= 85 ? 'Sharp' : total >= 65 ? 'Strong' : total >= 45 ? 'Growing' : 'Just starting',
+    band: bandFor(total),
+  };
+}
+
+export function bandFor(total) {
+  return total >= 85 ? 'Sharp' : total >= 65 ? 'Strong' : total >= 45 ? 'Growing' : 'Just starting';
+}
+
+// What we keep in the browser after a check, so the full report can be shown
+// and shared again later: the score, the band, and each skill's score.
+export function compactReport(r) {
+  const skills = {};
+  for (const s of r.skills) skills[s.id] = s.score;
+  return { total: r.total, band: r.band, correct: r.correct, questions: r.questions, skills, top: r.top.id, grow: r.grow.id };
+}
+
+// Turns a saved report back into the shape the report screen uses. Reports saved
+// before Dec 2026 only kept the score, top skill and skill to grow, so their
+// skills list comes back as null.
+export function expandReport(saved) {
+  if (!saved || typeof saved.total !== 'number') return null;
+  const top = SKILLS[saved.top] ? { id: saved.top, ...SKILLS[saved.top] } : null;
+  const grow = SKILLS[saved.grow] ? { id: saved.grow, ...SKILLS[saved.grow] } : null;
+  if (!top || !grow) return null;
+  const hasSkills = saved.skills && typeof saved.skills === 'object' && SKILL_ORDER.every((id) => typeof saved.skills[id] === 'number');
+  return {
+    total: saved.total,
+    band: saved.band || bandFor(saved.total),
+    correct: typeof saved.correct === 'number' ? saved.correct : null,
+    questions: typeof saved.questions === 'number' ? saved.questions : null,
+    skills: hasSkills ? SKILL_ORDER.map((id) => ({ id, ...SKILLS[id], score: saved.skills[id] })) : null,
+    top,
+    grow,
+    at: saved.at || null,
   };
 }
 

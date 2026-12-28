@@ -44,31 +44,60 @@
     gtag('js', new Date());
     gtag('config', 'G-S0QTTWKWDC');
   </script>
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="site-jsonld">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
+          "@type": ["Organization", "EducationalOrganization"],
+          "@id": "https://www.vedicmindai.in/#org",
           "name": "VedicMindAI",
           "url": "https://www.vedicmindai.in",
+          "logo": "https://www.vedicmindai.in/icons/icon-512.png",
+          "description": "Vedic Mathematics, Reasoning and Aptitude for school students and exam aspirants, with an AI tutor and daily practice, in English and Hindi.",
+          "email": "support@vedicmindai.in",
+          "founder": { "@type": "Person", "name": "Hitesh Pathak", "url": "https://www.vedicmindai.in/about" },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lucknow",
+            "addressRegion": "Uttar Pradesh",
+            "addressCountry": "IN"
+          },
           "sameAs": [
             "https://instagram.com/vedicmindai",
             "https://youtube.com/@vedicmindai",
-            "https://www.facebook.com/share/1MHabwnNYm/"
+            "https://www.facebook.com/share/1MHabwnNYm/",
+            "https://play.google.com/store/apps/details?id=in.vedicmindai.app"
           ]
         },
         {
           "@type": "WebSite",
+          "@id": "https://www.vedicmindai.in/#website",
           "name": "VedicMindAI",
-          "url": "https://www.vedicmindai.in"
+          "url": "https://www.vedicmindai.in",
+          "inLanguage": ["en", "hi"],
+          "publisher": { "@id": "https://www.vedicmindai.in/#org" }
         },
         {
-          "@type": "SoftwareApplication",
+          "@type": "WebApplication",
+          "@id": "https://www.vedicmindai.in/#webapp",
           "name": "VedicMindAI",
-          "operatingSystem": "Web, Android",
+          "url": "https://www.vedicmindai.in",
           "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "inLanguage": ["en", "hi"],
+          "publisher": { "@id": "https://www.vedicmindai.in/#org" },
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan" }
+        },
+        {
+          "@type": "MobileApplication",
+          "@id": "https://www.vedicmindai.in/#android",
+          "name": "VedicMindAI",
           "url": "https://play.google.com/store/apps/details?id=in.vedicmindai.app",
+          "installUrl": "https://play.google.com/store/apps/details?id=in.vedicmindai.app",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Android",
+          "publisher": { "@id": "https://www.vedicmindai.in/#org" },
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
         }
       ]

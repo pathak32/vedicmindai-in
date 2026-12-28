@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { WinSharePanel, WinSharePopup } from '@/components/share/WinShare';
+import { SITE } from '@/lib/share/winShare';
 
 export default function ResultsCard({ aiAnalysis, onStart }) {
   useEffect(() => {
@@ -10,6 +12,24 @@ export default function ResultsCard({ aiAnalysis, onStart }) {
     confetti({ origin: { x: 0.8, y: 0.6 }, angle: 120, spread: 70, particleCount: 80, colors });
     confetti({ origin: { x: 0.5, y: 0.5 }, angle: 90,  spread: 100, particleCount: 80, colors });
   }, []);
+
+  const joinWin = {
+    id: 'joined',
+    kicker: 'I JUST JOINED',
+    headline: 'I started learning Vedic Maths',
+    pill: aiAnalysis.startingLevel ? `Starting level: ${aiAnalysis.startingLevel}` : 'Day 1',
+    cardTitle: 'My learning plan is ready',
+    cardLines: [
+      aiAnalysis.estimatedWeeks ? `${aiAnalysis.estimatedWeeks} weeks to finish` : 'Lessons made for me',
+      aiAnalysis.dailyLessons ? `${aiAnalysis.dailyLessons} lessons a day` : 'A little every day',
+    ],
+    cta: 'Learn with me, for free',
+    ctaSub: 'Vedic Maths, Reasoning and Aptitude',
+    urlLabel: 'vedicmindai.in',
+    text: `I just joined VedicMindAI to learn Vedic Maths and faster mental maths! 🧮 Join me free: ${SITE}`,
+    xText: 'I just joined VedicMindAI to learn Vedic Maths and faster mental maths! 🧮 Join me free:',
+    url: SITE,
+  };
 
   const stats = [
     { emoji: '📊', label: 'Starting Level',   value: aiAnalysis.startingLevel },
@@ -149,6 +169,9 @@ export default function ResultsCard({ aiAnalysis, onStart }) {
       >
         🚀 Start My Journey →
       </button>
+
+      <WinSharePanel win={joinWin} dark title="Tell your friends you joined" style={{ marginTop: 18 }} />
+      <WinSharePopup win={joinWin} delay={3000} />
     </motion.div>
   );
 }

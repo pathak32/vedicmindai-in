@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 // Keeps the browser tab title in step with the page. Before this, every
 // page after the first showed the homepage's old "VedicMind — ..." title
 // (the per-page titles were only sent to Google by middleware.js, never
-// set in the app). Titles here mirror STATIC_META in middleware.js; keep
+// set in the app). Titles here mirror STATIC_META in seo/meta.js; keep
 // the two in step when one changes.
 //
 // The blog list and blog posts set their own titles, and a page that sets

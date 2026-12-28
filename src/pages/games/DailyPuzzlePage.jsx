@@ -7,6 +7,7 @@ import {
 import { getDailyState, saveDailyState, recordDailyResult, getStreak, bumpGamesPlayed } from '@/lib/games/gameStorage';
 import GameShell, { Card, Button, Chips, ShareButton, SignupNudge, MoreGames, DARK } from './GameShell';
 import ReminderOffer from './ReminderOffer';
+import { WinSharePanel, WinSharePopup } from '@/components/share/WinShare';
 
 const COLOURS = { g: '#16A34A', y: '#EAB308', x: '#9CA3AF' };
 
@@ -145,6 +146,22 @@ export default function DailyPuzzlePage() {
   };
 
   const shareText = state.done ? buildShareText(puzzle, state.rows, hi ? 'hi' : 'en') : '';
+  // Share picture for a solved puzzle. It shows how many tries it took, never the answer.
+  const puzzleWin = state.done && state.solved ? {
+    id: `puzzle-${puzzle.number}`,
+    kicker: 'DAILY MATHS PUZZLE',
+    big: String(state.rows.length),
+    bigSuffix: `/${puzzle.tries}`,
+    pill: `Puzzle #${puzzle.number}`,
+    cardTitle: `Solved in ${state.rows.length} ${state.rows.length === 1 ? 'try' : 'tries'}`,
+    cardLines: [streak.current > 1 ? `${streak.current}-day streak` : 'A new puzzle every day', 'No sign-up needed'],
+    cta: 'Can you solve it faster?',
+    ctaSub: 'Free daily puzzle',
+    urlLabel: 'vedicmindai.in/games',
+    text: shareText,
+    xText: `I solved VedicMindAI Daily Puzzle #${puzzle.number} in ${state.rows.length}/${puzzle.tries} 🧮 Can you beat me?`,
+    url: 'https://www.vedicmindai.in/games/daily-puzzle',
+  } : null;
 
   return (
     <GameShell
@@ -219,9 +236,16 @@ export default function DailyPuzzlePage() {
             {!preview && streak.current > 0 && (
               <div style={{ marginTop: 12, display: 'inline-block', background: '#FFF7ED', color: '#C2410C', borderRadius: 30, padding: '6px 14px', fontWeight: 800 }}>🔥 {streak.current}-day streak</div>
             )}
-            <div style={{ marginTop: 16, display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <ShareButton text={shareText} label="Challenge friends on WhatsApp" />
-            </div>
+            {state.solved && !preview ? (
+              <>
+                <WinSharePanel win={puzzleWin} title="Challenge your friends" style={{ marginTop: 16 }} />
+                <WinSharePopup win={puzzleWin} delay={2200} />
+              </>
+            ) : (
+              <div style={{ marginTop: 16, display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <ShareButton text={shareText} label="Challenge friends on WhatsApp" />
+              </div>
+            )}
             <div style={{ marginTop: 10, fontSize: 12, color: '#6B7280' }}>The share message shows your coloured squares, never the answer.</div>
           </div>
         )}

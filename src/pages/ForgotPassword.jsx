@@ -105,8 +105,21 @@ export default function ForgotPassword() {
           </div>
         )}
 
+        {/* Step 2b — account made with the short sign-up and no recovery question yet */}
+        {step === 2 && !secQ && (
+          <div style={{ display:'flex', flexDirection:'column', gap:16, textAlign:'center' }}>
+            <p style={{ fontSize:14, color:'#374151', margin:0 }}>
+              This account has no recovery question yet. You can sign in with a one-time WhatsApp code on the login screen instead.
+            </p>
+            <button onClick={() => navigate('/auth')}
+              style={{ height:44, background:'#0A1628', color:'white', border:'none', borderRadius:12, fontSize:15, fontWeight:700, cursor:'pointer' }}>
+              Go to Login →
+            </button>
+          </div>
+        )}
+
         {/* Step 2 — Security question */}
-        {step === 2 && (
+        {step === 2 && secQ && (
           <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
             <p style={{ fontSize:13, color:'#6B7280', textAlign:'center', margin:0 }}>
               Remembered it?{' '}

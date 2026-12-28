@@ -1,27 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { makeBrainCheck, scoreBrainCheck, brainShareText, QUESTION_SECONDS, SKILLS, SKILL_ORDER } from '@/lib/games/brainSkills';
+import { Link, useSearchParams } from 'react-router-dom';
+import { makeBrainCheck, scoreBrainCheck, compactReport, expandReport, brainShareText, QUESTION_SECONDS, SKILLS, SKILL_ORDER } from '@/lib/games/brainSkills';
+import { makeBrainShareFile } from '@/lib/games/brainShareImage';
+import { WinSharePopup } from '@/components/share/WinShare';
 import { randomSeed } from '@/lib/games/rng';
 import { saveBrainReport, getBrainReport, bumpGamesPlayed } from '@/lib/games/gameStorage';
 import { useVedicAuth } from '@/lib/VedicAuthContext';
-import GameShell, { Card, Button, ShareButton, MoreGames, DARK, BLUE } from './GameShell';
+import { playResultJingle, unlockResultSound } from '@/lib/games/resultSound';
+import GameShell, { Card, Button, MoreGames, DARK, BLUE } from './GameShell';
+import { BrainSharePanel, SoundToggle } from './BrainShare';
 
 const DISCLAIMER = 'This is a fun skills check for practice. It is not an IQ test, and not a psychological or medical assessment.';
 
 export default function BrainSkillsCheckPage() {
   const { user } = useVedicAuth() || {};
-  const [phase, setPhase] = useState('intro'); // intro | question | memorise | report
+  const [params] = useSearchParams();
+  const [previous] = useState(() => expandReport(getBrainReport()));
+  // ?view=last opens the saved report straight away (from the Games page card).
+  const openLast = params.get('view') === 'last' && !!previous;
+  const [phase, setPhase] = useState(openLast ? 'report' : 'intro'); // intro | question | memorise | report
   const [questions, setQuestions] = useState([]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [timeLeft, setTimeLeft] = useState(QUESTION_SECONDS);
-  const [report, setReport] = useState(null);
-  const [previous] = useState(() => getBrainReport());
+  const [report, setReport] = useState(openLast ? previous : null);
+  const [fresh, setFresh] = useState(false); // true only right after finishing, for the share pop-up
   const startedAt = useRef(0);
 
   const q = questions[index];
 
   const begin = () => {
+    unlockResultSound(); // phones only allow sound after a tap
     const qs = makeBrainCheck(randomSeed());
     setQuestions(qs); setIndex(0); setAnswers([]); setReport(null);
     showQuestion(qs[0]);
@@ -56,9 +65,11 @@ export default function BrainSkillsCheckPage() {
     } else {
       const r = scoreBrainCheck(next);
       setReport(r);
-      saveBrainReport({ total: r.total, top: r.top.id, grow: r.grow.id });
+      setFresh(true);
+      saveBrainReport(compactReport(r));
       bumpGamesPlayed();
       setPhase('report');
+      playResultJingle();
     }
   };
 
@@ -81,8 +92,16 @@ export default function BrainSkillsCheckPage() {
               </div>
             ))}
           </div>
-          {previous && <div style={{ fontSize: 13, color: '#6B7280', textAlign: 'center', marginBottom: 10 }}>Last time you scored {previous.total}/100.</div>}
+          {previous && (
+            <div style={{ fontSize: 13, color: '#6B7280', textAlign: 'center', marginBottom: 10 }}>
+              Last time you scored {previous.total}/100.{' '}
+              <button type="button" onClick={() => { setReport(previous); setPhase('report'); }} style={{ background: 'none', border: 'none', padding: 0, color: BLUE, fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline' }}>
+                See and share that result
+              </button>
+            </div>
+          )}
           <div style={{ textAlign: 'center' }}><Button onClick={begin} style={{ minWidth: 200 }}>Start the check</Button></div>
+          <div style={{ textAlign: 'center', marginTop: 12 }}><SoundToggle /></div>
           <div style={{ marginTop: 14, fontSize: 12, color: '#6B7280', textAlign: 'center', lineHeight: 1.5 }}>{DISCLAIMER}</div>
         </Card>
       )}
@@ -118,13 +137,20 @@ export default function BrainSkillsCheckPage() {
 
       {phase === 'report' && report && (
         <>
-          <Card style={{ textAlign: 'center' }}>
+          <Card style={{ textAlign: 'center', position: 'relative' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 6 }}><SoundToggle /></div>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Your Brain Skills Score</div>
             <div style={{ fontSize: 64, fontWeight: 800, color: DARK, lineHeight: 1.1 }}>{report.total}<span style={{ fontSize: 24, color: '#9CA3AF' }}>/100</span></div>
             <div style={{ display: 'inline-block', marginTop: 6, background: '#EEF2FF', color: BLUE, borderRadius: 20, padding: '4px 14px', fontWeight: 700, fontSize: 14 }}>{report.band}</div>
-            <div style={{ marginTop: 8, fontSize: 13, color: '#6B7280' }}>{report.correct} of {report.questions} correct</div>
+            {report.correct != null && <div style={{ marginTop: 8, fontSize: 13, color: '#6B7280' }}>{report.correct} of {report.questions} correct</div>}
+            {report.at && (
+              <div style={{ marginTop: 4, fontSize: 12, color: '#9CA3AF' }}>Taken on {new Date(report.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+            )}
 
-            <div style={{ marginTop: 20, textAlign: 'left', display: 'grid', gap: 10 }}>
+            {!report.skills && (
+              <div style={{ marginTop: 16, fontSize: 13, color: '#6B7280', lineHeight: 1.5 }}>Take the check again to see your score for each of the 5 skills.</div>
+            )}
+            {report.skills && <div style={{ marginTop: 20, textAlign: 'left', display: 'grid', gap: 10 }}>
               {report.skills.map((s) => (
                 <div key={s.id}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, fontWeight: 600, color: DARK }}>
@@ -135,8 +161,24 @@ export default function BrainSkillsCheckPage() {
                   </div>
                 </div>
               ))}
-            </div>
+            </div>}
           </Card>
+
+          <Card style={{ marginTop: 14 }}>
+            <BrainSharePanel report={report} />
+          </Card>
+          {fresh && (
+            <WinSharePopup
+              win={{
+                id: `brain-${report.total}`,
+                text: brainShareText(report),
+                xText: `I scored ${report.total}/100 on the VedicMindAI Brain Skills Check. My top skill: ${report.top.name}. Can you beat it?`,
+                url: 'https://www.vedicmindai.in/games/brain-skills-check',
+              }}
+              maker={() => makeBrainShareFile(report)}
+              delay={2200}
+            />
+          )}
 
           <Card style={{ marginTop: 14 }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: '#16A34A' }}>💪 Your top skill: {report.top.name}</div>
@@ -158,7 +200,6 @@ export default function BrainSkillsCheckPage() {
               <Link to={user ? '/learn' : '/auth?mode=signup'} style={{ background: DARK, color: 'white', padding: '10px 18px', borderRadius: 10, fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
                 {user ? 'Go to my lessons' : 'Start learning free'}
               </Link>
-              <ShareButton text={brainShareText(report)} label="Share my score" />
             </div>
           </Card>
 
