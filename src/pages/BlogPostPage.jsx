@@ -338,6 +338,13 @@ export default function BlogPostPage() {
                           {t('blogMidCtaSignupLink')}
                         </Link>
                       )}
+                      <Link
+                        to="/free-paper?from=blog_mid"
+                        onClick={() => track('blog_cta_click', { cta: 'mid_card_parent_paper', slug: post.slug })}
+                        style={{ color: '#FDBA74', fontSize: 14, fontWeight: 600, textDecoration: 'underline' }}
+                      >
+                        {t('blogMidCtaPaperLink')}
+                      </Link>
                     </div>
                   </aside>
                 )}
