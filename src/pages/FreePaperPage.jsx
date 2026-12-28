@@ -41,6 +41,7 @@ const TEXT = {
     buyTitle: 'Liked Paper 1? Get the full January booklet',
     buyText: '5 papers, 35 questions, the trick of the month and worked answers. ₹49 one time.',
     buyBtn: 'Get the booklet for ₹49 →',
+    scoreLink: 'Child finished Paper 1? Check the score →',
     nextTitle: 'Want more practice today?',
     nextText: '5 free questions with instant answers, no sign-up.',
     nextBtn: 'Try 5 free questions →',
@@ -68,6 +69,7 @@ const TEXT = {
     buyTitle: 'पेपर 1 पसंद आया? जनवरी की पूरी बुकलेट लें',
     buyText: '5 पेपर, 35 सवाल, महीने की ट्रिक और स्टेप्स वाले उत्तर। एक बार ₹49।',
     buyBtn: '₹49 में बुकलेट लें →',
+    scoreLink: 'बच्चे ने पेपर 1 कर लिया? स्कोर देखें →',
     nextTitle: 'आज और प्रैक्टिस करनी है?',
     nextText: '5 मुफ़्त सवाल, तुरंत उत्तर, साइन-अप की ज़रूरत नहीं।',
     nextBtn: '5 मुफ़्त सवाल हल करें →',
@@ -186,6 +188,12 @@ export default function FreePaperPage() {
                     style={{ display: 'inline-block', background: '#E8751A', color: 'white', borderRadius: 10, padding: '10px 16px', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
                     {t.buyBtn}
                   </Link>
+                  <div style={{ marginTop: 10 }}>
+                    <Link to={`/score?class=${cls}&from=free_paper`} onClick={() => track('booklet_score_link', { child_class: cls })}
+                      style={{ color: '#1E40AF', fontWeight: 600, fontSize: 13 }}>
+                      {t.scoreLink}
+                    </Link>
+                  </div>
                 </div>
               )}
               <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: 14 }}>

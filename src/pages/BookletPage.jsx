@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { useCanonical } from '@/lib/useCanonical';
 import { useLanguage } from '@/lib/LanguageContext';
 import { loadRazorpayScript } from '@/lib/loadRazorpay';
@@ -50,6 +50,14 @@ const TEXT = {
     help: 'Need help? WhatsApp us',
     twa: 'To buy the booklet, open vedicmindai.in/booklet in your phone\u2019s browser.',
     freeFirst: 'Not sure yet? Try the free Paper 1 first',
+    scoreKicker: 'Free Paper 1 · check the score',
+    scoreQ: 'How many of the 7 questions did your child get right?',
+    scoreHint: 'Check with the answer page at the end of Paper 1.',
+    scoreHigh: (n) => `${n} out of 7. Great work! Keep the speed going with 5 more papers this month.`,
+    scoreMid: (n) => `${n} out of 7, a good start. The full booklet has 5 papers with worked steps to turn this into 7 out of 7.`,
+    scoreLow: (n) => `${n} out of 7. That is normal on a first try. The trick of the month and the worked steps in the full booklet help most here.`,
+    scoreUnlock: 'Unlock the full booklet for ₹49',
+    scoreChange: 'Change score',
   },
   hi: {
     kicker: 'माता-पिता के लिए · जनवरी 2027 बुकलेट',
@@ -84,11 +92,19 @@ const TEXT = {
     help: 'मदद चाहिए? WhatsApp करें',
     twa: 'बुकलेट खरीदने के लिए फ़ोन के ब्राउज़र में vedicmindai.in/booklet खोलें।',
     freeFirst: 'पहले मुफ़्त पेपर 1 आज़माएँ',
+    scoreKicker: 'मुफ़्त पेपर 1 · स्कोर देखें',
+    scoreQ: 'बच्चे ने 7 में से कितने सवाल सही किए?',
+    scoreHint: 'पेपर 1 के आख़िर में दिए उत्तरों से मिलाएँ।',
+    scoreHigh: (n) => `7 में से ${n}। बहुत बढ़िया! इस महीने 5 और पेपर से स्पीड बनाए रखें।`,
+    scoreMid: (n) => `7 में से ${n}, अच्छी शुरुआत। पूरी बुकलेट में स्टेप्स के साथ 5 पेपर हैं, जिनसे यह 7 में से 7 बने।`,
+    scoreLow: (n) => `7 में से ${n}। पहली बार में ऐसा होना आम है। महीने की ट्रिक और स्टेप्स वाले उत्तर सबसे ज़्यादा मदद करेंगे।`,
+    scoreUnlock: '₹49 में पूरी बुकलेट अनलॉक करें',
+    scoreChange: 'स्कोर बदलें',
   },
 };
 
 export default function BookletPage() {
-  useCanonical('/booklet');
+  useCanonical(useLocation().pathname.startsWith('/score') ? '/score' : '/booklet');
   const { language } = useLanguage();
   const t = TEXT[language === 'hi' ? 'hi' : 'en'];
   const [params] = useSearchParams();
@@ -103,6 +119,12 @@ export default function BookletPage() {
   const [state, setState] = useState('form'); // form | opening | checking | done | failed
   const [result, setResult] = useState(null);
   const inApp = isRunningInTWA();
+  // /score: the parent first enters how many of Paper 1's 7 questions the child
+  // got right, sees a short note on it, then the ₹49 unlock. Simplest version:
+  // the parent counts from the answer page; nothing is typed in per question.
+  const scoreMode = useLocation().pathname.startsWith('/score');
+  const [score, setScore] = useState(null);
+  const scoreLine = score === null ? '' : score >= 6 ? t.scoreHigh(score) : score >= 3 ? t.scoreMid(score) : t.scoreLow(score);
 
   const pay = async (e) => {
     e.preventDefault();
@@ -195,10 +217,30 @@ export default function BookletPage() {
               {result?.paymentId && <div style={{ fontSize: 13, color: '#6B7280' }}>{t.payId}: {result.paymentId}</div>}
               <a href={SUPPORT_WA} target="_blank" rel="noopener noreferrer" style={{ color: '#059669', fontWeight: 600, fontSize: 14 }}>{t.help}</a>
             </div>
+          ) : scoreMode && score === null ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#E8751A', textTransform: 'uppercase', letterSpacing: 0.6 }}>{t.scoreKicker}</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: '#0A1628', lineHeight: 1.35 }}>{t.scoreQ}</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+                {[0, 1, 2, 3, 4, 5, 6, 7].map(n => (
+                  <button key={n} type="button" onClick={() => { setScore(n); track('booklet_score', { score: n, child_class: cls || 'unknown', from }); }}
+                    style={{ height: 52, borderRadius: 12, border: '1.5px solid rgba(30,64,175,0.2)', background: 'white', fontSize: 20, fontWeight: 700, color: '#0A1628', cursor: 'pointer' }}>
+                    {n}
+                  </button>
+                ))}
+              </div>
+              <div style={{ fontSize: 13, color: '#6B7280' }}>{t.scoreHint}</div>
+            </div>
           ) : inApp ? (
             <p style={{ fontSize: 15, color: '#0A1628', lineHeight: 1.6, margin: 0 }}>{t.twa}</p>
           ) : (
             <form onSubmit={pay} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {scoreMode && score !== null && (
+                <div style={{ background: '#FFF4EA', borderRadius: 12, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 15, color: '#0A1628', lineHeight: 1.5, fontWeight: 600 }}>{scoreLine}</div>
+                  <button type="button" onClick={() => setScore(null)} style={{ background: 'none', border: 'none', padding: 0, marginTop: 6, color: '#1E40AF', fontSize: 13, cursor: 'pointer', textDecoration: 'underline' }}>{t.scoreChange}</button>
+                </div>
+              )}
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
                 <div style={{ fontSize: 34, fontWeight: 800, color: '#0A1628' }}>{t.price}</div>
                 <div style={{ fontSize: 13, color: '#6B7280' }}>{t.priceNote}</div>
@@ -224,7 +266,7 @@ export default function BookletPage() {
                 <input value={name} onChange={e => setName(e.target.value)} autoComplete="name" style={inp(false)} />
               </div>
               <button type="submit" disabled={busy} style={{ ...btn, background: busy ? '#6B7280' : '#E8751A', cursor: busy ? 'not-allowed' : 'pointer' }}>
-                {state === 'opening' ? t.opening : state === 'checking' ? t.checking : t.btn}
+                {state === 'opening' ? t.opening : state === 'checking' ? t.checking : (scoreMode ? t.scoreUnlock : t.btn)}
               </button>
               {errEl(errors.pay)}
               <p style={{ fontSize: 12, color: '#6B7280', margin: 0, lineHeight: 1.5 }}>{t.secure}</p>

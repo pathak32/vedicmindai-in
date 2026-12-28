@@ -199,6 +199,7 @@ function RouteTransition() {
                 <Route path="/demo"                element={<DemoPage />} />
                 <Route path="/free-paper"          element={<FreePaperPage />} />
                 <Route path="/booklet"             element={<BookletPage />} />
+                <Route path="/score"               element={<BookletPage />} />
                 <Route path="/curriculum"          element={<CurriculumPage />} />
                 <Route path="/learn/level/:level/print" element={<LevelConceptPrintPage />} />
                 <Route path="/daily-quiz"          element={<ProfileCompletionGate><DailyQuizPage /></ProfileCompletionGate>} />
