@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/lib/LanguageContext';
+import { screenlessPdfUrl } from '@/lib/screenless';
 
 const PLAN_FEATURES = {
   basic: ['All 50 lessons', 'Daily Quiz', 'AI Tutor'],
@@ -20,14 +21,14 @@ const PLAN_DISPLAY = {
   family_annual: 'Family (Annual)',
 };
 
-// Grade → PDF URL mapping. Only Class 6-10 have PDFs ready.
-// Class 3-5 will be added soon — "Coming Soon" message shown in the meantime.
+// Grade → PDF URL mapping. Only Class 6-10 have booklets; the month follows src/lib/screenless.js.
+// Class 3-5 booklets are not made yet, so those grades see an honest "not ready" note.
 const BONUS_LABEL = 'Vol. 1 — Starter Pack';
 function getScreenlessPDF(grade) {
   const g = parseInt(grade, 10);
   if (g >= 6 && g <= 10) {
     return {
-      url: `/screenless/VedicMind_Screenless_Class${g}_October2026.pdf`,
+      url: screenlessPdfUrl(g),
       label: `Class ${g} — Vedic Maths & Aptitude`,
       available: true,
     };
@@ -55,7 +56,7 @@ function ScreenlessBonus({ grade }) {
         <span style={{ fontSize: 28 }}>🎁</span>
         <div>
           <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 700, color: '#92400E' }}>
-            Surprise Bonus — Free This Month!
+            Free Bonus Pack
           </div>
           <div style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: '#B45309' }}>
             Your {BONUS_LABEL} Screenless Learning Pack
@@ -66,7 +67,7 @@ function ScreenlessBonus({ grade }) {
       <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#78350F', marginBottom: 14, lineHeight: 1.5 }}>
         {pdf.available
           ? `Your exclusive ${pdf.label} printable practice pack — Vedic Maths sutras, reasoning & aptitude questions, no screen needed. Print it out and practise anywhere!`
-          : `Your Class ${parseInt(grade,10)} bonus pack is being prepared and will be ready next month. We'll notify you when it's available!`
+          : `Booklets for Class ${parseInt(grade,10)} are not ready yet. When they are, they'll be on the Screenless Learning page.`
         }
       </div>
 
@@ -91,12 +92,12 @@ function ScreenlessBonus({ grade }) {
           padding: '10px 20px', borderRadius: 10,
           fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600,
         }}>
-          🔔 Coming Next Month
+          Not ready yet
         </div>
       )}
 
       <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: '#B45309', marginTop: 10 }}>
-        Exclusive subscriber bonus · Next month's pack available to purchase on the website
+        A new free booklet every month at vedicmindai.in/screenless
       </div>
     </div>
   );
