@@ -11,14 +11,18 @@ import Footer from '@/components/landing/Footer';
 // Saved to the leads table (INSERT-only for anon). If the phone columns from
 // supabase/leads_whatsapp.sql are not there yet, the number is saved in the
 // email column with a "whatsapp:" prefix so no lead is lost.
-const PDF = '/downloads/vedicmindai-free-paper1-class8.pdf';
+// One Paper 1 per class from Class 3 to 10. Class 11 and 12 papers are not made
+// yet: those parents still sign up, see a "coming soon" note and get the Class 10
+// paper as a warm-up.
+const READY = ['3', '4', '5', '6', '7', '8', '9', '10'];
+const pdfFor = (c) => `/downloads/vedicmindai-free-paper1-class${READY.includes(c) ? c : '10'}.pdf`;
 
 const TEXT = {
   en: {
     kicker: 'For parents · free printable',
     title: 'Roz 10 minute maths: free Paper 1',
     sub: '7 questions your child can do in 10 minutes, with a Vedic speed trick, reasoning and aptitude. Every answer has worked steps, so you can teach it at home. No screen needed.',
-    points: ['Print and solve, no app needed', 'NMMS, Olympiad and board style questions', 'Answers with steps for parents'],
+    points: ['Print and solve, no app needed', 'A paper for each class from 3 to 10', 'Answers with steps for parents'],
     name: "Your name (optional)",
     wa: 'WhatsApp number',
     cls: "Your child's class",
@@ -32,7 +36,8 @@ const TEXT = {
     doneTitle: 'Your paper is ready',
     doneText: 'Download and print it. Set a 10-minute timer and let your child try.',
     download: 'Download Paper 1 (PDF)',
-    levelNote: 'This paper is Class 8 level. Papers for other classes are on the way, and we will WhatsApp you when your class is ready.',
+    levelNote: 'The Class 11 and 12 paper is coming soon, and we will WhatsApp you when it is ready. For now, here is the Class 10 paper as a warm-up.',
+    soon: 'paper coming soon',
     nextTitle: 'Want more practice today?',
     nextText: '5 free questions with instant answers, no sign-up.',
     nextBtn: 'Try 5 free questions →',
@@ -41,7 +46,7 @@ const TEXT = {
     kicker: 'माता-पिता के लिए · मुफ़्त प्रिंट करने योग्य',
     title: 'रोज़ 10 मिनट मैथ्स: मुफ़्त पेपर 1',
     sub: '7 सवाल जो आपका बच्चा 10 मिनट में कर सकता है: वैदिक स्पीड ट्रिक, रीज़निंग और एप्टीट्यूड। हर उत्तर के साथ स्टेप्स हैं, ताकि आप घर पर समझा सकें। स्क्रीन की ज़रूरत नहीं।',
-    points: ['प्रिंट करें और हल करें, ऐप की ज़रूरत नहीं', 'NMMS, ओलंपियाड और बोर्ड जैसे सवाल', 'माता-पिता के लिए स्टेप्स के साथ उत्तर'],
+    points: ['प्रिंट करें और हल करें, ऐप की ज़रूरत नहीं', 'कक्षा 3 से 10 तक हर कक्षा का अलग पेपर', 'माता-पिता के लिए स्टेप्स के साथ उत्तर'],
     name: 'आपका नाम (वैकल्पिक)',
     wa: 'WhatsApp नंबर',
     cls: 'बच्चे की कक्षा',
@@ -55,7 +60,8 @@ const TEXT = {
     doneTitle: 'आपका पेपर तैयार है',
     doneText: 'डाउनलोड करके प्रिंट करें। 10 मिनट का टाइमर लगाएँ और बच्चे को हल करने दें।',
     download: 'पेपर 1 डाउनलोड करें (PDF)',
-    levelNote: 'यह पेपर कक्षा 8 के स्तर का है। बाकी कक्षाओं के पेपर जल्द आ रहे हैं, आपकी कक्षा का पेपर तैयार होते ही हम WhatsApp करेंगे।',
+    levelNote: 'कक्षा 11 और 12 का पेपर जल्द आ रहा है, तैयार होते ही हम WhatsApp करेंगे। तब तक अभ्यास के लिए कक्षा 10 का पेपर लें।',
+    soon: 'पेपर जल्द आ रहा है',
     nextTitle: 'आज और प्रैक्टिस करनी है?',
     nextText: '5 मुफ़्त सवाल, तुरंत उत्तर, साइन-अप की ज़रूरत नहीं।',
     nextBtn: '5 मुफ़्त सवाल हल करें →',
@@ -141,7 +147,7 @@ export default function FreePaperPage() {
                 <label style={lbl}>{t.cls}</label>
                 <select value={cls} onChange={e => setCls(e.target.value)} style={{ ...inp(errors.cls), appearance: 'none', cursor: 'pointer' }}>
                   <option value="">{t.pick}</option>
-                  {CLASSES.map(c => <option key={c} value={c}>Class {c}</option>)}
+                  {CLASSES.map(c => <option key={c} value={c}>Class {c}{READY.includes(c) ? '' : ` (${t.soon})`}</option>)}
                 </select>
                 {errEl(errors.cls)}
               </div>
@@ -160,11 +166,11 @@ export default function FreePaperPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ fontSize: 22, fontWeight: 700, color: '#0A1628' }}>{t.doneTitle}</div>
               <p style={{ fontSize: 15, color: '#4B5563', margin: 0, lineHeight: 1.6 }}>{t.doneText}</p>
-              <a href={PDF} download onClick={() => track('booklet_download', { child_class: cls })}
+              <a href={pdfFor(cls)} download onClick={() => track('booklet_download', { child_class: cls })}
                 style={{ height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#E8751A', color: 'white', borderRadius: 12, fontSize: 16, fontWeight: 700, textDecoration: 'none' }}>
                 {t.download}
               </a>
-              {cls !== '8' && <p style={{ fontSize: 13, color: '#92400E', background: '#FFFBEB', borderRadius: 10, padding: '10px 12px', margin: 0, lineHeight: 1.5 }}>{t.levelNote}</p>}
+              {!READY.includes(cls) && <p style={{ fontSize: 13, color: '#92400E', background: '#FFFBEB', borderRadius: 10, padding: '10px 12px', margin: 0, lineHeight: 1.5 }}>{t.levelNote}</p>}
               <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: 14 }}>
                 <div style={{ fontWeight: 700, color: '#0A1628', marginBottom: 4 }}>{t.nextTitle}</div>
                 <div style={{ fontSize: 14, color: '#4B5563', marginBottom: 10 }}>{t.nextText}</div>
