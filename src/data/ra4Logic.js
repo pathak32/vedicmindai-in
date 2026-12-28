@@ -93,13 +93,13 @@ export const RA4_SC = [
 const nm = (en, hi) => [en, hi];
 const CD = ['Cannot be determined', 'निश्चित नहीं कहा जा सकता'];
 const E1_EN = 'Ravi, Sita and Tara each drink a different one of tea, coffee and milk. Ravi drinks neither tea nor coffee. Sita does not drink tea.';
-const E1_HI = 'रवि, सीता और तारा हर एक चाय, कॉफी और दूध में से अलग-अलग एक पीते हैं। रवि न चाय पीता है न कॉफी। सीता चाय नहीं पीती।';
+const E1_HI = 'रवि, सीता और तारा में से हर कोई चाय, कॉफी और दूध में से अलग-अलग एक चीज़ पीता है। रवि न चाय पीता है न कॉफी। सीता चाय नहीं पीती।';
 const E2_EN = 'Four friends A, B, C and D ran a race and nobody tied. A finished after C but before B. D finished last.';
 const E2_HI = 'चार मित्र A, B, C और D ने दौड़ लगाई और कोई बराबरी पर नहीं रहा। A, C के बाद लेकिन B से पहले पहुँचा। D सबसे अंत में आया।';
 const M1_EN = 'Dev, Esha, Farhan and Gita each live on a different floor of a four-storey building (floors 1 to 4, where 4 is the top). Each likes a different colour: red, blue, green or yellow. Esha lives above Dev. Gita lives below Dev. Farhan lives on the top floor. The person on floor 2 likes blue. Esha likes red. Gita does not like green.';
 const M1_HI = 'देव, ईशा, फरहान और गीता चार मंज़िला इमारत की अलग-अलग मंज़िलों (1 से 4, जहाँ 4 सबसे ऊपर है) पर रहते हैं। हर एक का अलग पसंदीदा रंग है: लाल, नीला, हरा या पीला। ईशा देव से ऊपर रहती है। गीता देव से नीचे रहती है। फरहान सबसे ऊपरी मंज़िल पर रहता है। मंज़िल 2 पर रहने वाले को नीला पसंद है। ईशा को लाल पसंद है। गीता को हरा पसंद नहीं।';
 const H1_EN = 'Four people A, B, C and D are a doctor, an engineer, a teacher and a pilot (not in that order). They live in four different cities: Delhi, Pune, Goa and Agra. The engineer lives in Delhi. The teacher lives in Agra. C lives in Agra. A is not a pilot and does not live in Delhi. D does not live in Goa. The pilot lives in Pune. B does not live in Pune.';
-const H1_HI = 'चार लोग A, B, C और D (इसी क्रम में नहीं) डॉक्टर, इंजीनियर, शिक्षक और पायलट हैं। वे चार अलग शहरों में रहते हैं: दिल्ली, पुणे, गोवा और आगरा। इंजीनियर दिल्ली में रहता है। शिक्षक आगरा में रहता है। C आगरा में रहता है। A पायलट नहीं है और दिल्ली में नहीं रहता। D गोवा में नहीं रहता। पायलट पुणे में रहता है। B पुणे में नहीं रहता।';
+const H1_HI = 'चार लोग A, B, C और D डॉक्टर, इंजीनियर, शिक्षक और पायलट हैं (ज़रूरी नहीं कि इसी क्रम में)। वे चार अलग शहरों में रहते हैं: दिल्ली, पुणे, गोवा और आगरा। इंजीनियर दिल्ली में रहता है। शिक्षक आगरा में रहता है। C आगरा में रहता है। A पायलट नहीं है और दिल्ली में नहीं रहता। D गोवा में नहीं रहता। पायलट पुणे में रहता है। B पुणे में नहीं रहता।';
 
 export const RA4_PZ = [
   Q(PZ, 'easy', `${E1_EN} Who drinks milk?`, `${E1_HI} दूध कौन पीता है?`, nm('Ravi', 'रवि'), [nm('Sita', 'सीता'), nm('Tara', 'तारा'), CD],
@@ -107,12 +107,12 @@ export const RA4_PZ = [
   Q(PZ, 'easy', `${E1_EN} What does Sita drink?`, `${E1_HI} सीता क्या पीती है?`, nm('Coffee', 'कॉफी'), [nm('Tea', 'चाय'), nm('Milk', 'दूध'), CD],
     'Ravi has milk. Sita does not drink tea, so she drinks coffee.', 'रवि दूध पीता है। सीता चाय नहीं पीती, इसलिए वह कॉफी पीती है।'),
   Q(PZ, 'easy', `${E1_EN} What does Tara drink?`, `${E1_HI} तारा क्या पीती है?`, nm('Tea', 'चाय'), [nm('Coffee', 'कॉफी'), nm('Milk', 'दूध'), CD],
-    'Ravi has milk and Sita has coffee. Tara is left with tea.', 'रवि के पास दूध और सीता के पास कॉफी है। तारा के हिस्से में चाय बचती है।'),
+    'Ravi has milk and Sita has coffee. Tara is left with tea.', 'रवि दूध पीता है और सीता कॉफी। तारा के लिए चाय बचती है।'),
   Q(PZ, 'easy', `${E2_EN} Who finished first?`, `${E2_HI} पहले कौन पहुँचा?`, 'C', ['A', 'B', 'D'],
     'C is before A, and A is before B, so the order is C, A, B. D is last, so C is first.', 'C, A से पहले है और A, B से पहले है, इसलिए क्रम C, A, B है। D अंतिम है, इसलिए C प्रथम है।'),
   Q(PZ, 'easy', `${E2_EN} Who finished third?`, `${E2_HI} तीसरे स्थान पर कौन पहुँचा?`, 'B', ['A', 'C', 'D'],
     'The full order is C, A, B, D. The third is B.', 'पूरा क्रम C, A, B, D है। तीसरा B है।'),
-  Q(PZ, 'easy', `${E2_EN} In which position did A finish?`, `${E2_HI} A किस स्थान पर पहुँचा?`, nm('2nd', 'दूसरे'), [nm('1st', 'पहले'), nm('3rd', 'तीसरे'), nm('4th', 'चौथे')],
+  Q(PZ, 'easy', `${E2_EN} In which position did A finish?`, `${E2_HI} A का स्थान कौन सा रहा?`, nm('2nd', 'दूसरा'), [nm('1st', 'पहला'), nm('3rd', 'तीसरा'), nm('4th', 'चौथा')],
     'The order is C, A, B, D, so A is second.', 'क्रम C, A, B, D है, इसलिए A दूसरे स्थान पर है।'),
   Q(PZ, 'easy', `${E2_EN} Who finished between C and B?`, `${E2_HI} C और B के बीच कौन पहुँचा?`, 'A', ['D', CD, nm('Nobody', 'कोई नहीं')],
     'The order is C, A, B, D. Only A is between C and B.', 'क्रम C, A, B, D है। C और B के बीच केवल A है।'),
@@ -216,7 +216,8 @@ const regEn = (r, vars) => {
 };
 const regHi = (r, vars) => {
   const names = vars.filter((_, i) => (r >> i) & 1);
-  return names.length === 1 ? `केवल ${names[0]}` : names.join(' और ');
+  if (names.length === 1) return `केवल ${names[0]} वाला भाग`;
+  return `${names.slice(0, -1).join(', ')} और ${names[names.length - 1]} का साझा भाग`;
 };
 
 const SET = {
@@ -236,7 +237,7 @@ export function syl(d, stmts, c1, c2, ch = SY) {
       : `${label} does not follow: in a possible diagram where ${r.regions.map((x) => regEn(x, r.vars)).join('; ')} are filled, "${en(c)}" is false.`,
     hi: r.follows
       ? `${label} सही है: यह हर संभव आरेख में सत्य है।`
-      : `${label} सही नहीं है: एक संभव आरेख में, जहाँ ${r.regions.map((x) => regHi(x, r.vars)).join('; ')} भरे हों, "${hi(c)}" असत्य है।`,
+      : `${label} सही नहीं है: ऐसा आरेख बन सकता है जिसमें सारे कथन सही रहें पर "${hi(c)}" गलत हो जाए, जैसे जब केवल ये भाग भरे हों: ${r.regions.map((x) => regHi(x, r.vars)).join('; ')}।`,
   });
   const l1 = line('I', r1, c1);
   const l2 = line('II', r2, c2);
@@ -299,9 +300,9 @@ export const RA4_CR = [
   Q(CR, 'easy', 'Statement: "Use the stairs, not the lift, during a fire."\nWhich is an assumption behind this advice?', 'कथन: "आग लगने पर लिफ्ट नहीं, सीढ़ियों का उपयोग करें।"\nइस सलाह के पीछे कौन सी धारणा है?', ['Lifts can fail or become unsafe during a fire', 'आग के समय लिफ्ट बंद या असुरक्षित हो सकती है'],
     [['Stairs are always faster than lifts', 'सीढ़ियाँ हमेशा लिफ्ट से तेज़ होती हैं'], ['Everyone likes climbing stairs', 'सबको सीढ़ियाँ चढ़ना पसंद है'], ['Fires happen only in tall buildings', 'आग केवल ऊँची इमारतों में लगती है']],
     'The advice only makes sense if lifts are risky in a fire. The other options are not needed for the advice to work.', 'यह सलाह तभी सही है जब आग में लिफ्ट जोखिम भरी हो। बाकी विकल्पों की इसके लिए ज़रूरत नहीं।'),
-  Q(CR, 'easy', 'Statement: Rahul always takes an umbrella when it rains. Today it is raining.\nWhich conclusion follows?', 'कथन: बारिश होने पर राहुल हमेशा छाता ले जाता है। आज बारिश हो रही है।\nकौन सा निष्कर्ष सही है?', ['Rahul takes an umbrella today', 'राहुल आज छाता ले जाता है'],
-    [['Rahul is wet today', 'राहुल आज भीगा हुआ है'], ['Rahul stays home today', 'राहुल आज घर पर रहता है'], ['Rahul owns three umbrellas', 'राहुल के पास तीन छाते हैं']],
-    'The rule is "rain → umbrella". It is raining, so he takes an umbrella. Nothing else is given.', 'नियम है "बारिश → छाता"। बारिश हो रही है, इसलिए वह छाता लेता है। और कुछ नहीं दिया गया।'),
+  Q(CR, 'easy', 'Statement: Rahul always takes an umbrella when it rains. Today it is raining.\nWhich conclusion follows?', 'कथन: बारिश होने पर राहुल हमेशा छाता ले जाता है। आज बारिश हो रही है।\nकौन सा निष्कर्ष सही है?', ['Rahul takes an umbrella today', 'राहुल आज छाता ले जाएगा'],
+    [['Rahul is wet today', 'राहुल आज भीगा हुआ है'], ['Rahul stays home today', 'राहुल आज घर पर रहेगा'], ['Rahul owns three umbrellas', 'राहुल के पास तीन छाते हैं']],
+    'The rule is "rain → umbrella". It is raining, so he takes an umbrella. Nothing else is given.', 'नियम है "बारिश → छाता"। बारिश हो रही है, इसलिए वह छाता ले जाएगा। इसके अलावा कुछ नहीं दिया गया।'),
 
   Q(CR, 'medium', 'Statement: Every student who studies daily passes the test. Meena passed the test.\nWhich is certain?', 'कथन: जो छात्र रोज़ पढ़ता है वह परीक्षा में पास होता है। मीना पास हो गई।\nकौन सा निश्चित है?', ['Meena may or may not have studied daily', 'मीना ने रोज़ पढ़ाई की हो भी सकती है और नहीं भी'],
     [['Meena studied daily', 'मीना ने रोज़ पढ़ाई की'], ['Meena did not study daily', 'मीना ने रोज़ पढ़ाई नहीं की'], ['Meena was the topper', 'मीना टॉपर थी']],
@@ -311,7 +312,7 @@ export const RA4_CR = [
     'The argument links more sleep to better scores. Evidence for that link is what strengthens it.', 'तर्क अधिक नींद को बेहतर अंकों से जोड़ता है। उस संबंध का प्रमाण ही इसे मजबूत करता है।'),
   Q(CR, 'medium', 'Argument: "The city banned plastic bags and plastic waste in the river fell, so the ban worked."\nWhich statement weakens it most?', 'तर्क: "शहर ने प्लास्टिक थैलियों पर रोक लगाई और नदी में प्लास्टिक कचरा घट गया, इसलिए रोक कारगर रही।"\nकौन सा कथन इसे सबसे अधिक कमज़ोर करता है?', ['Most river plastic came from a factory that closed that same month', 'नदी का अधिकांश प्लास्टिक एक कारखाने से आता था जो उसी महीने बंद हो गया'],
     [['Many people still prefer plastic bags', 'कई लोग अब भी प्लास्टिक थैलियाँ पसंद करते हैं'], ['The river is the longest in the state', 'यह नदी राज्य की सबसे लंबी नदी है'], ['The ban was announced on television', 'रोक की घोषणा टेलीविज़न पर हुई']],
-    'If another cause (the factory closing) explains the fall, the ban may not have worked.', 'यदि गिरावट का दूसरा कारण (कारखाना बंद होना) है, तो रोक कारगर न रही हो।'),
+    'If another cause (the factory closing) explains the fall, the ban may not have worked.', 'यदि गिरावट का दूसरा कारण (कारखाना बंद होना) है, तो संभव है कि रोक कारगर न रही हो।'),
   Q(CR, 'medium', 'Statement: "Let\'s take a taxi; the train will be too late."\nWhich is an assumption?', 'कथन: "टैक्सी ले लेते हैं; रेलगाड़ी बहुत देर से पहुँचेगी।"\nकौन सी धारणा है?', ['The taxi will arrive earlier than the train', 'टैक्सी रेलगाड़ी से पहले पहुँचेगी'],
     [['Taxis are always cheaper', 'टैक्सी हमेशा सस्ती होती है'], ['The train will be cancelled', 'रेलगाड़ी रद्द हो जाएगी'], ['Everyone dislikes trains', 'सबको रेलगाड़ी नापसंद है']],
     'Choosing the taxi because the train is late only makes sense if the taxi is quicker.', 'रेलगाड़ी की देरी के कारण टैक्सी चुनना तभी ठीक है जब टैक्सी जल्दी पहुँचे।'),
@@ -320,7 +321,7 @@ export const RA4_CR = [
     'Two things happening together does not mean one causes the other. The team wins for other reasons.', 'दो बातों का साथ होना यह नहीं दिखाता कि एक दूसरी का कारण है। टीम अन्य कारणों से जीतती है।'),
   Q(CR, 'medium', 'A town\'s crime rate fell after new street lights were installed. Which fact best supports the idea that the lights caused the fall?', 'नई स्ट्रीट लाइटें लगने के बाद एक कस्बे में अपराध घट गया। कौन सा तथ्य इस विचार का सबसे अच्छा समर्थन करता है कि लाइटों के कारण अपराध घटा?', ['Crime fell only in areas with new lights, not in areas without', 'अपराध केवल नई लाइट वाले इलाकों में घटा, बिना लाइट वाले इलाकों में नहीं'],
     [['The lights are very bright', 'लाइटें बहुत तेज़ हैं'], ['The town is quite old', 'कस्बा काफ़ी पुराना है'], ['Crime also fell in a nearby town', 'पास के कस्बे में भी अपराध घटा']],
-    'A fall only where lights were added, and none elsewhere, points to the lights as the cause.', 'गिरावट केवल वहीं जहाँ लाइटें लगीं, और अन्यत्र नहीं, तो लाइटें ही कारण लगती हैं।'),
+    'A fall only where lights were added, and none elsewhere, points to the lights as the cause.', 'अपराध केवल वहीं घटा जहाँ लाइटें लगीं, और कहीं नहीं, इसलिए लाइटें ही कारण लगती हैं।'),
   Q(CR, 'medium', 'Statement: Many people fall sick after drinking water from the village well.\nWhich course of action is most suitable?', 'कथन: गाँव के कुएँ का पानी पीने के बाद कई लोग बीमार पड़ जाते हैं।\nकौन सा कदम सबसे उपयुक्त है?', ['Test the well water and treat it', 'कुएँ के पानी की जाँच करें और उसे साफ करें'],
     [['Tell people to stop drinking water', 'लोगों से पानी पीना बंद करने को कहें'], ['Dig more wells without testing them', 'बिना जाँच के और कुएँ खोदें'], ['Ignore it, people will recover', 'अनदेखा करें, लोग ठीक हो जाएँगे']],
     'The problem is the water. Finding out what is wrong and fixing it solves it. The others are impossible or ignore the cause.', 'समस्या पानी की है। गड़बड़ी पता कर सुधारने से हल होगा। बाकी असंभव हैं या कारण को अनदेखा करते हैं।'),

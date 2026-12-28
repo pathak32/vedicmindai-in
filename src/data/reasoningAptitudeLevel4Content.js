@@ -7,7 +7,7 @@ export const RA_LEVEL4_CHAPTERS = [
     id: 'seating-circular-l4',
     order: 1,
     title: { en: 'Seating Arrangement (Circular & Complex)', hi: 'बैठक व्यवस्था (वृत्ताकार और जटिल)' },
-    subtitle: { en: 'Draw the circle, then fill it clue by clue', hi: 'वृत्त बनाएँ, फिर सुराग से भरें' },
+    subtitle: { en: 'Draw the circle, then fill it clue by clue', hi: 'वृत्त बनाएँ, फिर एक-एक सुराग से भरें' },
     origin: {
       en: 'A round table has no start and no end, so the first thing exams test is whether you can fix a starting point. Circular seating shows up in almost every bank and SSC reasoning paper because one drawing answers five questions.',
       hi: 'गोल मेज़ का न कोई आरंभ है न अंत, इसलिए परीक्षा सबसे पहले यह जाँचती है कि आप शुरुआती बिंदु तय कर पाते हैं या नहीं। वृत्ताकार बैठक लगभग हर बैंक और SSC रीजनिंग पेपर में आती है क्योंकि एक चित्र से पाँच प्रश्न हल हो जाते हैं।',
@@ -43,7 +43,7 @@ export const RA_LEVEL4_CHAPTERS = [
   {
     id: 'puzzles-multivariable-l4',
     order: 2,
-    title: { en: 'Puzzles (Multi-Variable)', hi: 'पहेलियां (बहु-चर)' },
+    title: { en: 'Puzzles (Multi-Variable)', hi: 'पहेलियाँ (बहु-चर)' },
     subtitle: { en: 'Many facts, one grid', hi: 'कई तथ्य, एक तालिका' },
     origin: {
       en: 'Puzzle sets give several people, several traits and a handful of clues. They are the longest questions in a reasoning paper, but one table solves every question attached to the set.',
@@ -87,7 +87,7 @@ export const RA_LEVEL4_CHAPTERS = [
       hi: 'बिना सूची बनाए गिनना परीक्षा का मूल कौशल है। क्रमचय व्यवस्थाएँ गिनता है, संचय चुनाव गिनता है, और एक प्रश्न तय करता है कि कौन सा चाहिए: क्या क्रम मायने रखता है?',
     },
     steps: [
-      { text: { en: 'Ask: does the order matter? If yes use permutation ⁿPᵣ = n! ÷ (n − r)!, if no use combination ⁿCᵣ = n! ÷ (r! × (n − r)!)', hi: 'पूछें: क्या क्रम मायने रखता है? हाँ तो क्रमचय ⁿPᵣ = n! ÷ (n − r)!, नहीं तो संचय ⁿCᵣ = n! ÷ (r! × (n − r)!)' }, example: { en: 'Pick 3 of 6 for a team: ⁶C₃ = 20. Pick a captain, vice-captain and keeper: ⁶P₃ = 120.', hi: '6 में से 3 का दल: ⁶C₃ = 20। कप्तान, उप-कप्तान और विकेटकीपर चुनना: ⁶P₃ = 120।' } },
+      { text: { en: 'Ask: does the order matter? If yes use permutation ⁿPᵣ = n! ÷ (n − r)!, if no use combination ⁿCᵣ = n! ÷ (r! × (n − r)!)', hi: 'पूछें: क्या क्रम मायने रखता है? हाँ तो क्रमचय ⁿPᵣ = n! ÷ (n − r)!, नहीं तो संचय ⁿCᵣ = n! ÷ (r! × (n − r)!)' }, example: { en: 'Pick 3 of 6 for a team: ⁶C₃ = 20. Pick a captain, vice-captain and keeper: ⁶P₃ = 120.', hi: '6 में से 3 का दल: ⁶C₃ = 20। 6 में से कप्तान, उप-कप्तान और विकेटकीपर चुनना: ⁶P₃ = 120।' } },
       { text: { en: 'When letters repeat, divide by the factorial of each repeat', hi: 'अक्षर दोहराए जाएँ तो हर दोहराव के क्रमगुणित से भाग दें' }, example: { en: 'APPLE: 5! ÷ 2! = 60.', hi: 'APPLE: 5! ÷ 2! = 60।' } },
       { text: { en: 'For "always together", glue them into one block, count the block, then multiply by the ways to arrange inside the block', hi: '"हमेशा साथ" के लिए उन्हें एक खंड मानें, खंड गिनें, फिर खंड के अंदर की व्यवस्थाओं से गुणा करें' }, example: { en: 'DELHI with E and I together: 4! × 2! = 48.', hi: 'DELHI में E और I साथ: 4! × 2! = 48।' } },
     ],
@@ -198,7 +198,7 @@ export const RA_LEVEL4_CHAPTERS = [
       hi: 'अरस्तू ने 2,000 वर्ष से भी पहले अध्ययन किया कि कथनों से निष्कर्ष कैसे निकलते हैं। अब परीक्षाएँ तीन या चार कथन देती हैं, और केवल वही निष्कर्ष सही हैं जो हर संभव आरेख में सत्य हों।',
     },
     steps: [
-      { text: { en: 'Draw the statements as circles. "All A are B" puts A inside B. "No A is B" keeps them apart. "Some A are B" overlaps them', hi: 'कथनों को वृत्तों के रूप में बनाएँ। "सभी A, B हैं" में A, B के अंदर। "कोई A, B नहीं" में दोनों अलग। "कुछ A, B हैं" में दोनों आंशिक मिले' }, example: { en: 'All A are B, All B are C: A inside B inside C.', hi: 'सभी A, B हैं; सभी B, C हैं: A, B के अंदर, B, C के अंदर।' } },
+      { text: { en: 'Draw the statements as circles. "All A are B" puts A inside B. "No A is B" keeps them apart. "Some A are B" overlaps them', hi: 'कथनों को वृत्तों के रूप में बनाएँ। "सभी A, B हैं" में A, B के अंदर। "कोई A, B नहीं" में दोनों अलग। "कुछ A, B हैं" में दोनों वृत्त आंशिक रूप से एक-दूसरे पर चढ़ते हैं' }, example: { en: 'All A are B, All B are C: A inside B inside C.', hi: 'सभी A, B हैं; सभी B, C हैं: A, B के अंदर, B, C के अंदर।' } },
       { text: { en: 'Redraw so a "some" circle could also sit in other places. Try to break the conclusion', hi: '"कुछ" वाले वृत्त को दूसरी जगह भी रखकर दोबारा बनाएँ। निष्कर्ष को तोड़ने की कोशिश करें' }, example: { en: 'Some A are B, Some B are C: the A-B part and the B-C part can sit apart, so "Some A are C" is not certain.', hi: 'कुछ A, B हैं; कुछ B, C हैं: A-B और B-C भाग अलग-अलग हो सकते हैं, इसलिए "कुछ A, C हैं" निश्चित नहीं।' } },
       { text: { en: 'A conclusion follows only if you cannot break it in any diagram', hi: 'निष्कर्ष तभी सही है जब आप उसे किसी भी आरेख में तोड़ न सकें' }, example: { en: 'All A are B, No B is C: "No A is C" survives every diagram.', hi: 'सभी A, B हैं; कोई B, C नहीं: "कोई A, C नहीं" हर आरेख में टिकता है।' } },
     ],
@@ -235,8 +235,8 @@ export const RA_LEVEL4_CHAPTERS = [
       hi: 'हर तर्क किसी अनकही बात पर टिका होता है। क्रिटिकल रीजनिंग के प्रश्न उस कमी को खोजने और यह परखने को कहते हैं कि तर्क क्या मजबूत, कमज़ोर या दोषपूर्ण बनाता है।',
     },
     steps: [
-      { text: { en: 'Split the argument into the conclusion and the reason given for it', hi: 'तर्क को निष्कर्ष और उसके लिए दिए गए कारण में बाँटें' }, example: { en: '"Take a taxi, the train is late": conclusion = taxi, reason = train late.', hi: '"टैक्सी लो, रेल देर से है": निष्कर्ष = टैक्सी, कारण = रेल देर से।' } },
-      { text: { en: 'The assumption is the missing link between them. Test it by asking: if this were false, would the argument collapse?', hi: 'धारणा उन दोनों के बीच की छूटी कड़ी है। परखें: यदि यह गलत हो तो क्या तर्क ढह जाएगा?' }, example: { en: 'If the taxi were slower than the train, the argument falls. So "the taxi is quicker" is the assumption.', hi: 'यदि टैक्सी रेल से धीमी हो तो तर्क गिर जाता है। इसलिए "टैक्सी तेज़ है" धारणा है।' } },
+      { text: { en: 'Split the argument into the conclusion and the reason given for it', hi: 'तर्क को निष्कर्ष और उसके लिए दिए गए कारण में बाँटें' }, example: { en: '"Take a taxi, the train is late": conclusion = taxi, reason = train late.', hi: '"टैक्सी ले लो, रेलगाड़ी देर से है": निष्कर्ष = टैक्सी, कारण = रेलगाड़ी की देरी।' } },
+      { text: { en: 'The assumption is the missing link between them. Test it by asking: if this were false, would the argument collapse?', hi: 'धारणा उन दोनों के बीच की छूटी कड़ी है। परखें: यदि यह गलत हो तो क्या तर्क ढह जाएगा?' }, example: { en: 'If the taxi were slower than the train, the argument falls. So "the taxi is quicker" is the assumption.', hi: 'यदि टैक्सी रेलगाड़ी से धीमी हो तो तर्क गिर जाता है। इसलिए "टैक्सी तेज़ है" धारणा है।' } },
       { text: { en: 'Strengthen by supporting the link or ruling out other causes. Weaken by offering another cause or showing the link is false', hi: 'कड़ी का समर्थन करके या अन्य कारण हटाकर मजबूत करें। अन्य कारण देकर या कड़ी को गलत दिखाकर कमज़ोर करें' }, example: { en: 'Crime fell after new lights: "it fell only where lights were added" strengthens.', hi: 'नई लाइटों के बाद अपराध घटा: "यह केवल वहीं घटा जहाँ लाइटें लगीं" मजबूत करता है।' } },
     ],
     whyItWorks: {
@@ -346,13 +346,13 @@ export const RA_LEVEL4_CHAPTERS = [
       hi: 'असली परीक्षा कभी विषय नहीं बताती। कैप्स्टोन में गिनती, संभावना, आकृतियाँ, बीजगणित, डेटा और तर्क मिले हैं ताकि आप सबसे कठिन कौशल का अभ्यास करें: यह पहचानना कि प्रश्न को कौन सा औज़ार चाहिए।',
     },
     steps: [
-      { text: { en: 'Read the last line first and name the topic in two words', hi: 'पहले अंतिम पंक्ति पढ़ें और विषय का नाम दो शब्दों में लें' }, example: { en: '"How many ways" → counting. "What is the chance" → probability.', hi: '"कितने तरीके" → गिनती। "कितनी संभावना" → प्रायिकता।' } },
+      { text: { en: 'Read the last line first and name the topic in two words', hi: 'पहले अंतिम पंक्ति पढ़ें और दो शब्दों में बताएँ कि विषय क्या है' }, example: { en: '"How many ways" → counting. "What is the chance" → probability.', hi: '"कितने तरीके" → गिनती। "कितनी संभावना" → प्रायिकता।' } },
       { text: { en: 'Pick the matching method from this level and write the first line of working before the numbers', hi: 'इस स्तर से सही विधि चुनें और संख्याओं से पहले काम की पहली पंक्ति लिखें' }, example: { en: 'Counting: does order matter? Algebra: let the unknown be x.', hi: 'गिनती: क्या क्रम मायने रखता है? बीजगणित: अज्ञात को x मानें।' } },
       { text: { en: 'Skip a question that takes over two minutes and come back to it', hi: 'दो मिनट से अधिक लगने वाले प्रश्न को छोड़कर बाद में लौटें' }, example: { en: 'Solve the easy ones first. Marks are equal for easy and hard.', hi: 'पहले आसान हल करें। आसान और कठिन के अंक बराबर होते हैं।' } },
     ],
     whyItWorks: {
       en: 'Every topic in this level is a pattern you now know. Mixed practice trains recognition, which is the step most students lose time on.',
-      hi: 'इस स्तर का हर विषय एक पैटर्न है जिसे आप अब जानते हैं। मिश्रित अभ्यास पहचान सिखाता है, जिस चरण पर अधिकांश छात्र समय गँवाते हैं।',
+      hi: 'इस स्तर का हर विषय एक पैटर्न है जिसे आप अब जानते हैं। मिश्रित अभ्यास प्रश्न का प्रकार पहचानना सिखाता है, और इसी चरण पर अधिकांश छात्र समय गँवाते हैं।',
     },
     example: {
       title: { en: 'A number is increased by 20% and then decreased by 20%. The final value is 480. What was the number?', hi: 'एक संख्या में 20% वृद्धि और फिर 20% कमी की जाती है। अंतिम मान 480 है। संख्या क्या थी?' },
