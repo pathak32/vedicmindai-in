@@ -318,7 +318,7 @@ function renderBooklet(cls, month, tests) {
   y = 60;
   para('Screenless Learning', { size: 26, style: 'bold', color: [10, 22, 40], gap: 2 });
   para('by VedicMindAI', { size: 12, color: [107, 114, 128], gap: 10 });
-  para(`Class ${cls}   |   5 Mock Tests   |   35 Questions   |   Free every month`, {
+  para(`Class ${cls}   |   5 Mock Tests   |   35 Questions`, {
     size: 11,
     style: 'bold',
     color: [30, 64, 175],

@@ -5,6 +5,10 @@
 export const SCREENLESS_MONTHS = [
   { file: 'October2026', label: 'October 2026', year: 2026, month: 10 },
   { file: 'November2026', label: 'November 2026', year: 2026, month: 11 },
+  { file: 'December2026', label: 'December 2026', year: 2026, month: 12 },
+  { file: 'January2027', label: 'January 2027', year: 2027, month: 1 },
+  { file: 'February2027', label: 'February 2027', year: 2027, month: 2 },
+  { file: 'March2027', label: 'March 2027', year: 2027, month: 3 },
 ];
 
 export const SCREENLESS_CLASSES = ['6', '7', '8', '9', '10'];
