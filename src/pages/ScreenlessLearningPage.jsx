@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useCanonical } from '@/lib/useCanonical';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { track } from '@/lib/track';
 import { motion } from 'framer-motion';
 import { getSupabase } from '@/lib/supabaseClient';
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar';
@@ -262,6 +263,19 @@ export default function ScreenlessLearningPage() {
           >
             {t('slDownloadBtn')} {CLASSES.find(c => c.id === selectedClass)?.label} {t('slDownloadBtnSuffix')}
           </motion.a>
+
+          {/* The free mock tests stay free; the ₹49 parents' booklet is the fuller pack */}
+          <div style={{ background: '#FFF4EA', border: '1px solid #F6C9A1', borderRadius: 14, padding: '14px 16px', marginTop: 22, textAlign: 'left', maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
+            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: '#0A1628', marginBottom: 4 }}>{t('slBookletTitle')}</div>
+            <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: '#4B5563', marginBottom: 10, lineHeight: 1.5 }}>{t('slBookletText')}</div>
+            <Link
+              to={`/booklet?class=${selectedClass}&from=screenless`}
+              onClick={() => track('booklet_upsell_click', { child_class: selectedClass, from: 'screenless' })}
+              style={{ display: 'inline-block', background: '#E8751A', color: 'white', borderRadius: 10, padding: '10px 16px', fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}
+            >
+              {t('slBookletBtn')}
+            </Link>
+          </div>
         </div>
 
         {/* Score submission */}
