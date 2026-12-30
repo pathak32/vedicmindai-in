@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     const supabase = getSupabaseAdmin();
     const { data: posts } = await supabase
       .from('blog_posts')
-      .select('slug, published_at')
+      .select('slug, published_at, category')
       .eq('status', 'published');
 
     const urls = [];
@@ -72,7 +72,9 @@ export default async function handler(req, res) {
       );
     }
 
-    for (const post of posts || []) {
+    // Sainik School 2027 posts are copies whose canonical page is on
+    // vedicneev.com, so they stay out of this site's sitemap.
+    for (const post of (posts || []).filter((p) => p.category !== 'Sainik School 2027')) {
       const lastmod = post.published_at ? new Date(post.published_at).toISOString().split('T')[0] : undefined;
       urls.push(
         `<url><loc>${SITE_URL}/blog/${escapeXml(post.slug)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>monthly</changefreq><priority>0.7</priority></url>`

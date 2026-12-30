@@ -10,11 +10,24 @@ import { useVedicAuth } from '@/lib/VedicAuthContext';
 import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
+import ReactMarkdown from 'react-markdown';
+
+// The Sainik School 2027 series is published on vedicneev.com and copied
+// here by scripts/publish-sainik-blogs.mjs. Its posts are Markdown (headings,
+// lists, links to the ₹99 pack), so they are rendered as Markdown, and their
+// canonical URL is the vedicneev.com original so search engines don't see
+// two competing copies.
+const SAINIK_CATEGORY = 'Sainik School 2027';
+const isSainik = (p) => Boolean(p && p.category === SAINIK_CATEGORY);
+const canonicalFor = (p) => isSainik(p)
+  ? `https://www.vedicneev.com/blog/${p.slug}`
+  : `https://www.vedicmindai.in/blog/${p.slug}`;
 
 const CATEGORY_COLORS = {
   'Vedic Maths': { bg: '#DBEAFE', color: '#1E40AF' },
   'Reasoning': { bg: '#EDE9FE', color: '#5B21B6' },
   'Aptitude': { bg: '#FEF3C7', color: '#92400E' },
+  'Sainik School 2027': { bg: '#FEF3C7', color: '#9A3412' },
 };
 
 // Creates the meta tag if it doesn't already exist (index.html only ships
@@ -91,7 +104,7 @@ export default function BlogPostPage() {
 
           const pageTitle = `${data.title} — VedicMindAI`;
           const description = data.content.slice(0, 155);
-          const canonicalUrl = `https://www.vedicmindai.in/blog/${data.slug}`;
+          const canonicalUrl = canonicalFor(data);
 
           document.title = pageTitle;
           setMetaTag('name', 'description', description);
@@ -302,6 +315,33 @@ export default function BlogPostPage() {
             </p>
           )}
 
+          {isSainik(post) ? (
+          <div className="sainik-md" style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: '#1F2937', lineHeight: 1.8 }}>
+            <ReactMarkdown
+              components={{
+                h2: (props) => <h2 style={{ fontSize: 22, fontWeight: 700, color: '#0A1628', margin: '28px 0 12px' }} {...props} />,
+                h3: (props) => <h3 style={{ fontSize: 18, fontWeight: 700, color: '#0A1628', margin: '22px 0 10px' }} {...props} />,
+                p: (props) => <p style={{ marginBottom: 20 }} {...props} />,
+                ul: (props) => <ul style={{ margin: '0 0 20px', paddingLeft: 22, listStyle: 'disc' }} {...props} />,
+                ol: (props) => <ol style={{ margin: '0 0 20px', paddingLeft: 22, listStyle: 'decimal' }} {...props} />,
+                li: (props) => <li style={{ marginBottom: 6 }} {...props} />,
+                a: ({ href, children }) => (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() => track('blog_cta_click', { cta: href && href.includes('sainik-99') ? 'sainik_99_pack' : 'sainik_link', slug: post.slug })}
+                    style={{ color: '#EA580C', fontWeight: 600, textDecoration: 'underline' }}
+                  >
+                    {children}
+                  </a>
+                ),
+              }}
+            >
+              {displayContent}
+            </ReactMarkdown>
+          </div>
+          ) : (
           <div style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: '#1F2937', lineHeight: 1.8 }}>
             {paragraphs.map((para, i) => (
               <React.Fragment key={i}>
@@ -344,6 +384,7 @@ export default function BlogPostPage() {
               </React.Fragment>
             ))}
           </div>
+          )}
 
           <BlogFeatureCard post={post} />
 
