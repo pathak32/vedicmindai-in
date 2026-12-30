@@ -11,9 +11,11 @@ import Footer from '@/components/landing/Footer';
 import { getSupabase } from '@/lib/supabaseClient';
 import { useLanguage } from '@/lib/LanguageContext';
 import ReactMarkdown from 'react-markdown';
+import { vedicNeevCrossLinkFor } from '@/lib/vedicNeevCrossLink';
 
-// The Sainik School 2027 series is published on vedicneev.com and copied
-// here by scripts/publish-sainik-blogs.mjs. Its posts are Markdown (headings,
+// The Sainik School 2027 series is published on vedicneev.com only (the copy
+// autopilot here was removed so each site keeps its own job). If a copied row
+// ever exists, it is Markdown (headings,
 // lists, links to the ₹99 pack), so they are rendered as Markdown, and their
 // canonical URL is the vedicneev.com original so search engines don't see
 // two competing copies.
@@ -387,6 +389,23 @@ export default function BlogPostPage() {
           )}
 
           <BlogFeatureCard post={post} />
+
+          {vedicNeevCrossLinkFor(post, language) && (
+            <aside style={{ margin: '4px 0 20px', padding: '12px 16px', borderRadius: 12, border: '1px solid #FED7AA', background: '#FFF7ED' }}>
+              <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', color: '#9A3412' }}>
+                {language === 'hi' ? 'इस पर और' : 'More on this'}
+              </p>
+              <a
+                href={vedicNeevCrossLinkFor(post, language).href}
+                target="_blank"
+                rel="noopener"
+                onClick={() => track('blog_cta_click', { cta: 'vedicneev_more_on_this', slug: post.slug, category: post.category })}
+                style={{ display: 'block', marginTop: 4, fontSize: 15, fontWeight: 600, color: '#EA580C', textDecoration: 'underline' }}
+              >
+                {vedicNeevCrossLinkFor(post, language).label}
+              </a>
+            </aside>
+          )}
 
           <div style={{ marginTop: 8, marginBottom: 8, display: 'flex', gap: 10, flexWrap: 'wrap', position: 'relative' }}>
             <button

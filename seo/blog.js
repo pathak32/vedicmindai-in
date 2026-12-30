@@ -5,6 +5,7 @@
 import {
   SITE_URL, ORG_ID, escapeHtml, C, wrap, section, h1, h2, h3, p, a, ul, hero, NAV_LINKS, footer, breadcrumb, faqPageLd, graph, block,
 } from './html.js';
+import { vedicNeevCrossLinkFor } from '../src/lib/vedicNeevCrossLink.js';
 
 export function blogListPage(posts) {
   const list = (posts || []).filter((x) => x && x.slug && x.title);
@@ -70,6 +71,13 @@ function postFaq(content) {
   return pairs.length >= 2 ? pairs : null;
 }
 
+// "More on this" link to the matching exam page on vedicneev.com (see
+// src/lib/vedicNeevCrossLink.js); empty for posts that get none.
+function moreOnThis(post) {
+  const link = vedicNeevCrossLinkFor(post, 'en');
+  return link ? `<p style="margin:14px 0 0">More on this: ${a(escapeHtml(link.href), escapeHtml(link.label))}</p>` : '';
+}
+
 export function blogPostSnapshot(post, slug) {
   const canonicalUrl = `${SITE_URL}/blog/${slug}`;
   const paras = postParagraphs(post.content);
@@ -88,6 +96,7 @@ export function blogPostSnapshot(post, slug) {
     + (date ? `<p style="margin:0 0 20px;color:${C.muted};font-size:14px">VedicMindAI · <time datetime="${escapeHtml(date)}">${escapeHtml(String(date).slice(0, 10))}</time></p>` : '')
     + body
     + `<p style="margin:28px 0 0">${a('/auth?mode=signup', 'Learn Vedic Maths free with VedicMindAI')} · ${a('/games', 'Free brain games')}</p>`
+    + moreOnThis(post)
     + `</article>`
     + footer(),
   );
