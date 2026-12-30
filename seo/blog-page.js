@@ -103,7 +103,7 @@ export async function blogPageHandler(req, res) {
       return;
     }
 
-    const rows = await supabase(`blog_posts?slug=eq.${encodeURIComponent(slug)}&status=eq.published&select=title,content,published_at,created_at`, 3000);
+    const rows = await supabase(`blog_posts?slug=eq.${encodeURIComponent(slug)}&status=eq.published&select=title,content,category,published_at,created_at`, 3000);
     const row = Array.isArray(rows) ? rows[0] : null;
     // Unknown or unpublished slug: the app's own "not found" handling takes over.
     if (!row) { send(res, template, CACHE_NOT_FOUND); return; }
@@ -114,7 +114,9 @@ export async function blogPageHandler(req, res) {
     };
     let snapshot = null;
     try { snapshot = blogPostSnapshot(row, slug); } catch (_) { snapshot = null; }
-    send(res, injectPage(template, { meta, canonicalPath: `/blog/${slug}`, snapshot }), CACHE_OK);
+    // The Sainik School 2027 series is a copy of the vedicneev.com original.
+    const canonicalUrl = row.category === 'Sainik School 2027' ? `https://www.vedicneev.com/blog/${slug}` : undefined;
+    send(res, injectPage(template, { meta, canonicalPath: `/blog/${slug}`, canonicalUrl, snapshot }), CACHE_OK);
   } catch (e) {
     // Never let this break a page: plain app page, not cached.
     send(res, template, null);
