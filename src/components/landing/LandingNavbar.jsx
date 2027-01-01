@@ -61,6 +61,7 @@ export default function LandingNavbar() {
             <Link to="/curriculum" className={linkCls}>{t('curriculum')}</Link>
             <Link to="/pricing" className={linkCls}>{t('pricingNav')}</Link>
             <Link to="/blog" className={linkCls}>{t('blogNavLabel')}</Link>
+            <Link to="/free-paper?from=nav" className={linkCls}>{t('navFreePaper')}</Link>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -108,6 +109,7 @@ export default function LandingNavbar() {
               <Link to="/curriculum" onClick={() => setMobileOpen(false)} className={menuCls} style={{ textDecoration: 'none' }}>{t('curriculum')}</Link>
               <Link to="/pricing" onClick={() => setMobileOpen(false)} className={menuCls} style={{ textDecoration: 'none' }}>{t('pricingNav')}</Link>
               <Link to="/blog" onClick={() => setMobileOpen(false)} className={menuCls} style={{ textDecoration: 'none' }}>{t('blogNavLabel')}</Link>
+              <Link to="/free-paper?from=nav" onClick={() => setMobileOpen(false)} className={menuCls} style={{ textDecoration: 'none' }}>{t('navFreePaper')}</Link>
               <Link to="/reviews" onClick={() => setMobileOpen(false)} className={menuCls} style={{ textDecoration: 'none' }}>{t('reviews')}</Link>
               <button onClick={() => scrollTo('faq')} className={menuCls}>{t('faqSectionLabel')}</button>
               <Link to="/about" onClick={() => setMobileOpen(false)} className={menuCls} style={{ textDecoration: 'none' }}>About</Link>
