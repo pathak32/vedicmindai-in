@@ -59,7 +59,7 @@ export default function SchoolCTASection() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 24 }}>
               {[
                 'Free 4-week pilot for your class',
-                'School-level progress dashboard for teachers',
+                'Weekly progress report for each student\'s parents',
                 'Bulk access pricing for 50+ students',
               ].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -105,7 +105,7 @@ export default function SchoolCTASection() {
             {[
               { icon: '🏆', value: '50', label: 'Vedic Maths Lessons' },
               { icon: '🧠', value: 'AI', label: 'Personalised Tutor' },
-              { icon: '📊', label: 'Class Progress Dashboard', value: 'Live' },
+              { icon: '📄', value: 'Free', label: 'Printable Practice Papers' },
             ].map(({ icon, value, label }) => (
               <div key={label} style={{
                 background: 'rgba(255,255,255,0.08)',

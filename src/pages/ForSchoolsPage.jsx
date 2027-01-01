@@ -8,7 +8,7 @@ const MED_BLUE  = '#1E40AF';
 const BG        = '#F0F4FF';
 
 const BENEFITS = [
-  { icon: '📊', title: 'Track Every Student', desc: 'Real-time mental math speed scores per student, per class. See who needs help before the exam.' },
+  { icon: '📊', title: 'Progress Report for Parents', desc: 'Each student\'s weekly quiz scores, streak and lessons completed, in one report parents can open.' },
   { icon: '🎯', title: 'Exam-Aligned Curriculum', desc: '50 lessons mapped to CBSE, ICSE, IB, and Olympiad syllabi. No extra prep work for teachers.' },
   { icon: '🧠', title: '3,500+ Questions', desc: 'Vedic Maths, Reasoning, and Aptitude, in English and Hindi, with step-by-step explanations. Content is reviewed by educators and improved continuously.' },
   { icon: '⚡', title: 'AI-Powered Speed Gains', desc: 'Students calculate 10× faster within weeks. AI adapts difficulty to each student automatically.' },
@@ -29,7 +29,7 @@ const HOW = [
   { step: '01', title: 'Submit Your Inquiry', desc: 'Fill in your school details — takes 2 minutes. Our team responds within 24 hours.' },
   { step: '02', title: 'Get a Custom Demo', desc: 'We walk your principal and maths HOD through a live session tailored to your student profile.' },
   { step: '03', title: 'Pilot for Free', desc: 'Run a 30-day pilot with one section. Zero risk. No payment until you see results.' },
-  { step: '04', title: 'School-Wide Rollout', desc: 'Full deployment with teacher training, progress dashboards, and ongoing support.' },
+  { step: '04', title: 'School-Wide Rollout', desc: 'Full deployment with teacher training, student progress reports, and ongoing support.' },
 ];
 
 export default function ForSchoolsPage() {
