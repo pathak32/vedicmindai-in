@@ -174,8 +174,8 @@ export default function KnowledgePointsPage() {
 
               <div style={{ background: '#F9FAFB', borderRadius: 10, padding: '12px 16px', marginTop: 8 }}>
                 <p style={{ fontSize: 12, color: '#6B7280', margin: 0, lineHeight: 1.6 }}>
-                  {T('Available on Basic, Pro, and Family subscription plans — Reasoning, Vedic Maths, and Aptitude lessons all count toward your points.',
-                     'बेसिक, प्रो और फैमिली सब्सक्रिप्शन योजनाओं पर उपलब्ध — रीज़निंग, वैदिक गणित और एप्टीट्यूड सभी पाठ आपके पॉइंट्स में गिने जाते हैं।')}
+                  {T('Available on Basic and Pro subscription plans — Reasoning, Vedic Maths, and Aptitude lessons all count toward your points.',
+                     'बेसिक और प्रो सब्सक्रिप्शन योजनाओं पर उपलब्ध — रीज़निंग, वैदिक गणित और एप्टीट्यूड सभी पाठ आपके पॉइंट्स में गिने जाते हैं।')}
                 </p>
               </div>
             </div>

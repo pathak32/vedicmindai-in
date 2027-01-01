@@ -1,0 +1,38 @@
+name: Publish Sainik School blogs (daily autopilot)
+
+# 5 Sainik School 2027 posts a day (English + Hindi in one row) from 7 AM
+# India time, the same queue as vedicneev.com. Runs hourly because GitHub can
+# start a scheduled run late; the script only tops up to 5 a day, so extra
+# runs publish nothing. A manual run is a dry run unless "publish" is ticked.
+on:
+  schedule:
+    - cron: '45 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Really publish (leave unticked for a dry run)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-sainik-blogs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund @supabase/supabase-js@2
+      - run: node scripts/publish-sainik-blogs.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || inputs.publish) && 'no' || 'yes' }}

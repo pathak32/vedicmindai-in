@@ -118,35 +118,10 @@ const PLANS = [
       { text: 'Priority Support', included: true },
     ],
   },
-  {
-    id: 'family',
-    name: 'Family',
-    badge: 'Launch price',
-    badgeBg: '#ECFDF5',
-    badgeColor: '#065F46',
-    monthlyPrice: '₹1,499',
-    monthlyStrike: '₹5,000',
-    annualPrice: '₹14,990',
-    annualStrike: '₹60,000',
-    annualSub: '= ₹1,249/month · 2 months FREE',
-    discount: annualDiscountLabel(60000, 14990),
-    monthlyPaise: 149900,
-    annualPaise: 1499000,
-    usdMonthly: '$23',
-    usdMonthlyStrike: '$39',
-    usdAnnual: '$219',
-    usdAnnualStrike: '$468',
-    highlight: false,
-    btnLabel: 'Start Family Plan',
-    btnBg: '#0A1628',
-    subtext: 'For up to 3 family members',
-    features: [
-      { text: 'Pro plan for 3 members', included: true },
-      { text: 'Parent dashboard', included: true },
-      { text: 'Individual progress per child', included: true },
-      { text: 'One subscription, whole family', included: true },
-    ],
-  },
+  // The Family card was removed on Dec 28, 2026: /api/create-razorpay-order has no
+  // family price, so its button only showed an "Unknown plan" error, and the
+  // multi-member features it listed are not built yet. Add it back together with
+  // a server price and real family accounts.
 ];
 
 const PLAN_DISPLAY_NAMES = {

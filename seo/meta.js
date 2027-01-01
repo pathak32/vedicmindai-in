@@ -111,9 +111,11 @@ export const STATIC_META = {
 // Put the page's own title, description, canonical, OG/Twitter tags,
 // JSON-LD and page text into index.html. `meta` and `snapshot` may each be
 // null. Same replacements the middleware made.
-export function injectPage(template, { meta, canonicalPath, snapshot }) {
+export function injectPage(template, { meta, canonicalPath, canonicalUrl: canonicalOverride, snapshot }) {
   let html = template;
-  const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  // canonicalUrl overrides the usual same-site URL, for copies of posts whose
+  // original lives on another site (the Sainik series on vedicneev.com).
+  const canonicalUrl = canonicalOverride || `${SITE_URL}${canonicalPath}`;
 
   if (meta) {
     const safeTitle = escapeHtml(meta.title);
