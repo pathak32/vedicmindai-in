@@ -58,7 +58,6 @@ export default function TermsPage() {
         <li style={s.li}><strong>Free Plan:</strong> Permanent free access to a fixed set of chapters (5 Vedic Maths + 1 Reasoning + 1 Aptitude), no credit card required</li>
         <li style={s.li}><strong>Basic Plan:</strong> ₹499/month — Core lessons and daily quiz</li>
         <li style={s.li}><strong>Pro Plan:</strong> ₹999/month — All features including Olympiad and Battle Mode</li>
-        <li style={s.li}><strong>Family Plan:</strong> ₹1,499/month — Up to 5 family members</li>
         <li style={s.li}>Annual plans available at discounted rates</li>
         <li style={s.li}>All payments are processed securely via Razorpay</li>
         <li style={s.li}>Subscriptions auto-renew unless cancelled before the renewal date</li>
