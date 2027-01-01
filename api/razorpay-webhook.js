@@ -28,6 +28,7 @@
 
 import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
+import { saveBookletOrder } from '../server/booklet.js';
 
 // Razorpay sends the raw body as-is for webhook signature verification.
 // Vercel parses the body by default, which breaks HMAC verification.
@@ -123,6 +124,22 @@ export default async function handler(req, res) {
     const plan = notes.plan;
     const paymentId = payment?.id;
     const orderId = payment?.order_id;
+
+    // ₹49 parents' booklet (no account). Record it so a parent whose page closed
+    // before the download showed still gets the booklet on WhatsApp.
+    if (notes.product === 'booklet') {
+      await saveBookletOrder({
+        razorpay_order_id: orderId,
+        razorpay_payment_id: paymentId,
+        edition: notes.edition || null,
+        child_class: notes.child_class || null,
+        phone: notes.phone || null,
+        amount_paise: payment?.amount ?? null,
+        status: 'paid',
+        paid_at: new Date().toISOString(),
+      });
+      return res.status(200).json({ received: true, action: 'booklet_recorded' });
+    }
 
     if (!userId || !plan || userId === 'unknown') {
       // This can happen if the order was created without userId (e.g. a manual

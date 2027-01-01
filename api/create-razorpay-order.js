@@ -9,6 +9,7 @@
 // principle: never trust a discount value sent from the browser.
 import Razorpay from 'razorpay';
 import { createClient } from '@supabase/supabase-js';
+import bookletHandler from '../server/booklet.js';
 
 const razorpay = new Razorpay({
   key_id: process.env.VITE_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID,
@@ -101,6 +102,10 @@ async function markDiscountRedeemed(userId, isAnnual) {
 }
 
 export default async function handler(req, res) {
+  // ?booklet= routes to the ₹49 parents' booklet (server/booklet.js). It shares
+  // this function to stay under the Vercel Hobby limit of 12.
+  if (req.query?.booklet) return bookletHandler(req, res);
+
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');

@@ -26,6 +26,7 @@ const ReferralLandingPage    = lazy(() => import('@/pages/ReferralLandingPage'))
 const BlogListPage           = lazy(() => import('@/pages/BlogListPage'));
 const BlogPostPage           = lazy(() => import('@/pages/BlogPostPage'));
 const FreePaperPage          = lazy(() => import('@/pages/FreePaperPage'));
+const BookletPage            = lazy(() => import('@/pages/BookletPage'));
 const ReasoningPilotPage     = lazy(() => import('@/pages/ReasoningPilotPage'));
 const ReasoningChapterPage   = lazy(() => import('@/pages/reasoning/ReasoningChapterPage'));
 const VedicSciencePage        = lazy(() => import('@/pages/VedicSciencePage'));
@@ -197,6 +198,8 @@ function RouteTransition() {
                 <Route path="/profile"             element={<ProfilePage />} />
                 <Route path="/demo"                element={<DemoPage />} />
                 <Route path="/free-paper"          element={<FreePaperPage />} />
+                <Route path="/booklet"             element={<BookletPage />} />
+                <Route path="/score"               element={<BookletPage />} />
                 <Route path="/curriculum"          element={<CurriculumPage />} />
                 <Route path="/learn/level/:level/print" element={<LevelConceptPrintPage />} />
                 <Route path="/daily-quiz"          element={<ProfileCompletionGate><DailyQuizPage /></ProfileCompletionGate>} />
