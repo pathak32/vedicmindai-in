@@ -73,5 +73,8 @@
         { "key": "X-Frame-Options", "value": "DENY" }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": { "**": false, "main": true }
+  }
 }
