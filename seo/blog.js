@@ -13,6 +13,7 @@ export function blogListPage(posts) {
     + section(list.length
       ? h2('Latest articles') + ul(list.map((x) => a(`/blog/${encodeURIComponent(x.slug)}`, escapeHtml(x.title))))
       : p(`${a('/', 'Visit VedicMindAI')} to learn Vedic Maths free.`))
+    + section(p(`Parents: ${a('/free-paper', 'get a free printable maths paper')} for your child's class, 7 questions with worked answers.`))
     + footer(),
   );
   const jsonLd = [block('blog-list-jsonld', [
@@ -87,7 +88,7 @@ export function blogPostSnapshot(post, slug) {
     + h1(escapeHtml(post.title))
     + (date ? `<p style="margin:0 0 20px;color:${C.muted};font-size:14px">VedicMindAI · <time datetime="${escapeHtml(date)}">${escapeHtml(String(date).slice(0, 10))}</time></p>` : '')
     + body
-    + `<p style="margin:28px 0 0">${a('/auth?mode=signup', 'Learn Vedic Maths free with VedicMindAI')} · ${a('/games', 'Free brain games')}</p>`
+    + `<p style="margin:28px 0 0">${a('/auth?mode=signup', 'Learn Vedic Maths free with VedicMindAI')} · ${a('/games', 'Free brain games')} · ${a('/free-paper', 'Free printable maths paper for parents')}</p>`
     + `</article>`
     + footer(),
   );

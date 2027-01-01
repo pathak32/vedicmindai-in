@@ -1,3 +1,4 @@
+import { track } from '@/lib/track';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -65,6 +66,15 @@ export default function HeroSection() {
                 style={{ textDecoration: 'none' }}
               >
                 {t('tryFreeDemo')}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/free-paper?from=home"
+                onClick={() => track('home_cta_click', { cta: 'free_paper' })}
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl font-semibold transition-colors"
+                style={{ textDecoration: 'none', color: '#FFE7D1', background: 'rgba(232,117,26,0.18)', border: '1px solid rgba(232,117,26,0.55)' }}
+              >
+                {t('heroFreePaper')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

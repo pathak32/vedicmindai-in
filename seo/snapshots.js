@@ -96,6 +96,7 @@ function homePage() {
     + section(h2('Free to try')
       + ul([
         `${a('/demo', 'Free demo')}: pick 5, 10 or 15 questions across Vedic Maths, Reasoning and Aptitude, with no sign-up.`,
+        `${a('/free-paper', 'Free paper for parents')}: a printable 10-minute maths paper for each class from 3 to 10, with worked answers.`,
         `${a('/games', 'Free brain games')}: the Daily Vedic Puzzle, a 60-second Speed Round, Make the Target, Sudoku, Memory Match and the Brain Skills Check.`,
         `${a('/screenless', 'Screenless learning')}: printable mock test booklets for each class, for practice away from the screen.`,
         `${a('/for-schools', 'For schools')}: a 30-day free pilot with one section.`,

@@ -37,7 +37,7 @@ export function hero(title, subtitle, links = []) {
 }
 
 export const NAV_LINKS = [
-  ['/', 'Home'], ['/curriculum', 'Curriculum'], ['/pricing', 'Pricing'], ['/demo', 'Free demo'],
+  ['/', 'Home'], ['/curriculum', 'Curriculum'], ['/pricing', 'Pricing'], ['/demo', 'Free demo'], ['/free-paper', 'Free paper for parents'],
   ['/games', 'Free brain games'], ['/screenless', 'Screenless learning'], ['/for-schools', 'For schools'],
   ['/blog', 'Blog'], ['/reviews', 'Reviews'], ['/about', 'About'],
 ];
